@@ -6,10 +6,20 @@
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
+#include <sys/mount.h>
 int main(int argc, char **argv)
 {
 	if (setgid(0) != 0) perror("setgid");
 	if (setuid(0) != 0) { perror("setuid"); return 1; }
+	if (argc > 1 && !strcmp(argv[1], "--commit-ckpt")) {
+		if (mount("/dev/block/dm-7", "/data", "none",
+			  MS_REMOUNT | MS_NOATIME | MS_NOSUID | MS_NODEV,
+			  "checkpoint=enable") == 0)
+			printf("CKPT: committed\n");
+		else
+			printf("CKPT: remount failed: %s\n", strerror(errno));
+		return 0;
+	}
 	if (argc > 2 && !strcmp(argv[1], "--unlink")) {
 		if (unlink(argv[2]) == 0)
 			printf("UNLINK: removed %s\n", argv[2]);
