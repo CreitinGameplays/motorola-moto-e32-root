@@ -99,6 +99,39 @@ int main(int argc, char **argv)
 		printf("CP: %s -> %s\n", argv[2], argv[3]);
 		return 0;
 	}
+	if (argc > 1 && !strcmp(argv[1], "--gen-restrictions")) {
+		int fd = open("/data/system/packages.xml", O_RDONLY);
+		if (fd < 0) { printf("GEN: packages.xml: %s\n", strerror(errno)); return 1; }
+		size_t cap = 2 << 20, len = 0;
+		char *buf = malloc(cap);
+		if (!buf) { close(fd); return 1; }
+		ssize_t n;
+		while ((n = read(fd, buf + len, cap - len - 1)) > 0) len += (size_t)n;
+		buf[len] = 0;
+		close(fd);
+		int out = open("/data/system/users/0/package-restrictions.xml",
+				O_CREAT | O_TRUNC | O_WRONLY, 0660);
+		if (out < 0) { printf("GEN: restrictions: %s\n", strerror(errno)); free(buf); return 1; }
+		const char *head = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<restrictions>\n";
+		(void)write(out, head, strlen(head));
+		unsigned count = 0;
+		char *p = buf;
+		while ((p = strstr(p, "<package name=\"")) != NULL) {
+			p += strlen("<package name=\"");
+			char *end = strchr(p, '"');
+			if (!end || end - p > 200) break;
+			char line[256];
+			int k = snprintf(line, sizeof(line), "    <pkg name=\"%.*s\" />\n", (int)(end - p), p);
+			if (k > 0) (void)write(out, line, (size_t)k);
+			count++;
+			p = end;
+		}
+		const char *tail = "</restrictions>\n";
+		(void)write(out, tail, strlen(tail));
+		close(out); free(buf);
+		printf("GEN: %u package restrictions written\n", count);
+		return 0;
+	}
 	if (argc > 4 && !strcmp(argv[1], "--replace")) {
 		int fd = open(argv[2], O_RDWR);
 		if (fd < 0) { printf("REPLACE: %s\n", strerror(errno)); return 1; }
