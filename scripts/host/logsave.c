@@ -51,6 +51,8 @@
 #include <dirent.h>
 #include <signal.h>
 #include <termios.h>
+#include <sys/socket.h>
+#include <sys/un.h>
 
 #ifndef BLKSSZGET
 #define BLKSSZGET _IO(0x12, 104)
@@ -61,7 +63,37 @@
 #define LOG_OFF3	0x800000UL	/* merged DTB capture, 8 MiB in */
 #define DTB_MAGIC	"H71DTB01"
 #define DTB_MAX		0x100000UL	/* 1 MiB cap, the DTB is ~200 KB */
+/* Hybrid mode only: append-only PID 1 heartbeat log at 9 MiB (the DTB
+ * capture ends at 9 MiB).  The ring blob above is overwritten on every
+ * save, so only the LAST PID 1 state survives there; this region keeps
+ * the sequence leading up to a silent userspace death. */
+#define PID1_LOG_OFF	0x900000UL
+#define PID1_REC_MAGIC	"H71P1H01"
+#define PID1_REC_SIZE	512
 #define WAIT_SECONDS	30
+/*
+ * In hybrid mode this init runs before the stock first-stage init, which
+ * mounts sysfs at /sys and treats EBUSY there as a FATAL error ("Init
+ * encountered errors starting first stage, aborting" -> SIGABRT on
+ * PID 1, kernel panic, PMIC reset, lost RTC).  Keep our own sysfs at
+ * /sys2 and leave /sys an empty directory, which is exactly what the
+ * stock init expects.
+ */
+#ifdef H71_HYBRID
+#define SYSFS_ROOT	"/sys2"
+#else
+#define SYSFS_ROOT	"/sys"
+#endif
+/* Interval between continuous ring/PID1 saves in the forked saver.  The
+ * default (1 s) can miss a userspace death that happens right after the
+ * hybrid handover; the diagnostic build lowers it with -DH71_SAVER_US. */
+#ifndef H71_SAVER_US
+#define H71_SAVER_US	1000000
+#endif
+/* heartbeat ticks per ring-blob save: always ~1 Hz (min 1 tick) */
+#ifndef H71_RING_EVERY
+#define H71_RING_EVERY	(H71_SAVER_US >= 1000000 ? 1 : 1000000 / H71_SAVER_US)
+#endif
 
 static const char magic[8] = "H71LOG01";
 
@@ -158,17 +190,298 @@ static void serial_printf(const char *fmt, ...)
  */
 static int shell_started;
 
-static void shell_try(void)
+/* Called from the late shell after chroot into the final Android root.
+ * init's `on late-fs` action exec_start()s wait_for_keymaster, which blocks
+ * forever because the vendor keymaster HAL needs Trusty.  Bind-mount a
+ * no-op shell script over it so the exec returns 0 and boot continues.
+ * The mount lives in init's namespace (shared with us), and only touches a
+ * tmpfs-backed bind mount - neither /system nor /vendor is modified. */
+static void h71_bypass_keymaster_wait(void)
+{
+	int fd;
+	static const char noop[] = "#!/system/bin/sh\nexit 0\n";
+
+	fd = open("/metadata/h71_noop.sh", O_WRONLY | O_CREAT | O_TRUNC, 0755);
+	if (fd >= 0) {
+		if (write(fd, noop, sizeof(noop) - 1) != (ssize_t)(sizeof(noop) - 1))
+			kmsg("<3>H71-INIT: noop script write failed (%d)", errno);
+		close(fd);
+	}
+	if (mount("/metadata/h71_noop.sh", "/system/bin/wait_for_keymaster",
+		  NULL, MS_BIND, NULL) == 0)
+		kmsg("<6>H71-INIT: wait_for_keymaster bypassed");
+	else
+		kmsg("<3>H71-INIT: keymaster bypass mount failed (%d)", errno);
+}
+
+/* Kill the hwservicemanager process that floods init with keymaster
+ * interface_start requests after the keymaster-wait bypass. */
+static void h71_kill_hwservicemanager(void)
+{
+	int attempt;
+
+	/* /proc/PID/comm is capped at 15 chars: "hwservicemanag". */
+	for (attempt = 0; attempt < 10; attempt++) {
+		DIR *d = opendir("/proc");
+		struct dirent *de;
+		char path[64], comm[64];
+		int fd, n, pid, done = 0;
+
+		if (!d)
+			return;
+		while ((de = readdir(d))) {
+			if (de->d_name[0] < '0' || de->d_name[0] > '9')
+				continue;
+			snprintf(path, sizeof(path), "/proc/%s/comm",
+				 de->d_name);
+			fd = open(path, O_RDONLY);
+			if (fd < 0)
+				continue;
+			n = read(fd, comm, sizeof(comm) - 1);
+			close(fd);
+			if (n <= 0)
+				continue;
+			comm[n] = '\0';
+			if (strstr(comm, "hwservicemanag")) {
+				pid = atoi(de->d_name);
+				if (pid > 1 && kill(pid, SIGKILL) == 0) {
+					kmsg("<6>H71-INIT: killed "
+					     "hwservicemanager %d", pid);
+					done = 1;
+					break;
+				}
+			}
+		}
+		closedir(d);
+		if (done)
+			return;
+		usleep(500000);
+	}
+	kmsg("<3>H71-INIT: hwservicemanager not found");
+}
+
+/* Host adb public key (~/.android/adbkey.pub).  adbd on the 7.1 port has
+ * no /data (dm-default-key needs Trusty), so without this the host would
+ * sit at "unauthorized" with no UI to tap Allow.  Public key only. */
+#define H71_ADB_PUBKEY \
+	"QAAAAEuEnSid2nobaJx/98JzRQsYqj5Cego+i9o2KyysDERzQFJH28hDbz1b7521FkA" \
+	"24zZdiJMAFILTv0zrTsOo+DZwAnZTrbgBoCqwD9jxFmiiF1JoYc71cEndb173Ply+J8W" \
+	"74DliTiRBy1rtlv1rdB3aZexmvaIT4HXrBzBOtawXVKdF+CLwftZv/R/oUih6tkpnA92D" \
+	"qWamB9WuZ5L2+L/QpvwShY8YywjKWqV6Kyc/3VL3YoSM7+4cDFA3+S7idz3YxBF1L7Fwj" \
+	"KP9gQ0YEpXoBPKk4Fa2OrnmDon+8Tz4GbT/b8Hv47jXLV3AedqsGs0swqnoaWwq3cp9b" \
+	"rqFI/ZQpBXIcvlus6VTuseKlzDJ/73W4a2wXXZgRDF3atLNb0S01vMrLoeSMsQPGXWbVv" \
+	"b573AhQYRcTBW4teJl3mudgkV2JvX4Uu+SMOf37PjkIUFmG98X2wZXoZ5dr6vk4uWvA1" \
+	"rVLINlpksBirfWp3nwoVJEp1DN1u//JlXhr8zqK0EzQhoIj/ZlIJBRYHgtG5s/vjU+WH" \
+	"sDLWUXe0kLRFNmGgurBLDvdbU/aBNIumoe+AzOhobVmSKg+7t7vWXfb0LMbIRpKvhu+zl" \
+	"DE3ztm0s0bTHKa27fnuWwQYFBgi2CvR1Jgh++14ELdh9e5wZ4jqSQOK26XyDa8nGDk1s" \
+	"qLmpYRH+VEgEAAQA= Creitin@DESKTOP-2US921D"
+
+/* Diagnostics from helper children go to sysdumpdb +7 MiB: unlike
+ * /dev/kmsg they are not subject to printk ratelimiting. */
+static int h71_diag_fd = -1;
+
+/* Run a program with its stdout/stderr on the diag sink; returns the
+ * exit status or -1. */
+static int h71_run(char *const argv[])
 {
 	pid_t pid;
+	int st;
+
+	if (h71_diag_fd >= 0) {
+		char h[160];
+		int m = snprintf(h, sizeof(h), "\n=== H71 diag: %s ===\n",
+				 argv[0]);
+
+		if (write(h71_diag_fd, h, m) != m)
+			kmsg("<3>H71-INIT: diag header write failed (%d)",
+			     errno);
+	}
+	pid = fork();
+	if (pid == 0) {
+		int fd = h71_diag_fd >= 0 ? h71_diag_fd :
+			open("/dev/kmsg", O_WRONLY);
+
+		if (fd >= 0) {
+			dup2(fd, 1);
+			dup2(fd, 2);
+			if (fd > 2)
+				close(fd);
+		}
+		execv(argv[0], argv);
+		_exit(127);
+	}
+	if (pid < 0)
+		return -1;
+	if (waitpid(pid, &st, 0) < 0)
+		return -1;
+	return WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+}
+
+/* Direct property set through init's socket.  toolbox setprop/start from
+ * this kernel-labeled, chrooted helper always fails (rc=1); a raw
+ * PROP_MSG_SETPROP reports the property service's exact reply. */
+static int h71_setprop(const char *key, const char *value)
+{
+	struct {
+		unsigned cmd;
+		char name[32];
+		char value[92];
+	} msg;
+	struct sockaddr_un addr;
+	unsigned reply = 0xffffffff;
+	ssize_t n;
 	int fd;
 
-	if (shell_started || access("/bin/busybox", X_OK) != 0)
+	memset(&msg, 0, sizeof(msg));
+	msg.cmd = 1;			/* PROP_MSG_SETPROP */
+	strncpy(msg.name, key, sizeof(msg.name) - 1);
+	strncpy(msg.value, value, sizeof(msg.value) - 1);
+
+	fd = socket(AF_UNIX, SOCK_STREAM, 0);
+	if (fd < 0) {
+		kmsg("<3>H71-INIT: setprop %s: socket failed (%d)", key, errno);
+		return -1;
+	}
+	memset(&addr, 0, sizeof(addr));
+	addr.sun_family = AF_UNIX;
+	strncpy(addr.sun_path, "/dev/socket/property_service",
+		sizeof(addr.sun_path) - 1);
+	if (connect(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+		kmsg("<3>H71-INIT: setprop %s: connect failed (%d)", key, errno);
+		close(fd);
+		return -1;
+	}
+	if (write(fd, &msg, sizeof(msg)) != (ssize_t)sizeof(msg)) {
+		kmsg("<3>H71-INIT: setprop %s: write failed (%d)", key, errno);
+		close(fd);
+		return -1;
+	}
+	n = read(fd, &reply, sizeof(reply));
+	close(fd);
+	kmsg("<6>H71-INIT: setprop %s=%s reply=%u n=%zd", key, value,
+	     reply, n);
+	return n == (ssize_t)sizeof(reply) && reply == 0 ? 0 : -1;
+}
+
+static int h71_wait_path(const char *path, int ms)
+{
+	int i;
+
+	for (i = 0; i < ms / 100; i++) {
+		if (access(path, F_OK) == 0)
+			return 0;
+		usleep(100000);
+	}
+	return -1;
+}
+
+static void h71_udc_name(char *out, size_t n)
+{
+	DIR *d = opendir("/sys/class/udc");
+	struct dirent *de;
+
+	out[0] = '\0';
+	if (d) {
+		while ((de = readdir(d))) {
+			if (de->d_name[0] == '.')
+				continue;
+			snprintf(out, n, "%s", de->d_name);
+			break;
+		}
+		closedir(d);
+	}
+	if (!out[0])
+		snprintf(out, n, "musb-hdrc.10.auto");
+}
+
+/* Seed the host adb key on a tmpfs at /data (the real /data never mounts
+ * on 7.1, and adbd only reads /data/misc/adb/adb_keys). */
+static void h71_seed_adb_key(void)
+{
+	int fd;
+
+	if (access("/data/misc/adb", F_OK) != 0) {
+		if (mount("tmpfs", "/data", "tmpfs", 0, "mode=0755") != 0 &&
+		    errno != EBUSY) {
+			kmsg("<3>H71-INIT: adb key: tmpfs /data failed (%d)",
+			     errno);
+			return;
+		}
+		mkdir("/data/misc", 0755);
+		mkdir("/data/misc/adb", 0750);
+	}
+	fd = open("/data/misc/adb/adb_keys",
+		  O_WRONLY | O_CREAT | O_TRUNC, 0640);
+	if (fd < 0) {
+		kmsg("<3>H71-INIT: adb key: open failed (%d)", errno);
 		return;
-	fd = open("/dev/ttyGS0", O_RDWR | O_NOCTTY);
-	if (fd < 0)
+	}
+	if (write(fd, H71_ADB_PUBKEY "\n", sizeof(H71_ADB_PUBKEY)) !=
+	    (ssize_t)sizeof(H71_ADB_PUBKEY))
+		kmsg("<3>H71-INIT: adb key: short write (%d)", errno);
+	close(fd);
+	kmsg("<6>H71-INIT: adb key seeded");
+}
+
+/* Kernel ring -> ttyGS0 relay plus an interactive shell on the ACM
+ * function added to the stock g1 gadget. */
+static void h71_console_start(void)
+{
+	int fd = -1, kfd, i;
+	pid_t pid;
+
+	for (i = 0; i < 50; i++) {
+		fd = open("/dev/ttyGS0", O_WRONLY | O_NONBLOCK | O_NOCTTY);
+		if (fd >= 0)
+			break;
+		usleep(100000);
+	}
+	if (fd < 0) {
+		kmsg("<3>H71-INIT: console: /dev/ttyGS0 never appeared (%d)",
+		     errno);
 		return;
-	shell_started = 1;
+	}
+	close(fd);
+
+	kfd = open("/dev/kmsg", O_RDONLY);
+	fd = open("/dev/ttyGS0", O_WRONLY);
+	if (kfd < 0 || fd < 0) {
+		kmsg("<3>H71-INIT: console: relay open failed (%d)", errno);
+		if (kfd >= 0)
+			close(kfd);
+		if (fd >= 0)
+			close(fd);
+		return;
+	}
+	pid = fork();
+	if (pid == 0) {
+		char b[4096];
+		int n, w, r;
+
+		for (;;) {
+			n = read(kfd, b, sizeof(b));
+			if (n <= 0) {
+				usleep(10000);
+				continue;
+			}
+			w = 0;
+			while (w < n) {
+				r = write(fd, b + w, n - w);
+				if (r <= 0) {
+					usleep(10000);
+					continue;
+				}
+				w += r;
+			}
+		}
+		_exit(0);
+	}
+	close(kfd);
+	close(fd);
+	if (pid > 0)
+		kmsg("<6>H71-INIT: console: relay pid %d -> ttyGS0",
+		     (int)pid);
+
 	pid = fork();
 	if (pid == 0) {
 		int c;
@@ -183,7 +496,221 @@ static void shell_try(void)
 			if (c > 2)
 				close(c);
 		}
-		execl("/bin/sh", "sh", "-i", (char *)NULL);
+		setenv("PATH", "/system/bin:/vendor/bin:/sbin:/bin", 1);
+		execl("/system/bin/sh", "sh", "-i", (char *)NULL);
+		_exit(127);
+	}
+	if (pid > 0)
+		kmsg("<6>H71-INIT: console: shell pid %d", (int)pid);
+}
+
+/* Host USB: the vendor rc's "on init" creates /config/usb_gadget/g1 and
+ * mounts FunctionFS "adb" at /dev/usb-ffs/adb on 7.1, but the property
+ * trigger that binds it needs persist.vendor.sys.modem.diag (stored only
+ * in /data/property, which never mounts) and sys.usb.controller (normally
+ * set by the USB HAL, which does not run here).  So bind g1 ourselves:
+ * ffs.adb for adbd plus an acm function for the console, with the real
+ * UDC name. */
+static void h71_host_adb_helper(void)
+{
+	pid_t pid = fork();
+	char udc[64], script[1600];
+	int rfd, n, ffs_ok;
+
+	if (pid != 0)
+		return;
+	if (pid < 0) {
+		kmsg("<3>H71-INIT: host-adb helper fork failed (%d)", errno);
+		return;
+	}
+	/* Full, non-ratelimited command output at sysdumpdb +7 MiB.  Open
+	 * before the chroot: stock init remounts /dev without /dev/sda58. */
+	h71_diag_fd = open("/dev/sda58", O_WRONLY);
+	if (h71_diag_fd >= 0)
+		lseek(h71_diag_fd, 0x700000, SEEK_SET);
+	else
+		kmsg("<3>H71-INIT: diag partition open failed (%d)", errno);
+
+	/* Second stage starts at ~9.6 s, wait_for_keymaster at ~11.2 s. */
+	sleep(2);
+	rfd = open("/proc/1/root", O_RDONLY | O_DIRECTORY);
+	if (rfd < 0 || fchdir(rfd) != 0 || chroot(".") != 0) {
+		kmsg("<3>H71-INIT: host-adb helper chroot failed (%d)", errno);
+		_exit(0);
+	}
+	/* The initramfs has no PATH; without it toybox sh cannot find
+	 * ln/cat/mkdir, which made the bind script exit 127. */
+	setenv("PATH", "/system/bin:/vendor/bin:/sbin:/bin", 1);
+
+	h71_bypass_keymaster_wait();
+	h71_kill_hwservicemanager();
+
+	h71_udc_name(udc, sizeof(udc));
+	kmsg("<6>H71-INIT: host usb: udc=%s", udc);
+	h71_setprop("sys.usb.controller", udc);
+	h71_setprop("sys.usb.configfs", "1");
+
+	/* Wait for the vendor rc to create g1/ffs.adb and mount functionfs. */
+	if (h71_wait_path("/config/usb_gadget/g1/functions/ffs.adb", 10000))
+		kmsg("<3>H71-INIT: host usb: g1/ffs.adb missing");
+	if (access("/dev/usb-ffs/adb/ep0", F_OK) != 0) {
+		mkdir("/dev/usb-ffs", 0755);
+		mkdir("/dev/usb-ffs/adb", 0755);
+		if (mount("adb", "/dev/usb-ffs/adb", "functionfs", 0, "") != 0 &&
+		    errno != EBUSY)
+			kmsg("<3>H71-INIT: host usb: functionfs mount failed (%d)",
+			     errno);
+		else
+			kmsg("<6>H71-INIT: host usb: functionfs mounted");
+	}
+
+	/* Seed the key first, then let init start adbd via ctl.start. */
+	h71_setprop("ctl.stop", "adbd");
+	h71_seed_adb_key();
+	h71_setprop("sys.usb.config", "adb");
+	h71_setprop("ctl.start", "adbd");
+	if (h71_wait_path("/dev/usb-ffs/adb/ep1", 10000)) {
+		kmsg("<3>H71-INIT: host usb: no descriptors, retry adbd");
+		h71_setprop("ctl.start", "adbd");
+		h71_wait_path("/dev/usb-ffs/adb/ep1", 5000);
+	}
+	if (access("/dev/usb-ffs/adb/ep1", F_OK) != 0)
+		kmsg("<3>H71-INIT: host usb: adbd wrote no descriptors");
+	else
+		kmsg("<6>H71-INIT: host usb: adbd descriptors ready");
+	ffs_ok = access("/dev/usb-ffs/adb/ep1", F_OK) == 0;
+
+	n = snprintf(script, sizeof(script),
+		"cd /config/usb_gadget/g1 || exit 1; "
+		"echo 0x18d1 > idVendor; "
+		"echo 0x4EE8 > idProduct; "
+		"echo 0x0404 > bcdDevice; "
+		"echo 0 > bDeviceClass; "
+		"rm -f configs/b.1/f1 configs/b.1/f2 configs/b.1/f3 "
+		"configs/b.1/f4 configs/b.1/f5 configs/b.1/f6 "
+		"configs/b.1/f7 configs/b.1/f8 configs/b.1/f9 "
+		"configs/b.1/f10 configs/b.1/f11; "
+		"mkdir functions/acm.h71 2>/dev/null; ");
+	if (ffs_ok)
+		n += snprintf(script + n, sizeof(script) - n,
+			"ln -s /config/usb_gadget/g1/functions/ffs.adb "
+			"configs/b.1/f1; ");
+	n += snprintf(script + n, sizeof(script) - n,
+		"ln -s /config/usb_gadget/g1/functions/acm.h71 "
+		"configs/b.1/f2; "
+		"if [ ! -e configs/b.1/f1 ] && [ ! -e configs/b.1/f2 ]; then "
+		"echo H71-NO-FUNCS; exit 2; fi; "
+		"echo %s > UDC; "
+		"echo H71-UDC=$(cat UDC)", udc);
+	{
+		char *sh[] = { "/system/bin/sh", "sh", "-c", script, NULL };
+
+		kmsg("<6>H71-INIT: host usb: binding g1 (%s)",
+		     ffs_ok ? "adb+acm" : "acm only");
+		n = h71_run(sh);
+		kmsg("<6>H71-INIT: host usb: bind rc=%d", n);
+	}
+
+	/* Everything the bind script could not say through the ratelimited
+	 * kmsg: service state, configfs links, UDC, FunctionFS endpoints. */
+	{
+		char *ds[] = { "/system/bin/sh", "sh", "-c",
+			"echo ===H71-DIAG===; "
+			"echo --udc--; cat /config/usb_gadget/g1/UDC; "
+			"echo --b1--; ls -l /config/usb_gadget/g1/configs/b.1; "
+			"echo --functions--; ls /config/usb_gadget/g1/functions; "
+			"echo --ffs--; ls -l /dev/usb-ffs/adb; "
+			"echo --adbd--; ps -A | grep adbd; "
+			"echo --props--; getprop | grep -E 'usb|adbd'; "
+			"echo --tty--; ls -l /dev/ttyGS*; "
+			"echo ===END===", NULL };
+
+		h71_run(ds);
+	}
+
+	h71_console_start();
+	_exit(0);
+}
+
+/* Repair helper for a /data left with a truncated packages.xml by a failed
+ * boot.  Forked before the handover to stock init; it enters the final
+ * Android root through /proc/1/root once init has switched root, waits for
+ * vold to mount /data, then removes the corrupt file so PackageManager can
+ * rebuild it on the next Android boot.  No interaction / COM6 needed. */
+static void fixpkg_try(void)
+{
+#ifdef H71_HYBRID
+	pid_t pid = fork();
+	if (pid == 0) {
+		int rfd, i;
+		sleep(6); /* let init finish SwitchRoot("/system") */
+		rfd = open("/proc/1/root", O_RDONLY | O_DIRECTORY);
+		if (rfd >= 0 && fchdir(rfd) == 0 && chroot(".") == 0) {
+			for (i = 0; i < 300; i++) {
+				if (access("/data/system/packages.xml", F_OK) == 0) {
+					unlink("/data/system/packages.xml");
+					unlink("/data/system/packages-backup.xml");
+					kmsg("<6>H71-INIT: fixpkg: removed corrupt packages.xml");
+					break;
+				}
+				sleep(1);
+			}
+			if (i == 300)
+				kmsg("<3>H71-INIT: fixpkg: /data/system/packages.xml never appeared");
+		}
+		_exit(0);
+	}
+	if (pid > 0)
+		kmsg("<6>H71-INIT: fixpkg helper pid %d", (int)pid);
+#endif
+}
+
+static void shell_try(void)
+{
+	pid_t pid;
+	int fd;
+
+	if (shell_started || access("/bin/busybox", X_OK) != 0)
+		return;
+	fd = open("/dev/ttyGS0", O_RDWR | O_NOCTTY);
+	if (fd < 0)
+		return;
+	shell_started = 1;
+	pid = fork();
+	if (pid == 0) {
+		int c, rfd;
+
+		setsid();
+		c = open("/dev/ttyGS0", O_RDWR);
+		if (c >= 0) {
+			ioctl(c, TIOCSCTTY, 0);
+			dup2(c, 0);
+			dup2(c, 1);
+			dup2(c, 2);
+			if (c > 2)
+				close(c);
+		}
+		/* Stock first-stage init pivots into /system a moment after the
+		 * handover and frees the ramdisk, leaving this child in the old
+		 * (empty) root.  Wait for that switch, then enter the Android
+		 * root through /proc/1/root so the shell can run real Android
+		 * binaries.  The tty fds are already open and survive chroot. */
+		/* The ramdisk carries its own /system/bin/sh, so checking for it
+		 * succeeds before the switch.  Polling /proc/1/root while init
+		 * is moving mounts also deadlocked the boot (live16), so just
+		 * wait past the known ~10.9 s SwitchRoot("/system") before
+		 * touching the final root. */
+		sleep(4);
+		rfd = open("/proc/1/root", O_RDONLY | O_DIRECTORY);
+		if (rfd >= 0 && fchdir(rfd) == 0 && chroot(".") == 0) {
+			setenv("PATH", "/system/bin:/vendor/bin:/sbin:/bin", 1);
+			/* ~12.4 s: well before init's ~13.4 s exec_start */
+			h71_bypass_keymaster_wait();
+			kmsg("<6>H71-INIT: late shell in Android root");
+			execl("/system/bin/sh", "sh", "-i", (char *)NULL);
+		}
+		/* fallback: early ramdisk busybox shell */
+		execl("/bin/busybox", "sh", "-i", (char *)NULL);
 		_exit(127);
 	}
 	close(fd);
@@ -405,6 +932,127 @@ static void collect_pid1_state(void)
 		if (n >= (int)sizeof(pid1_diag) - 512)
 			break;
 	}
+}
+
+/* --- append-only PID 1 heartbeat log (sysdumpdb + 9 MiB) --------------- */
+
+static void be32(unsigned char *p, uint32_t v)
+{
+	p[0] = (v >> 24) & 0xff;
+	p[1] = (v >> 16) & 0xff;
+	p[2] = (v >> 8) & 0xff;
+	p[3] = v & 0xff;
+}
+
+static long uptime_ms(void)
+{
+	char buf[64];
+	int fd, r;
+	long s, cs = 0;
+	char *dot;
+
+	fd = open("/proc/uptime", O_RDONLY);
+	if (fd < 0)
+		return 0;
+	r = read(fd, buf, sizeof(buf) - 1);
+	close(fd);
+	if (r <= 0)
+		return 0;
+	buf[r] = 0;
+	s = strtol(buf, NULL, 10);
+	dot = strchr(buf, '.');
+	if (dot)
+		cs = strtol(dot + 1, NULL, 10);
+	return s * 1000 + cs * 10;
+}
+
+/* read a /proc file, strip the trailing newline, leave "-" if empty */
+static void read_trim(const char *path, char *out, int len)
+{
+	int fd, r = 0, i;
+
+	if (len < 2)
+		return;
+	fd = open(path, O_RDONLY);
+	if (fd >= 0) {
+		r = read(fd, out, len - 1);
+		close(fd);
+	}
+	if (r <= 0) {
+		out[0] = '-';
+		out[1] = 0;
+		return;
+	}
+	out[r] = 0;
+	for (i = 0; i < r; i++)
+		if (out[i] == '\n' || out[i] == '\r' || out[i] == '\t')
+			out[i] = ' ';
+	for (i = r - 1; i >= 0 && out[i] == ' '; i--)
+		out[i] = 0;
+	if (!out[0]) {
+		out[0] = '-';
+		out[1] = 0;
+	}
+}
+
+/*
+ * Append one compact heartbeat record: monotonic time, PID 1 state char,
+ * comm, the syscall it is in and its wait channel.  Records wrap inside
+ * the free 9..10 MiB region (256 records, ~2 min at 2 Hz), so the last
+ * record on flash is the closest we get to the moment the phone died.
+ * pwrite() is used (not the saver's cached offset) so nothing in this
+ * path depends on the ring blob's size.
+ */
+static void append_pid1_state(int logfd)
+{
+	unsigned char rec[PID1_REC_SIZE];
+	char stat[256], sysc[64], wch[64], comm[32], text[460];
+	static off_t part_size;
+	static unsigned long seq;
+	long ms;
+	uint64_t slots, off;
+	int n, st = '?';
+
+	if (logfd < 0)
+		return;
+	ms = uptime_ms();
+	read_trim("/proc/1/stat", stat, sizeof(stat));
+	{
+		char *p = strrchr(stat, ')');
+		if (p && p[1] == ' ' && p[2])
+			st = p[2];
+	}
+	read_trim("/proc/1/syscall", sysc, sizeof(sysc));
+	read_trim("/proc/1/wchan", wch, sizeof(wch));
+	read_trim("/proc/1/comm", comm, sizeof(comm));
+
+	n = snprintf(text, sizeof(text),
+		     "t=%ld.%03ld st=%c comm=%s sysc=%s wchan=%s",
+		     ms / 1000, ms % 1000, st, comm, sysc, wch);
+	if (n < 0)
+		return;
+	if (n > (int)sizeof(text) - 1)
+		n = sizeof(text) - 1;
+	if (n > PID1_REC_SIZE - 20)
+		n = PID1_REC_SIZE - 20;
+
+	if (!part_size)
+		part_size = lseek(logfd, 0, SEEK_END);
+	if (part_size <= (off_t)PID1_LOG_OFF)
+		return;
+	slots = ((uint64_t)part_size - PID1_LOG_OFF) / PID1_REC_SIZE;
+	if (!slots)
+		return;
+	off = PID1_LOG_OFF + (uint64_t)(seq % slots) * PID1_REC_SIZE;
+
+	memset(rec, 0, sizeof(rec));
+	memcpy(rec, PID1_REC_MAGIC, 8);
+	be32(rec + 8, (uint32_t)seq);
+	be32(rec + 12, (uint32_t)ms);
+	be32(rec + 16, (uint32_t)n);
+	memcpy(rec + 20, text, n);
+	(void)pwrite(logfd, rec, sizeof(rec), (off_t)off);
+	seq++;
 }
 #endif
 
@@ -632,17 +1280,36 @@ static void write_file(const char *path, const char *value)
  * do the whole dance with plain syscalls.  The UDC is bound LAST, so
  * the host sees the device only when everything is in place.
  */
+#define CFG_ROOT	SYSFS_ROOT "/kernel/config"
+#define CFG_BASE	CFG_ROOT "/usb_gadget/h71"
+
+/* bind written without the verbose error log: gadget_setup retries it */
+static int udc_bind(const char *path, const char *udc)
+{
+	int fd = open(path, O_WRONLY);
+	int n = strlen(udc);
+	int rc;
+
+	if (fd < 0)
+		return -1;
+	rc = (write(fd, udc, n) == n) ? 0 : -1;
+	close(fd);
+	return rc;
+}
+
 static void gadget_setup(void)
 {
-	char base[64] = "/sys/kernel/config/usb_gadget/h71";
+	char base[64] = CFG_BASE;
 	char path[128];
 	char name[64];
+	char udc[64];
+	int i;
 	struct dirent *de;
 	DIR *d;
 
 	/* the mount point does not exist until we make it */
-	mkdir("/sys/kernel/config", 0755);
-	if (mount("configfs", "/sys/kernel/config", "configfs", 0, "")) {
+	mkdir(CFG_ROOT, 0755);
+	if (mount("configfs", CFG_ROOT, "configfs", 0, "")) {
 		if (errno != EBUSY) {
 			kmsg("<3>H71-INIT: configfs mount failed (%d)", errno);
 			return;
@@ -652,15 +1319,17 @@ static void gadget_setup(void)
 		kmsg("<3>H71-INIT: gadget mkdir failed (%d)", errno);
 		return;
 	}
-	write_file("/sys/kernel/config/usb_gadget/h71/idVendor", "0x0525");
-	write_file("/sys/kernel/config/usb_gadget/h71/idProduct", "0xa4a4");
-	write_file("/sys/kernel/config/usb_gadget/h71/bcdUSB", "0x0200");
-	write_file("/sys/kernel/config/usb_gadget/h71/bcdDevice", "0x0100");
+	/* Stock VID/PID so Windows binds its existing ADB driver to the
+	 * ffs.adb function while the ACM function stays a COM port. */
+	write_file(CFG_BASE "/idVendor", "0x18d1");
+	write_file(CFG_BASE "/idProduct", "0x4ee8");
+	write_file(CFG_BASE "/bcdUSB", "0x0200");
+	write_file(CFG_BASE "/bcdDevice", "0x0100");
 	snprintf(path, sizeof(path), "%s/strings/0x409", base);
 	mkdir(path, 0755);
-	write_file("/sys/kernel/config/usb_gadget/h71/strings/0x409/product",
+	write_file(CFG_BASE "/strings/0x409/product",
 		   "H71 7.1 debug console");
-	write_file("/sys/kernel/config/usb_gadget/h71/strings/0x409/serialnumber",
+	write_file(CFG_BASE "/strings/0x409/serialnumber",
 		   "h71serial0");
 	snprintf(path, sizeof(path), "%s/functions/acm.0", base);
 	if (mkdir(path, 0755)) {
@@ -669,33 +1338,42 @@ static void gadget_setup(void)
 	}
 	snprintf(path, sizeof(path), "%s/configs/c.1", base);
 	mkdir(path, 0755);
-	snprintf(path, sizeof(path), "%s/configs/c.1/maxpower", base);
+	snprintf(path, sizeof(path), "%s/configs/c.1/MaxPower", base);
 	write_file(path, "100");
-	snprintf(path, sizeof(path), "/sys/kernel/config/usb_gadget/h71/functions/acm.0");
-	if (symlink(path, "/sys/kernel/config/usb_gadget/h71/configs/c.1/acm0")) {
+	snprintf(path, sizeof(path), "%s/functions/acm.0", base);
+	snprintf(name, sizeof(name), "%s/configs/c.1/acm0", base);
+	if (symlink(path, name)) {
 		kmsg("<3>H71-INIT: function symlink failed (%d)", errno);
 		return;
 	}
-	d = opendir("/sys/class/udc");
-	if (!d) {
-		kmsg("<3>H71-INIT: no /sys/class/udc (%d)", errno);
-		return;
-	}
-	name[0] = '\0';
-	while ((de = readdir(d))) {
-		if (de->d_name[0] == '.')
-			continue;
-		snprintf(name, sizeof(name), "%s", de->d_name);
-		break;
-	}
-	closedir(d);
-	if (!name[0]) {
-		kmsg("<3>H71-INIT: no UDC in /sys/class/udc - musb did not probe");
-		return;
-	}
+	/* The H71_LIVE path does not use this gadget: it binds the stock
+	 * vendor g1 gadget instead (ffs.adb + acm.h71), so adbd and the
+	 * console share the vendor's already-mounted FunctionFS. */
 	snprintf(path, sizeof(path), "%s/UDC", base);
-	write_file(path, name);
-	kmsg("<6>H71-INIT: gadget bound to UDC %s - CDC-ACM live", name);
+	udc[0] = '\0';
+	snprintf(name, sizeof(name), "%s/class/udc", SYSFS_ROOT);
+	d = opendir(name);
+	if (d) {
+		while ((de = readdir(d))) {
+			if (de->d_name[0] == '.')
+				continue;
+			snprintf(udc, sizeof(udc), "%s", de->d_name);
+			break;
+		}
+		closedir(d);
+	}
+	if (!udc[0])
+		snprintf(udc, sizeof(udc), "musb-hdrc.10.auto");
+	/* the UDC appears a moment after musb probes: retry the bind */
+	for (i = 0; i < 50; i++) {
+		if (udc_bind(path, udc) == 0) {
+			kmsg("<6>H71-INIT: gadget bound to UDC %s - CDC-ACM live",
+			     udc);
+			return;
+		}
+		usleep(100000);
+	}
+	kmsg("<3>H71-INIT: UDC %s bind failed (%d)", udc, errno);
 }
 
 /*
@@ -942,22 +1620,32 @@ static int open_log_partition(void)
 static void run_saver(int logfd)
 {
 	int ok = -1;
+	int tick = 0;
 
 	for (;;) {
-		int now = save_ring(logfd, 0);
+#ifdef H71_HYBRID
+		/* cheap, append-only heartbeat on every tick: the ring
+		 * blob below is overwritten, this keeps the sequence */
+		collect_pid1_state();
+		append_pid1_state(logfd);
+#endif
+		if (++tick >= H71_RING_EVERY) {
+			int now = save_ring(logfd, 0);
 
-		if (now != ok) {
-			if (now)
-				kmsg("<6>H71-INIT: saver ok (%d B/s)",
-				     ring_last_len);
-			else
-				kmsg("<3>H71-INIT: saver FAILING (errno %d "
-				     "at phase %d: 1 pwrite, 2 pwrite2, "
-				     "3 fsync)",
-				     ring_save_errno, ring_save_phase);
-			ok = now;
+			tick = 0;
+			if (now != ok) {
+				if (now)
+					kmsg("<6>H71-INIT: saver ok (%d B)",
+					     ring_last_len);
+				else
+					kmsg("<3>H71-INIT: saver FAILING "
+					     "(errno %d at phase %d: 1 pwrite, "
+					     "2 pwrite2, 3 fsync)",
+					     ring_save_errno, ring_save_phase);
+				ok = now;
+			}
 		}
-		sleep(1);
+		usleep(H71_SAVER_US);
 	}
 }
 
@@ -968,6 +1656,8 @@ static void run_saver(int logfd)
  */
 static void mount_pseudo(void)
 {
+	char p[64];
+
 	/* mounts first: the monitor's 1 s ring saves and the watchdog
 	 * feed both need them */
 	if (access("/dev/sda", F_OK) != 0) {
@@ -977,15 +1667,18 @@ static void mount_pseudo(void)
 			kmsg("<3>H71-INIT: devtmpfs mount failed (%d), "
 			     "trying anyway", errno);
 	}
-	/* sysfs for the X-ray: /sys/bus/platform/... - the kernel does not
-	 * automount it either (measured on test 40: every H71-XRAY line
-	 * said "absent" because /sys was an empty directory) */
-	if (access("/sys/bus", F_OK) != 0) {
-		if (mount("sysfs", "/sys", "sysfs", 0, "") == 0)
-			kmsg("<6>H71-INIT: sysfs mounted on /sys");
+	/* sysfs for the X-ray.  In hybrid mode it lives at /sys2: the
+	 * stock first-stage init mounts its own sysfs at /sys and treats
+	 * EBUSY there as FATAL ("Init encountered errors starting first
+	 * stage, aborting"), so /sys must be left empty for it. */
+	mkdir(SYSFS_ROOT, 0755);
+	snprintf(p, sizeof(p), "%s/bus", SYSFS_ROOT);
+	if (access(p, F_OK) != 0) {
+		if (mount("sysfs", SYSFS_ROOT, "sysfs", 0, "") == 0)
+			kmsg("<6>H71-INIT: sysfs mounted on %s", SYSFS_ROOT);
 		else
-			kmsg("<3>H71-INIT: sysfs mount failed (%d), "
-			     "trying anyway", errno);
+			kmsg("<3>H71-INIT: sysfs mount on %s failed (%d)",
+			     SYSFS_ROOT, errno);
 	}
 	/* /proc for the serial debug shell (dmesg, cmdline, partitions) */
 	if (access("/proc/cmdline", F_OK) != 0 &&
@@ -1003,17 +1696,101 @@ static void mount_pseudo(void)
  * init, which becomes PID 1 and takes the boot over.
  */
 #ifdef H71_HYBRID
+/*
+ * Live mode: append the kernel ring to sysdumpdb +3 MiB and sync on every
+ * record.  The USB relay above dies with the cable/gadget; this one does not:
+ * whatever the kernel printed just before a power-off is on eMMC and can be
+ * read back from stock with `dd`.  A 1 Hz "H71PID1 ..." line carries the
+ * userspace state (PID 1 comm/state/syscall/wchan) even when the kernel
+ * itself stays quiet; the 4 MiB window ends before the 8 MiB DTB capture.
+ */
+#define LIVE_LOG_OFF	0x300000UL
+#define LIVE_LOG_MAX	0x400000UL
+
+static void live_log_start(int logfd)
+{
+	pid_t pid;
+	int kfd;
+
+	if (logfd < 0) {
+		kmsg("<3>H71-INIT: live log: no partition");
+		return;
+	}
+	kfd = open("/dev/kmsg", O_RDONLY | O_NONBLOCK);
+	if (kfd < 0) {
+		kmsg("<3>H71-INIT: live log: kmsg open failed (%d)", errno);
+		return;
+	}
+
+	pid = fork();
+	if (pid == 0) {
+		char b[2048];
+		char hb[512];
+		loff_t pos = LIVE_LOG_OFF;
+		long next_hb = 0;
+		int n, m;
+
+		for (;;) {
+			n = read(kfd, b, sizeof(b) - 1);
+			if (n > 0) {
+				if (pos + n > (loff_t)(LIVE_LOG_OFF + LIVE_LOG_MAX))
+					pos = LIVE_LOG_OFF;
+				(void)pwrite(logfd, b, n, pos);
+				pos += n;
+				(void)fdatasync(logfd);
+			}
+
+			m = 0;
+			if (uptime_ms() >= next_hb) {
+				collect_pid1_state();
+				m = snprintf(hb, sizeof(hb), "%s\n", pid1_diag);
+				next_hb = uptime_ms() + 1000;
+			}
+			if (m > 0) {
+				if (pos + m > (loff_t)(LIVE_LOG_OFF + LIVE_LOG_MAX))
+					pos = LIVE_LOG_OFF;
+				(void)pwrite(logfd, hb, m, pos);
+				pos += m;
+				(void)fdatasync(logfd);
+			}
+			if (n <= 0)
+				usleep(20000);
+		}
+		_exit(0);
+	}
+	if (pid > 0)
+		kmsg("<6>H71-INIT: live: eMMC log pid %d at +0x%x",
+		     (int)pid, (unsigned)LIVE_LOG_OFF);
+}
+
 static void hybrid_main(void)
 {
 	char *const av[] = { (char *)"init", NULL };
-	int logfd, sp;
+	int logfd = -1, sp = 0;
 	extern char **environ;
 
+#ifdef H71_LIVE
+	kmsg("<6>H71-INIT: hybrid up (pid %d) - live serial, one eMMC snapshot",
+	     (int)getpid());
+#else
 	kmsg("<6>H71-INIT: hybrid up (pid %d) - ring saver + stock android init",
 	     (int)getpid());
+#endif
 
 	mount_pseudo();
 
+#ifdef H71_LIVE
+	/* One pre-handover snapshot, then a line-by-line eMMC log that also
+	 * survives a hard power-off (the USB relay cannot). */
+	logfd = open_log_partition();
+	if (logfd >= 0)
+		save_ring(logfd, 0);
+	/* No custom gadget: the helper binds the stock vendor g1 gadget
+	 * (ffs.adb + acm.h71) once adbd and FunctionFS are up. */
+	live_log_start(logfd);
+	h71_host_adb_helper();
+	kmsg("<6>H71-INIT: live: HANDOVER NOW");
+#else
 	logfd = open_log_partition();
 	if (logfd < 0) {
 		logfd = open("/dev/block/by-name/sysdumpdb", O_WRONLY);
@@ -1030,7 +1807,23 @@ static void hybrid_main(void)
 	if (sp > 0)
 		kmsg("<6>H71-INIT: hybrid: saver pid %d, handing over to "
 		     "the stock init", (int)sp);
+#endif
 
+	/* Stock first-stage init's SwitchRoot() moves every mount in
+	 * /proc/mounts into the new root.  Our /sys2 (and its configfs child)
+	 * has no /system/sys2 target - /system is a read-only ext4 - so the
+	 * MS_MOVE fails ENOENT and init LOG(FATAL)s into reboot("bootloader")
+	 * (live9 logged: H71-MOUNT dev='/sys2' dir='/system/sys2'
+	 * flags=0x2000 ret=-2).  Detach it before the handover: the USB
+	 * gadget is already bound and stock init mounts its own /sys. */
+	if (umount2(SYSFS_ROOT, MNT_DETACH) != 0)
+		kmsg("<3>H71-INIT: live: unmount %s failed (%d)",
+		     SYSFS_ROOT, errno);
+	else
+		kmsg("<6>H71-INIT: live: detached %s before handover",
+		     SYSFS_ROOT);
+
+	fixpkg_try();
 	execve("/system/bin/init", av, environ);
 	kmsg("<3>H71-INIT: hybrid: execve(/system/bin/init) failed (%d)",
 	     errno);
