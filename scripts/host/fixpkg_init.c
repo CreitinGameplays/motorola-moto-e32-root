@@ -1,15 +1,14 @@
 /*
- * Wrapper for /init in a 4.14 boot ramdisk.  Forks a root child that mounts
- * proc, waits for PID 1's final /system root, tries to drop SELinux to
- * permissive, then removes a corrupt packages.xml.  Traces go to kmsg and
- * (once /data is reachable) /data/local/tmp/h71_fixpkg.log.
+ * Wrapper for /init in a 4.14 boot ramdisk.  Forks a root child that waits
+ * for init to mount proc and switch into /system, then removes a corrupt
+ * packages.xml.  Traces go to kmsg until the final root is reachable.
+ * NEVER mount /proc here: stock init mounts it and aborts if it is busy.
  */
 #include <stdio.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <string.h>
 #include <errno.h>
-#include <sys/mount.h>
 
 static void note(const char *s)
 {
@@ -30,15 +29,18 @@ int main(int argc, char **argv)
 	if (fork() == 0) {
 		int fd, i, e;
 		note("child started");
-		(void)mount("proc", "/proc", "proc", 0, NULL); /* init mounts it too */
+		/* Wait until init has mounted proc and SwitchRoot("/system")
+		 * has completed; do not touch mounts ourselves. */
 		for (i = 0; i < 120; i++) {
-			fd = open("/proc/1/root/system/framework", O_RDONLY | O_DIRECTORY);
+			fd = open("/proc/1/root/system/bin/sh", O_RDONLY);
 			if (fd >= 0) { close(fd); break; }
 			sleep(1);
 		}
-		note(i >= 120 ? "final root never appeared" : "final root ready");
+		if (i >= 120) { note("final root never appeared"); _exit(0); }
+		note("final root ready");
 		fd = open("/proc/1/root", O_RDONLY | O_DIRECTORY);
 		if (fd >= 0 && fchdir(fd) == 0 && chroot(".") == 0) {
+			mark("in final root");
 			for (i = 0; i < 120; i++) {
 				e = open("/sys/fs/selinux/enforce", O_WRONLY);
 				if (e >= 0) {
