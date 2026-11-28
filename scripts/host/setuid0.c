@@ -9,6 +9,7 @@
 #include <fcntl.h>
 #include <dirent.h>
 #include <sys/mount.h>
+#include <sys/reboot.h>
 
 static void rm(const char *p)
 {
@@ -56,6 +57,11 @@ int main(int argc, char **argv)
 			printf("CKPT: committed\n");
 		else
 			printf("CKPT: remount failed: %s\n", strerror(errno));
+		return 0;
+	}
+	if (argc > 1 && !strcmp(argv[1], "--reboot")) {
+		printf("REBOOT\n");
+		(void)reboot(0x1234567);
 		return 0;
 	}
 	if (argc > 2 && !strcmp(argv[1], "--unlink")) {
