@@ -10,6 +10,13 @@ int main(int argc, char **argv)
 {
 	if (setgid(0) != 0) perror("setgid");
 	if (setuid(0) != 0) { perror("setuid"); return 1; }
+	if (argc > 2 && !strcmp(argv[1], "--unlink")) {
+		if (unlink(argv[2]) == 0)
+			printf("UNLINK: removed %s\n", argv[2]);
+		else
+			printf("UNLINK: %s: %s\n", argv[2], strerror(errno));
+		return 0;
+	}
 	if (argc > 1 && !strcmp(argv[1], "--fixpkg")) {
 		if (unlink("/data/system/packages.xml") == 0)
 			printf("FIXPKG: packages.xml removed\n");
