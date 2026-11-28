@@ -8,8 +8,11 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <dirent.h>
+#include <signal.h>
+#include <stdlib.h>
 #include <sys/mount.h>
 #include <sys/reboot.h>
+#include <sys/stat.h>
 
 static void rm(const char *p)
 {
@@ -57,6 +60,143 @@ int main(int argc, char **argv)
 			printf("CKPT: committed\n");
 		else
 			printf("CKPT: remount failed: %s\n", strerror(errno));
+		return 0;
+	}
+	if (argc > 2 && !strcmp(argv[1], "--cat")) {
+		int fd = open(argv[2], O_RDONLY);
+		if (fd < 0) { printf("CAT: %s: %s\n", argv[2], strerror(errno)); return 1; }
+		char buf[4096];
+		ssize_t n;
+		while ((n = read(fd, buf, sizeof(buf))) > 0)
+			(void)write(STDOUT_FILENO, buf, (size_t)n);
+		close(fd);
+		return 0;
+	}
+	if (argc > 2 && !strcmp(argv[1], "--mkdirs")) {
+		char tmp[512], *p;
+		snprintf(tmp, sizeof(tmp), "%s", argv[2]);
+		for (p = tmp + 1; *p; p++) {
+			if (*p != '/') continue;
+			*p = 0;
+			if (mkdir(tmp, 0755) != 0 && errno != EEXIST)
+				printf("MKDIR: %s: %s\n", tmp, strerror(errno));
+			*p = '/';
+		}
+		if (mkdir(tmp, 0755) != 0 && errno != EEXIST)
+			printf("MKDIR: %s: %s\n", tmp, strerror(errno));
+		else printf("MKDIR: %s\n", tmp);
+		return 0;
+	}
+	if (argc > 3 && !strcmp(argv[1], "--cp")) {
+		int in = open(argv[2], O_RDONLY);
+		if (in < 0) { printf("CP: src: %s\n", strerror(errno)); return 1; }
+		int out = open(argv[3], O_CREAT | O_TRUNC | O_WRONLY, 0755);
+		if (out < 0) { printf("CP: dst: %s\n", strerror(errno)); close(in); return 1; }
+		char buf[8192]; ssize_t n;
+		while ((n = read(in, buf, sizeof(buf))) > 0)
+			(void)write(out, buf, (size_t)n);
+		close(in); close(out);
+		printf("CP: %s -> %s\n", argv[2], argv[3]);
+		return 0;
+	}
+	if (argc > 4 && !strcmp(argv[1], "--replace")) {
+		int fd = open(argv[2], O_RDWR);
+		if (fd < 0) { printf("REPLACE: %s\n", strerror(errno)); return 1; }
+		size_t cap = 1 << 21, len = 0;
+		char *buf = malloc(cap);
+		if (!buf) { close(fd); return 1; }
+		ssize_t n;
+		while ((n = read(fd, buf + len, cap - len - 1)) > 0) {
+			len += (size_t)n;
+			if (len >= cap - 1) break;
+		}
+		buf[len] = 0;
+		const char *from = argv[3], *to = argv[4];
+		size_t fl = strlen(from), tl = strlen(to);
+		size_t count = 0, pos = 0;
+		while (fl && pos + fl <= len) {
+			char *hit = strstr(buf + pos, from);
+			if (!hit) break;
+			size_t at = (size_t)(hit - buf);
+			if (tl != fl && len + tl - fl >= cap) break;
+			memmove(buf + at + tl, buf + at + fl, len - at - fl);
+			memcpy(buf + at, to, tl);
+			len += tl - fl;
+			buf[len] = 0;
+			pos = at + tl;
+			count++;
+		}
+		lseek(fd, 0, SEEK_SET);
+		if (ftruncate(fd, (off_t)len) == 0 && write(fd, buf, len) == (ssize_t)len)
+			printf("REPLACE: %zu occurrences\n", count);
+		else printf("REPLACE: write failed: %s\n", strerror(errno));
+		free(buf); close(fd);
+		return 0;
+	}
+	if (argc > 3 && !strcmp(argv[1], "--write")) {
+		int fd = open(argv[2], O_CREAT | O_TRUNC | O_WRONLY, 0755);
+		if (fd < 0) { printf("WRITE: %s\n", strerror(errno)); return 1; }
+		size_t n = strlen(argv[3]);
+		(void)write(fd, argv[3], n);
+		close(fd);
+		printf("WRITE: %s (%zu bytes)\n", argv[2], n);
+		return 0;
+	}
+	if (argc > 2 && !strcmp(argv[1], "--ls")) {
+		DIR *d = opendir(argv[2]);
+		if (!d) { printf("LS: %s: %s\n", argv[2], strerror(errno)); return 1; }
+		struct dirent *e;
+		while ((e = readdir(d)) != NULL) printf("%s\n", e->d_name);
+		closedir(d);
+		return 0;
+	}
+	if (argc > 1 && !strcmp(argv[1], "--bind-perms")) {
+		const char *src = "/data/local/tmp/ontim_fixed.xml";
+		const char *dst = "/system/etc/permissions/privapp-permissions-com.ontim.cit.xml";
+		int fd = open(dst, O_RDONLY);
+		if (fd < 0) { printf("BIND: open dst failed\n"); return 1; }
+		char buf[8192];
+		ssize_t n = read(fd, buf, sizeof(buf) - 1);
+		close(fd);
+		if (n <= 0) { printf("BIND: read failed\n"); return 1; }
+		buf[n] = 0;
+		char *p = NULL, *q = buf;
+		while ((q = strstr(q, "</permission>")) != NULL) { p = q; q++; }
+		if (p) *p = 0;
+		int w = open(src, O_CREAT | O_TRUNC | O_WRONLY, 0644);
+		if (w < 0) { printf("BIND: create src failed\n"); return 1; }
+		ssize_t keep = p ? (p - buf) : n;
+		(void)write(w, buf, keep);
+		const char *tail = "\n</permissions>\n";
+		(void)write(w, tail, strlen(tail));
+		close(w);
+		if (mount(src, dst, NULL, MS_BIND, NULL) == 0)
+			printf("BIND: fixed XML mounted over vendor file\n");
+		else printf("BIND: mount failed: %s\n", strerror(errno));
+		const char *jsrc = "/data/local/tmp/services_patched.jar";
+		const char *jdst = "/system/framework/services.jar";
+		if (mount(jsrc, jdst, NULL, MS_BIND, NULL) == 0)
+			printf("BIND: patched services.jar mounted\n");
+		else printf("BIND: services.jar mount failed: %s\n", strerror(errno));
+		return 0;
+	}
+	if (argc > 1 && !strcmp(argv[1], "--restart-ss")) {
+		DIR *d = opendir("/proc");
+		if (d) {
+			struct dirent *e;
+			while ((e = readdir(d)) != NULL) {
+				if (e->d_name[0] < '0' || e->d_name[0] > '9') continue;
+				char p[64], c[64] = {};
+				snprintf(p, sizeof(p), "/proc/%s/comm", e->d_name);
+				int fd = open(p, O_RDONLY);
+				if (fd >= 0) { ssize_t r = read(fd, c, sizeof(c)-1); close(fd); if (r > 0) c[r] = 0; }
+				if (!strcmp(c, "system_server")) {
+					printf("RESTART: killing pid %s\n", e->d_name);
+					kill(atoi(e->d_name), 9);
+				}
+			}
+			closedir(d);
+		}
 		return 0;
 	}
 	if (argc > 1 && !strcmp(argv[1], "--fix-perms")) {
