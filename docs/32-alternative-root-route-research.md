@@ -128,6 +128,81 @@ and `packages.xml` can be repaired. Keep `boot_a` rescue intact.
    each step with offsets derived on this firmware, never hardcoded from
    another device.
 
+## Verification on 2026-11-29 (current device state)
+
+### RO→RW probe: built, tested, NOT usable as-is here
+
+`scripts/mali/mali_rorw_probe.c` (built with the VPS NDK r30, pushed as
+`artifacts/mali_rorw_probe`) exercised the CVE-2022-22706 flow against a
+0444 scratch file in `/data/local/tmp` (safe: one byte, restored, file
+unlinked). Result on the stock kernel in the current crash-looping state:
+
+```
+[i] import: gpu_va=0x41000 va_pages=1 flags=0x4007
+[i] pin job event=0x4003          # BASE_JD_EVENT_JOB_INVALID
+[i] cookie-offset: SIGBUS on write
+[i] cpuva-offset: mmap failed (Out of memory)
+[-] RO->RW NOT CONFIRMED
+```
+
+Cause: on 64-bit JM contexts every import is forced into the SAME_VA zone,
+so `gpu_va` is a **cookie**, not a real GPU VA. The external-resource atom
+(`BASE_JD_REQ_EXTERNAL_RESOURCES`) needs a real VA for
+`kbase_region_tracker_find_region_enclosing_address()`, so it returns
+`JOB_INVALID` and never calls `kbase_jd_user_buf_pin_pages()`; the alias VMA
+then faults with SIGBUS. `BASE_MEM_IMPORT_SHARED` pins at import but maps in
+the SAME_VA zone and the cookie/VA mmap offsets did not produce a usable
+alias either. Turning this into a working primitive needs additional
+reasoning (e.g. obtaining the region's real VA via a MEM_ALIAS into a
+same-VA allocation) — **not a quick win for the current recovery**.
+
+### BROM FDL2 `write_part`: verified tooling, most likely to work
+
+Static verification of the Windows tool (no flash performed):
+
+```
+D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release\spd_dump.exe
+  write_part
+  write_part part_name/part_id FILE       <- write a whole partition
+  write_parts|write_parts_a|write_parts_b save_location
+  w_mem_to_part_offset                    <- used by brom_set_slot.ps1 for misc
+```
+
+`scripts/host/brom_set_slot.ps1` already proves the chain
+`exec_addr 0x65015f08` (CVE-2022-38694) → `fdl fdl1` → `fdl fdl2` → `exec`
+→ partition write works on this exact device (it rewrites the 1 MB `misc`
+partition and reads it back). The fastboot signature gate lives in U-Boot
+and does not apply to FDL2 writes after the bypass. Therefore writing the
+Magisk-patched boot image directly from BROM:
+
+```text
+exec_addr 0x65015f08, fdl fdl1 0x65000800, fdl fdl2 0x9efffe00, exec,
+write_part boot_b artifacts\kernel-build\boot_perf_magisk.img, reset
+```
+
+is the **highest-confidence alternative root route** in the current state:
+it needs no Android userspace, no `mali_kroot`, and no fastboot flash. It
+still needs a fresh BootROM window (Power+Vol Down + cable, per
+[14](14-brom-recovery-runbook.md)) and explicit user confirmation before
+writing `boot_b`; `boot_a` rescue stays untouched.
+
+## Non-GPU alternatives available online (2026-11-29 search)
+
+| Route | Public material | Verdict for this unit |
+| --- | --- | --- |
+| **CVE-2022-38694 — Unisoc BootROM unchecked write / FDL signature bypass** | `TomKing062/CVE-2022-38694_unlock_bootloader` (explicit `ums9230` = T606/T612/T616 support, addresses `0x65015f08` / `0x65000800` / `0x9efffe00`), `nethgraves/Unisoc_UBL`, `DiegoPtit/unisoc_tools`, SailfishOS UMS9230 flashing wiki. The wiki documents exactly: `spd_dump exec_addr ... fdl ... fdl2 ... exec w <partition> <image> reset`. | **Best non-GPU route.** OS patch level cannot fix a BootROM bug; our `brom_set_slot.ps1` already proves the exact bypass + FDL2 + partition-write chain on this device. `spd_dump.exe` in `D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release` exposes `write_part part_name/part_id FILE`. Writing the Magisk boot image to `boot_b` gives persistent root with no Android userspace, no GPU and no `mali_kroot`. Needs a fresh BootROM window and user confirmation. |
+| CVE-2019-2215 (Binder `binder_thread` UAF) | Public 4.14 PoCs (`ashfaq` Android kernel exploitation workshop, BlueFrost) run from `adb shell`, no GPU. | **Patched here.** The stock source has the fix: `BINDER_LOOPER_STATE_POLL` and `binder_inner_proc_lock()` in `binder_poll()` (`drivers/android/binder.c:4744`), so the exploit's freed-thread wait-queue trick no longer applies. |
+| CVE-2020-0041 (Binder OOB write) | Public exploit with Sony Xperia 1/5 (kernel 4.14, Android 11) hardcoded offsets. | Security patch level 2024-02-05; would need full port of offsets and is almost certainly patched. Not worth pursuing. |
+| CVE-2023-20938 (Binder UAF, Android Red Team) | Detailed public write-up + exploit. | Affects **GKI 5.4/5.10 only**; this device is non-GKI 4.14. |
+| CVE-2023-32832 / CVE-2023-32837 (MediaTek JPEG/GED drivers) | Project Zero write-up with public PoC. | **MediaTek only**; Unisoc T606 has neither driver. |
+| CVE-2024-23380 (Qualcomm VBO IOMMU UAF) | Public write-up/exploit. | GPU + Qualcomm-only; not applicable. |
+| Dirty Pipe (CVE-2022-0847) | Trivial public PoCs. | Needs kernel >= 5.8; this is 4.14. |
+
+Conclusion: **the only high-confidence, non-GPU root route available for this
+exact device in its current state is the BROM/FDL2 CVE-2022-38694 chain with
+`w`/`write_part` on `boot_b`** — everything else is either patched, tied to
+another SoC/GPU, or needs kernel 5.x.
+
 ## Sources
 
 * Arm Mali GPU kernel driver security bulletin (2021-2023 disclosures)
