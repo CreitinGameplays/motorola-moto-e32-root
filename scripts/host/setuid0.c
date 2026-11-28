@@ -59,6 +59,28 @@ int main(int argc, char **argv)
 			printf("CKPT: remount failed: %s\n", strerror(errno));
 		return 0;
 	}
+	if (argc > 1 && !strcmp(argv[1], "--fix-perms")) {
+		const char *path = "/system/etc/permissions/privapp-permissions-com.ontim.cit.xml";
+		if (mount("/dev/block/dm-5", "/", "ext4", MS_REMOUNT,
+			  "rw,seclabel,relatime") != 0)
+			printf("PERMS: remount / rw failed: %s\n", strerror(errno));
+		int fd = open(path, O_RDWR);
+		if (fd < 0) { printf("PERMS: open failed: %s\n", strerror(errno)); return 1; }
+		char buf[8192];
+		ssize_t n = read(fd, buf, sizeof(buf) - 1);
+		if (n <= 0) { printf("PERMS: read failed\n"); close(fd); return 1; }
+		buf[n] = 0;
+		char *p = NULL, *q = buf;
+		while ((q = strstr(q, "</permission>")) != NULL) { p = q; q++; }
+		if (p) {
+			*p = 0;
+			if (ftruncate(fd, p - buf) == 0)
+				printf("PERMS: truncated stray tag at %d\n", (int)(p - buf));
+			else printf("PERMS: truncate failed: %s\n", strerror(errno));
+		} else printf("PERMS: no stray tag found\n");
+		close(fd);
+		return 0;
+	}
 	if (argc > 1 && !strcmp(argv[1], "--reboot")) {
 		printf("REBOOT\n");
 		(void)reboot(0x1234567);
