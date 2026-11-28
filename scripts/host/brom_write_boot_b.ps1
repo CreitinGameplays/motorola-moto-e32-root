@@ -5,6 +5,7 @@ param(
     # Nothing is written unless this switch is passed.
     [switch]$ConfirmWrite,
     [string]$Image = $(Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "artifacts\kernel-build\boot_perf_magisk.img"),
+    [string]$ExpectedHash = "49D74B204D6E11D3FCC626DEF9CCF74AE9F73ABD40AFA48E832F7BD6FC1BB3C6",
     [string]$FirmwareDir = $(if ($env:HAWAII_FIRMWARE_DIR) { $env:HAWAII_FIRMWARE_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\withcboot" }),
     [string]$Fdl2Path = $(if ($env:HAWAII_FDL2) { $env:HAWAII_FDL2 } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\candidate_fdl2_readonly.bin" }),
     [string]$ReadDir = $(if ($env:HAWAII_READ_DIR) { $env:HAWAII_READ_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\readback_write" })
@@ -28,7 +29,7 @@ $expected = @{
     $fdl1 = "153F3A33074D6EE9AE22EBD9580ADDCBBA6970B45C5D6A6E6D5B23723C259C15"
     (Join-Path $FirmwareDir "fdl2-dl.bin") = "499F75FBC911CFFD8E44ED8E8F23F83C8090F677F79E3885FFD011FDCBA2F6BF"
     $Fdl2Path = "06ED520CB4B273782649B1481BC3860DB790BFFAC1594A6DC8180882A61D29C2"
-    $Image = "49D74B204D6E11D3FCC626DEF9CCF74AE9F73ABD40AFA48E832F7BD6FC1BB3C6"
+    $Image = $ExpectedHash
 }
 foreach ($path in $expected.Keys) {
     if (-not (Test-Path -LiteralPath $path)) { throw "Required file missing: $path" }
