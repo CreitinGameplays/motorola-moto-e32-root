@@ -1,23 +1,27 @@
 /*
- * Wrapper for /init in a 4.14 boot ramdisk.  Forks a root child that waits
- * until PID 1 has switched into /system and /data is mounted, writes a
- * trace to /data/local/tmp/h71_fixpkg.log, drops SELinux to permissive if
- * possible, then deletes a corrupt packages.xml.  Execs real init after.
+ * Wrapper for /init in a 4.14 boot ramdisk.  Forks a root child that mounts
+ * proc, waits for PID 1's final /system root, tries to drop SELinux to
+ * permissive, then removes a corrupt packages.xml.  Traces go to kmsg and
+ * (once /data is reachable) /data/local/tmp/h71_fixpkg.log.
  */
 #include <stdio.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <string.h>
 #include <errno.h>
+#include <sys/mount.h>
 
+static void note(const char *s)
+{
+	int fd = open("/dev/kmsg", O_WRONLY);
+	if (fd >= 0) { dprintf(fd, "<6>H71-FIXPKG: %s\n", s); close(fd); }
+}
 static void mark(const char *s)
 {
 	int fd = open("/data/local/tmp/h71_fixpkg.log",
 		      O_WRONLY | O_CREAT | O_APPEND, 0666);
-	if (fd >= 0) {
-		dprintf(fd, "%s\n", s);
-		close(fd);
-	}
+	if (fd >= 0) { dprintf(fd, "%s\n", s); close(fd); }
+	note(s);
 }
 
 int main(int argc, char **argv)
@@ -25,17 +29,16 @@ int main(int argc, char **argv)
 	(void)argc; (void)argv;
 	if (fork() == 0) {
 		int fd, i, e;
-		mark("child started");
-		for (i = 0; i < 90; i++) {
+		note("child started");
+		(void)mount("proc", "/proc", "proc", 0, NULL); /* init mounts it too */
+		for (i = 0; i < 120; i++) {
 			fd = open("/proc/1/root/system/framework", O_RDONLY | O_DIRECTORY);
 			if (fd >= 0) { close(fd); break; }
 			sleep(1);
 		}
-		mark(i >= 90 ? "final root never appeared" : "final root ready");
+		note(i >= 120 ? "final root never appeared" : "final root ready");
 		fd = open("/proc/1/root", O_RDONLY | O_DIRECTORY);
 		if (fd >= 0 && fchdir(fd) == 0 && chroot(".") == 0) {
-			/* SELinux policy is loaded later in boot; wait for the
-			 * enforce node and try to disable enforcement first. */
 			for (i = 0; i < 120; i++) {
 				e = open("/sys/fs/selinux/enforce", O_WRONLY);
 				if (e >= 0) {
@@ -46,7 +49,6 @@ int main(int argc, char **argv)
 				}
 				sleep(1);
 			}
-			if (i == 120) mark("no enforce node");
 			for (i = 0; i < 300; i++) {
 				if (access("/data/system/packages.xml", F_OK) == 0) {
 					if (unlink("/data/system/packages.xml") == 0)
@@ -62,7 +64,7 @@ int main(int argc, char **argv)
 				sleep(1);
 			}
 			if (i == 300) mark("packages.xml never appeared");
-		} else mark("chroot failed");
+		} else note("chroot failed");
 		_exit(0);
 	}
 	{
