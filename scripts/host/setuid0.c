@@ -1,16 +1,54 @@
 /* Tiny helper for the temporary 4.14 repair kernel: call setuid(0), which
- * that kernel allows for AID_SHELL, then either run --fixpkg (unlink the
- * corrupt XML while caps are still live) or exec a shell.
+ * that kernel allows for AID_SHELL, then perform the repair in-process
+ * (capabilities are lost on exec) before optionally exec'ing a shell.
  */
 #include <unistd.h>
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <dirent.h>
 #include <sys/mount.h>
+
+static void rm(const char *p)
+{
+	if (unlink(p) == 0) printf("RM: %s\n", p);
+	else if (errno != ENOENT) printf("RM: %s: %s\n", p, strerror(errno));
+}
+
 int main(int argc, char **argv)
 {
 	if (setgid(0) != 0) perror("setgid");
 	if (setuid(0) != 0) { perror("setuid"); return 1; }
+
+	if (argc > 1 && !strcmp(argv[1], "--purge-pm")) {
+		static const char *const files[] = {
+			"/data/system/packages.xml",
+			"/data/system/packages-backup.xml",
+			"/data/system/package-cstats.list",
+			"/data/system/package-usage.list",
+			"/data/system/package-dex-usage.list",
+			"/data/system/install_sessions.xml",
+			"/data/system/package-restrictions.xml",
+			"/metadata/vold/checkpoint",
+		};
+		unsigned i;
+		for (i = 0; i < sizeof(files)/sizeof(files[0]); i++) rm(files[i]);
+		int dfd = open("/data/system/package_cache", O_RDONLY | O_DIRECTORY);
+		if (dfd >= 0) {
+			DIR *d = fdopendir(dfd);
+			if (d) {
+				struct dirent *e;
+				while ((e = readdir(d)) != NULL) {
+					if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, "..")) continue;
+					if (unlinkat(dfd, e->d_name, 0) == 0)
+						printf("RM: package_cache/%s\n", e->d_name);
+				}
+				closedir(d);
+			} else close(dfd);
+		}
+		return 0;
+	}
 	if (argc > 1 && !strcmp(argv[1], "--commit-ckpt")) {
 		if (mount("/dev/block/dm-7", "/data", "none",
 			  MS_REMOUNT | MS_NOATIME | MS_NOSUID | MS_NODEV,
@@ -21,19 +59,7 @@ int main(int argc, char **argv)
 		return 0;
 	}
 	if (argc > 2 && !strcmp(argv[1], "--unlink")) {
-		if (unlink(argv[2]) == 0)
-			printf("UNLINK: removed %s\n", argv[2]);
-		else
-			printf("UNLINK: %s: %s\n", argv[2], strerror(errno));
-		return 0;
-	}
-	if (argc > 1 && !strcmp(argv[1], "--fixpkg")) {
-		if (unlink("/data/system/packages.xml") == 0)
-			printf("FIXPKG: packages.xml removed\n");
-		else
-			printf("FIXPKG: unlink failed: %s\n", strerror(errno));
-		if (unlink("/data/system/packages-backup.xml") != 0)
-			printf("FIXPKG: backup unlink: %s\n", strerror(errno));
+		rm(argv[2]);
 		return 0;
 	}
 	argv[0] = (char *)"sh";
