@@ -18,6 +18,9 @@ param(
 #
 # Use only with explicit user confirmation; boot_a rescue is NOT touched.
 $ErrorActionPreference = "Stop"
+# spd_dump runs with the firmware directory as CWD; always hand it an absolute
+# image path (a relative repo path would silently fail to open).
+$Image = (Resolve-Path -LiteralPath $Image).Path
 $spdDir = $(if ($env:HAWAII_SPD_DIR) { $env:HAWAII_SPD_DIR } else { "D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release" })
 $spdCmd = $(Get-Command spd_dump -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
 $exe = if ($spdCmd) { $spdCmd } else { Join-Path $spdDir "spd_dump.exe" }
