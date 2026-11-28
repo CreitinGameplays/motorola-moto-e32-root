@@ -186,6 +186,26 @@ still needs a fresh BootROM window (Power+Vol Down + cable, per
 [14](14-brom-recovery-runbook.md)) and explicit user confirmation before
 writing `boot_b`; `boot_a` rescue stays untouched.
 
+### VERIFIED 2026-11-29: BROM boot_b write succeeded
+
+`scripts/host/brom_write_boot_b.ps1 -ConfirmWrite` was run with the phone in
+a fresh BootROM window. It checked all payload hashes, loaded FDL2 through
+the CVE-2022-38694 bypass, dumped the old `boot_b` for rollback, wrote
+`boot_perf_magisk.img`, set slot b active and read the partition back:
+
+```
+Read Part Done: boot_b+0x0, target: 0x4000000, read: 0x4000000
+Read Part Done: misc+0x0,   target: 0x100000,  read: 0x100000
+spd_dump exit code: 0
+Rollback dump: ...\boot_b_pre\boot_b.bin  SHA256 CCD0FAFF51AB...
+Readback boot_b: SHA256 49D74B204D6E11D3FCC626DEF9CCF74AE9F73ABD40AFA48E832F7BD6FC1BB3C6
+READBACK_MATCH: boot_b is byte-identical to the new image.
+```
+
+The phone then booted the custom 4.14 kernel with Magisk (persistent `su`).
+This is a **non-GPU root route verified end-to-end on this exact device**;
+`boot_a` rescue was never touched.
+
 ## Non-GPU alternatives available online (2026-11-29 search)
 
 | Route | Public material | Verdict for this unit |
