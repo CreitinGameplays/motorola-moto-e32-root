@@ -333,3 +333,62 @@ is gone and this procedure has to be repeated.
 - [ ] `adb shell "su -c 'id'"` -> `u:r:magisk:s0`
 - [ ] `getenforce` -> `Enforcing` (not Permissive)
 
+## 10. Restoring /data/adb after a factory reset (2026-11-29)
+
+A Magisk-patched `boot_b` alone is **not** enough after a wipe: `/data/adb`,
+the database and the module configs all live in userdata. Install the Magisk
+APK again (`artifacts/Magisk-v31.1.apk`), open it once and grant `su` to the
+shell in the Superuser tab.
+
+The pre-format backup is in `artifacts/pre-format-backup-20261128/adb_config/`.
+Its layout is **one level deeper** than `/data/adb` for several items
+(the backup helper was called with `DEST=<dir>/<name>`):
+
+| Backup path | Correct device path |
+| --- | --- |
+| `adb_config/magisk.db` | `/data/adb/magisk.db` |
+| `adb_config/modules/modules/*` | `/data/adb/modules/*` |
+| `adb_config/post-fs-data.d/post-fs-data.d/*` | `/data/adb/post-fs-data.d/*` |
+| `adb_config/post-mount.d/post-mount.d/*` | `/data/adb/post-mount.d/*` |
+| `adb_config/service.d/service.d/*` | `/data/adb/service.d/*` |
+| `adb_config/{rezygisk,treat_wheel,tricky_store,persist}/*` | `/data/adb/<same>/*` |
+| `adb_config/lspd/*` | `/data/adb/lspd/*` (already correct) |
+
+A flat `cp -a restore_adb/. /data/adb/` creates nested directories and, worse,
+overwrites the freshly created valid `magisk.db` with the old one, which had
+been read as FBE ciphertext:
+
+```
+E/Magisk(  485): sqlite3(line:195): file is not a database
+W/Magisk(  485): su: request rejected (10232)
+```
+
+The app then shows **Magisk: Not Installed** even though `magiskd` is running
+(`magisk -v` -> `31.1:MAGISK:R`, `ps -A | grep magiskd`). Magisk 31.1 does not
+self-heal a corrupt database: `open_and_init_db()` only deletes the file when
+the schema version is *newer* than supported, not when `PRAGMA user_version`
+fails.
+
+**Repair (proven):** boot the debug 4.14 kernel
+`artifacts/testimages/boot_414_rootkernel2.img` via BROM (`docs/34`), then use
+`artifacts/setuid0_new` (rebuilt from `scripts/host/setuid0.c` with a dynamic
+`/data` device lookup for `--commit-ckpt`; the old binary hardcodes `dm-7`).
+That kernel permits `setuid(0)` for AID_SHELL and boots Permissive, so:
+
+```sh
+adb push artifacts/setuid0_new /data/local/tmp/setuid0
+adb shell chmod 755 /data/local/tmp/setuid0
+adb shell '/data/local/tmp/setuid0 -c "id"'   # uid=0(root), Permissive
+# delete /data/adb/magisk.db*, un-nest the dirs per the table above,
+# and REMOVE /data/adb/post-fs-data.d/zz_bindrepair.sh (old PM patch hook)
+adb shell /data/local/tmp/setuid0 --commit-ckpt
+adb reboot
+```
+
+On the next boot magiskd creates a fresh valid `magisk.db` (`SQLite format 3`),
+the Magisk app shows the granted Shell entry in Superuser, and `su -c id`
+returns `u:r:magisk:s0`. Flash the clean daily-driver image back afterwards
+(`docs/34`) to restore SELinux Enforcing. Restore a system app that was
+disabled with `pm uninstall --user 0` via `pm install-existing <package>`
+(e.g. `com.motorola.timeweatherwidget`, the clock widget).
+
