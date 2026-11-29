@@ -24,3 +24,7 @@ desktop.ini
 # Python caches (scripts/host)
 __pycache__/
 *.pyc
+
+# Generated aggregate diff: reproducible from the numbered patch series in
+# patches/kernel-sprd/branch-hawaii-diag/. Kept locally, not tracked.
+/patches/kernel-sprd/branch-hawaii-diag/hawaii-diag-full.diff

@@ -12,3 +12,9 @@
 *.img binary
 *.apk binary
 *.zip binary
+*.dtb binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ko binary
+*.o binary
