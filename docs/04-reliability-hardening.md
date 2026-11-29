@@ -1,4 +1,4 @@
-# Root exploit hardening & reliability (2026-10-29)
+# 04 - Root exploit hardening & reliability (2026-10-29)
 
 Companion to `docs/03-root-exploit.md`. This page documents the hardening work
 done on `scripts/mali/mali_kroot.c` after the first successful root, the failure

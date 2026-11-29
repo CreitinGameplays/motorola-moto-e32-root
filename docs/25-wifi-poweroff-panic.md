@@ -1,4 +1,4 @@
-# Wi-Fi power-off panic (2026-11-17): our in-tree sprdwl_ng had no SDIO teardown
+# 25 - Wi-Fi power-off panic (2026-11-17): in-tree sprdwl_ng had no SDIO teardown
 
 Turning Wi-Fi off on the phone rebooted the kernel with
 `kernel_panic,fatal_exception_in_interrupt` ~0.2 s after the module was

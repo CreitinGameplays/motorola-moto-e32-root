@@ -1,7 +1,7 @@
 # 20 - GPU clock: the 600 / 650 / 850 MHz question (Mali-G57 on T606)
 
 State of the facts, gathered 2026-11-03 (no code changed yet). All file
-references are the kernel tree (`~/kernel-sprd`, branch `hawaii-diag`).
+references are the kernel tree (`$KERNEL_TREE`, branch `hawaii-diag`).
 
 ## 1. What the device tree actually offers
 
@@ -128,7 +128,7 @@ BROM recovery - details in
 So on this board 650 MHz is the qualified maximum with the current glue
 path; the 768/850 MHz levels are not reachable without a different
 approach (candidate: 768-only, post-boot, voltage maps kept - needs an
-explicit go before trying; two BROM recoveries were needed today).
+explicit go before trying; two BROM recoveries were needed on 2026-11-03).
 
 ## 3d. Final results (2026-11-03 evening): the trim is enforced in HARDWARE
 

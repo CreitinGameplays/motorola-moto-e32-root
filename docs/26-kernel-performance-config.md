@@ -1,4 +1,4 @@
-# Kernel performance config defaults (2026-11-21)
+# 26 - Kernel performance config defaults (2026-11-21)
 
 `build.sh` now applies a small set of runtime tuning options to *every*
 build, on top of the stock config (which was already well tuned).  The
@@ -116,5 +116,5 @@ Oops/panic.  Wi-Fi now associates on the 5 GHz network (5200 MHz) and
 survives off/on cycles - a bonus the stock configs never had.  Evidence:
 `docs/evidence/2026-11-21-kernel-perf-config.txt` and
 `docs/evidence/2026-11-21-perf-flash.txt`.  The previous output set is
-backed up on the VPS as `~/kernel-out-before-perf`; if needed, power-cycle
+backed up on the build host as `<build-out>-before-perf`; if needed, power-cycle
 once to fall back to the slot-a rescue.

@@ -1,4 +1,4 @@
-# Flashing a custom kernel image via BootROM (Moto E32 / UMS9230)
+# 34 - Flashing a custom kernel image via BootROM (Moto E32 / UMS9230)
 
 `fastboot flash boot_b` is signature-gated on this device, so every boot write
 uses the Unisoc BootROM FDL2 path (CVE-2022-38694). `boot_a` is a rescue image
@@ -10,8 +10,8 @@ A flashable image is a stock-shaped AOSP boot image with the custom arm64
 `Image` in the kernel slot and a valid AVB hash footer:
 
 ```sh
-# On the VPS (kernel tree with the local patches):
-scp vps-box:~/kernel-out-fixpkg/Image ./debug_Image
+# On the build host (kernel tree with the local patches):
+scp <build-host>:<kernel-out>/Image ./debug_Image
 
 # Locally, repack + sign (same header/cmdline/dtb/ramdisk as the base):
 python scripts/host/pack_and_sign_boot.py ./debug_Image \
@@ -38,7 +38,7 @@ any machine:
 | Purpose | Default / override |
 | --- | --- |
 | `spd_dump` executable | `spd_dump` on `PATH`, else `$HAWAII_SPD_DIR/spd_dump.exe` |
-| FDL1 / exploit payload / FDL2 | `$HAWAII_FIRMWARE_DIR` (defaults to the author's `firmware/hawaii_xt2227_fdl/withcboot`) |
+| FDL1 / exploit payload / FDL2 | `-FirmwareDir` or `$HAWAII_FIRMWARE_DIR` (e.g. `<tools-dir>/firmware/hawaii_xt2227_fdl/withcboot`) |
 | extra read-only FDL2 | `$HAWAII_FDL2` |
 | rollback dumps / logs | `$HAWAII_READ_DIR` |
 | AVB key | `artifacts/kernel-build/avb-test-key.pem` |

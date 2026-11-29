@@ -1,4 +1,4 @@
-# Device Profile: Motorola Moto E32 (XT2227-1, "hawaii")
+# 00 - Device Profile: Motorola Moto E32 (XT2227-1, "hawaii")
 
 ## Hardware / build
 - Model: moto e32 (XT2227-1), codename `hawaii`

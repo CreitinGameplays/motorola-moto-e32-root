@@ -1,4 +1,4 @@
-# Non-destructive PackageManager state repair (2026-11-28)
+# 33 - Non-destructive PackageManager state repair (2026-11-28)
 
 Context: after deleting a corrupt `/data/system/packages.xml` during the 7.1
 bring-up work, Android 11 would no longer boot on the debug 4.14 kernel. The
@@ -112,5 +112,5 @@ image. `boot_a` rescue was never touched.
 
 `adb reboot autodloader` enters Unisoc BootROM (`1782:4d00`) but **erases
 splloader**; recovery requires reflashing splloader/uboot from BROM. We have
-backups in `D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\readback\`, but the
+backups in `$TOOLS/firmware/hawaii_xt2227_fdl/readback/`, but the
 physical power+VolDown+cable sequence remains the reliable entry method.

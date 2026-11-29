@@ -1,4 +1,4 @@
-# Vendor module rebuild for WiFi + camera on the custom kernel (plan, 2026-11-02)
+# 17 - Vendor module rebuild for WiFi + camera on the custom kernel (plan, 2026-11-02)
 
 State: the custom kernel boots Android fully (GPU via Magisk autoload), but
 WiFi and camera are dead because their vendor kernel modules refuse to load:

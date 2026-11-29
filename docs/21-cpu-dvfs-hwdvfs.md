@@ -158,7 +158,7 @@ Revert: `echo 8 > cpu0/target`, restore 0x0016B903 to 0x84/0x88.
 
 * Binning: T606-2 silicon at 1.82 GHz @ 0.95 V is NOT qualified by
   Unisoc for this SKU (the T612 bin is).  Worst case = crash/hang ->
-  panic reboot restores everything (the GPU experiments today survived
+  panic reboot restores everything (the GPU experiments on 2026-11-03 survived
   8 such reboots; boot_b/Magisk are unaffected).
 * The governor may re-target the work index (performance governor holds
   its max OPP = work 6/8); watch `target` and re-echo if it drifts.

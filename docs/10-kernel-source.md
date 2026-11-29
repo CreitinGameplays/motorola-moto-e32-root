@@ -1,4 +1,4 @@
-# Exact kernel source for the Moto E32 ("hawaii", Unisoc T606)
+# 10 - Exact kernel source for the Moto E32 ("hawaii", Unisoc T606)
 
 Status: **public source found and verified; the measured gap to the shipping
 build is closed by a backport** (2026-10-29).
@@ -413,7 +413,7 @@ images with `Please verify the signature!` (tested on `boot_b`, `misc`,
 A `dd` write from rooted Android works in principle but is a one-way trip,
 because nothing can be flashed back afterwards. The full boot-critical backup
 (25 partitions, hash-verified) lives with your stock backups
-(`$TOOLS/backups/<backup-dir>/` in the author's layout - keep it safe, it is
+(`$TOOLS/backups/<backup-dir>/` - keep it safe, it is
 the only way back from a bad write).
 
 Known risk if it is flashed: the vendor modules (notably `mali_kbase.ko`) are
@@ -485,4 +485,4 @@ phone.
 | `artifacts/kernel-src/*.defconfig`, `*_diff_config` | the exact build inputs fetched from the public tree |
 
 | `patches/kernel-sprd/branch-hawaii-diag/` | the whole working branch (`hawaii-diag`) as an applyable series on top of `c4e610cd`, incl. the diag instrumentation, the in-tree Mali driver (r28p0 DDK + qogirl6 glue + the `power_control_init` abort fix), `phone.config` and the flat diff |
-| `https://github.com/CreitinGameplays/motorola-moto-e32-kernel` | public history of that branch: a root import commit with the vendor tree verbatim + the 17 real commits (visible diffs, tree hash identical); refresh with `~/kernel-diag/scripts/export_to_github.sh` on the build VM |
+| `https://github.com/CreitinGameplays/motorola-moto-e32-kernel` | public history of that branch: a root import commit with the vendor tree verbatim + the 17 real commits (visible diffs, tree hash identical); refresh with `<kernel-tree>/scripts/export_to_github.sh` on the build host |

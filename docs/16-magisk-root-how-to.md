@@ -12,18 +12,19 @@ Result: `magiskd` runs on every boot, `adb shell su` works without any
 exploit, Zygisk modules can be installed, and the bootloader stays unlocked
 (`ro.boot.flash.locked=0`, `verifiedbootstate=orange`).
 
-Proven 2026-10-31 with Magisk v31.1 on this device. The image that is
-actually flashed is the Magisk-patched boot image
-(sha256 `90416c09...cad3c`) - its build is the whole point of this how-to.
+Proven with Magisk v31.1 on this device. The 2026-10-31 image had SHA-256
+`90416c09...cad3c` (historical); after the 2026-11-29 factory reset `boot_b`
+carries the clean custom 4.14 + Magisk image `boot_perf_magisk.img`
+(`49d74b20…`, see docs/33 and docs/34). Building a patched image is still the
+core of this how-to.
 
 **Path variable:** every code block below uses `$TOOLS`, the directory
 where the big external binaries live on your machine (adb/platform-tools,
 avbtool, the stock partition backups, firmware/FDL dumps, Magisk apk).
-Set it in each shell before running a block - the author's value is only
-an example:
+Set it in each shell before running a block:
 
 ```bash
-TOOLS="D:/AndroidSDKTools"      # bash blocks
+TOOLS="<your-tools-dir>"        # bash blocks
 export MSYS2_ARG_CONV_EXCL="*" # Git Bash on Windows: also this
 ```
 
@@ -119,8 +120,8 @@ stage in `$TOOLS/pi/stage/`, or extract it from the APK
 | - | `dos2unix` shim: `#!/system/bin/sh` + `exec cat` |
 
 ```bash
-TOOLS="D:/AndroidSDKTools"     # <-- YOUR big-tools dir (see the top of this doc)
-# PowerShell: $TOOLS="D:/AndroidSDKTools"
+TOOLS="<your-tools-dir>"        # <-- YOUR big-tools dir (see the top of this doc)
+# PowerShell: $TOOLS="<your-tools-dir>"
 adb push "$TOOLS/pi/stage" /data/local/tmp/pi/stage
 adb push "$TOOLS/backups/hawaii-2026-10-30/backup/boot_b.img" /data/local/tmp/pi/stock_boot_b.img
 adb shell chmod 755 /data/local/tmp/pi/stage/*

@@ -23,17 +23,15 @@ Proven once, 2026-10-30: reset to Android in ~74 s, stock `boot_b` restored.
 | Backups | `$TOOLS\backups\<your-backup-dir>\` |
 | `adb` | from PATH, or wherever your platform-tools live |
 
-> `$TOOLS` is your big-tools directory (see README "Paths"); the author's
-> value is `D:\AndroidSDKTools`, used as the scripts' last-resort default.
+> `$TOOLS` is your big-tools directory (see README "Paths"). Scripts take
+> `-FirmwareDir` / `HAWAII_FIRMWARE_DIR` and otherwise resolve tools on `PATH`.
 
-> **Note (2026-10-31):** `/data/local/tmp` on the test device was cleaned up
-> (2.67 GB -> 76 MB). The on-device scratch files used by the recovery path -
-> `set_slot_b_tries1.sh`, `boot_b.prev.img`, `mali_kroot` - are not all there
-> any more: push `set_slot_b_tries1.sh` from
-> `scripts/device/set_slot_b_tries1.sh` and `mali_kroot` from
-> `artifacts/mali_kroot` before use. The rescue image itself
-> (`artifacts/rescue/boot_rescue_restore.img`) is still on the device at
-> `/data/local/tmp/boot_rescue_restore.img` and on the host.
+> **On-device scratch:** after a factory reset `/data/local/tmp` is empty.
+> Re-push any files the recovery path needs: `set_slot_b_tries1.sh` from
+> `scripts/device/set_slot_b_tries1.sh`, `mali_kroot` from
+> `artifacts/mali_kroot` (both gitignored build outputs) and the rescue image
+> `artifacts/rescue/boot_rescue_restore.img` from the host. Keep only the
+> files needed for the current test on the device.
 
 The scripts verify these hashes themselves and abort on mismatch, so never
 edit the payloads in place.
@@ -82,7 +80,7 @@ enumerates as `1782:4D00` — that means the SPL, not the kernel, failed.
 ## 2. Fix: force slot `a`
 
 ```powershell
-cd C:\Users\<YourUser>\moto-root-test
+cd <repo-root>
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File scripts\host\brom_set_slot.ps1 -Slot a -ConfirmWrite `
   -WaitMinutes 45 -MaxAttempts 20
@@ -115,7 +113,7 @@ stock image and reboots.
 ## 3. Verify
 
 ```powershell
-$TOOLS = 'D:\AndroidSDKTools'          # <-- YOUR big-tools dir
+$TOOLS = '<tools-dir>'                 # <-- YOUR big-tools dir
 & "$TOOLS\adb\adb.exe" devices          # or just: adb devices
 adb shell "uname -a; getprop ro.boot.slot_suffix; getprop ro.boot.verifiedbootstate"
 ```

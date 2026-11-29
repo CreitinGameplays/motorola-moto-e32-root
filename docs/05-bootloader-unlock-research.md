@@ -1,4 +1,4 @@
-# Bootloader unlock research (Moto E32 / hawaii)
+# 05 - Bootloader unlock research (Moto E32 / hawaii)
 
 Investigation for `todo.md`: is there a **software** bootloader-unlock exploit for
 this device? The Moto E32 has no official Motorola unlock support

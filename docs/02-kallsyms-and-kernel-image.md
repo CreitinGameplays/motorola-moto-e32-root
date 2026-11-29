@@ -1,4 +1,4 @@
-# Kernel Image Dump and kallsyms Recovery (Moto E32, 4.14.199)
+# 02 - Kernel Image Dump and kallsyms Recovery (Moto E32, 4.14.199)
 
 Status: **solved** (2026-10-28). Full kallsyms table recovered from the live
 kernel image; symbolized ELF generated; key root symbols resolved.

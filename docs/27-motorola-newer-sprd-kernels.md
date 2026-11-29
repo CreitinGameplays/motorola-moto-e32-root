@@ -85,7 +85,7 @@ And the boot-critical subset:
 
 ## Candidate A in detail: Linux 5.4.210, Moto E13 branch `tlb33`
 
-Cloned for inspection to a VPS scratch tree (`~/kernel-sprd-5.4` in this
+Cloned for inspection to a VPS scratch tree (`$KERNEL_TREE_54` in this
 investigation), shallow + blobless, ~1.2 GiB worktree, 72,016 tracked files:
 
 ```sh
@@ -146,7 +146,7 @@ How it was identified:
   `model = "Spreadtrum UMS9230 6H10 Board"` / `compatible = "sprd,ums9230-6h10"`
   (the G04s codename is `lion`; its bootloader banner also says `lion-...`).
 
-Cloned for inspection to `~/kernel-sprd-g04s` (shallow/blobless, ~1.3 GiB,
+Cloned for inspection to `$KERNEL_TREE_G04S` (shallow/blobless, ~1.3 GiB,
 75,777 files). It is a **GKI 2.0** tree: `gki_defconfig`, `build.config.gki.*`,
 `sprd_gki.fragment`, no `sprd_qogirl6_defconfig`, no `modules/` directory, no
 `drivers/gpu/arm` and no `drivers/gpu/drm/sprd`. Vendor pieces are modular
@@ -194,8 +194,8 @@ Why it is *not* close enough:
 
 ## Porting the board DTS and building with the 4.14 config (2026-11-22)
 
-VPS scratch tree: `~/kernel-sprd-5.4` (branch `android-13-release-tlb33`),
-out-of-tree build in `~/l54out`. **Nothing was flashed.**
+VPS scratch tree: `$KERNEL_TREE_54` (branch `android-13-release-tlb33`),
+out-of-tree build in `$OUT_54`. **Nothing was flashed.**
 
 ### The DTS port
 
@@ -227,9 +227,9 @@ was kept as-is. One syntax delta: `KEY_GOOGLE` no longer exists in 5.4's
 Build commands (all on the VPS, `clang 19` / `ld.lld` from Debian):
 
 ```sh
-K=~/kernel-sprd-5.4; OUT=~/l54out
+K=$KERNEL_TREE_54; OUT=$OUT_54
 mkdir -p "$OUT"
-cp ~/kernel-out/kernel.config "$OUT/.config"      # the 4.14 daily-driver config
+cp $KERNEL_TREE_414/kernel.config "$OUT/.config"  # the 4.14 daily-driver config
 cd "$K"
 make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
      LLVM=1 LLVM_IAS=1 olddefconfig
@@ -270,7 +270,7 @@ from the 4.14 config.
   `sprd,pwm-ocp8135b`, `sprd,fingerprint-fpsensor`, `egis,fingerprint`,
   `sprd,usb_cable_eint`, `sy,sy6970_chg`, `richtek,rt9467_chg`,
   `awinic,aw9610x_sar` and the 4850000 uAh battery capacity.
-* **Full kernel build succeeds.** `~/l54out/arch/arm64/boot/Image` =
+* **Full kernel build succeeds.** `$OUT_54/arch/arm64/boot/Image` =
   18,778,128 B, SHA256 `2a764350cd05e447b4af4b28735749420e9c4c892bdf40f5bf285228229789fa`,
   banner `Linux version 5.4.210+ ... Debian clang 19.1.7 / LLD 19.1.7`.
   `System.map` and the two DTBs are in the same output tree. The base DTB is
@@ -372,7 +372,7 @@ Additional kernel-side porting needed for the modules to build:
   build.
 
 **Result: 58 out-of-tree `.ko` modules built** (71.9 MB total) in
-`~/l54out/modules_out/` on the VPS, including every module the stock device
+`$OUT_54/modules_out/` on the VPS, including every module the stock device
 loads that is available in this tree:
 
 | module | size | purpose |
@@ -409,7 +409,7 @@ build-only):
 * Enabled `CONFIG_AW9610X_SAR=y` in the kernel (in-tree SAR driver, loaded on
   the stock device).
 
-**Final totals: 60 `.ko` modules** (85.4 MB) in `~/l54out/modules_out/`, full
+**Final totals: 60 `.ko` modules** (85.4 MB) in `$OUT_54/modules_out/`, full
 list with SHA256s in `artifacts/kernel-build/module54_manifest.txt`. Final
 kernel Image SHA256
 `99c5f838b7cbaf67f3a4d237b525ac8ed50f234358f0bccec24d410eaea8258f`; DTBs

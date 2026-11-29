@@ -32,7 +32,7 @@ Slot `a` holds the proven restore rescue (`fc3ca0ef...44c0`), which repairs
 `boot_b` from an embedded stock blob and reboots into Android. It was
 verified end-to-end before this happened.
 
-That fallback never completes. The phone is now permanently black.
+That fallback never completes. At that point the phone was permanently black.
 
 ## The decisive observation: no logo, ever
 
@@ -225,7 +225,7 @@ UMS9230-UFS family (XT2227-4, same RORS31.335-58-1 build) reports:
   is **not** part of recovery. It must not be loaded or written in this plan.
 
 Those artifacts are staged under your firmware directory
-(`$TOOLS/firmware/hawaii_xt2227_fdl/` in the author's layout; the BROM
+(`$TOOLS/firmware/hawaii_xt2227_fdl/`; the BROM
 scripts take `-FirmwareDir`, or `HAWAII_FIRMWARE_DIR` in the
 environment).  The guarded offline
 patcher verifies the known input bytes and writes a separate candidate
@@ -430,9 +430,9 @@ crc 0x49b9de16 = computed -> VALID   boot order: b, a
 That is the same block the rescue's earlier restore test produced, so a
 normal reboot boots slot `b` again without burning a retry.
 
-**Side effect to remember:** `boot_b` is now the stock image again, so the
-Magisk root and the custom kernel are gone from it. Runtime root is *not*
-lost, though: `/data/local/tmp/mali_kroot` still elevates to `uid=0` on the
+**Side effect to remember:** after that recovery `boot_b` was the stock image
+again, so Magisk root and the custom kernel were gone from it. Runtime root
+was *not* lost: `/data/local/tmp/mali_kroot` still elevated to `uid=0` on the
 stock kernel (verified right after recovery, `getprop` reports `Permissive`,
 `ROOTPROOF_0_Permissive`). That is enough to flash `boot_b` and resume
 [12](12-slot-b-testing-channel.md) without re-rooting.

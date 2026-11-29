@@ -1,4 +1,4 @@
-# Kexec hang research (2026-11-05)
+# 24 - Kexec hang research (2026-11-05)
 
 Deep-research notes behind the kexec iteration strategy for booting the
 mainline (7.1-rc1) kernel on the Moto E32 from the running 4.14. Companion
@@ -109,7 +109,7 @@ Suspected cause of the empty pstore after the *successful* self-test jump:
 kexec-tools' legacy `locate_hole` only respects the `/memory` node (not
 `reserved-memory`), and the ramoops zone (0xfff80000..0x100000000) sits
 inside a memory bank - so loads could clobber the ring. **Disproven** with
-the debug kexec-tools build (`-DDEBUG`, `~/kexecdbg` on the VPS,
+the debug kexec-tools build (`-DDEBUG`, `$KEXEC_DEBUG_TREE` on the build host,
 `kexec_dbg` on the phone): the 4-segment layout of the self-test combo is
 placed bottom-up in the first bank and nothing comes near the ring -
 

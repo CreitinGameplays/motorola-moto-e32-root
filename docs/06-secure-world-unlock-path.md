@@ -1,4 +1,4 @@
-# Secure-world unlock path: the `miscdata` `VerifiedBoot-UNLOCK` marker
+# 06 - Secure-world unlock path: the `miscdata` `VerifiedBoot-UNLOCK` marker
 
 Follow-up to [05](05-bootloader-unlock-research.md). Static analysis of the
 U-Boot image found the **actual unlock state machine** and the SMC service it

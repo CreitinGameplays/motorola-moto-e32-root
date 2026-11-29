@@ -1,18 +1,21 @@
 # 15 - Play Integrity on the unlocked Moto E32 (no bootloader relock)
 
-> **Path variable:** `$TOOLS` below is the big-tools directory on the host
-> (adb, backups, sideload zips, screenshots) - the author's value is
-> `$TOOLS`.  Substitute your own.
+> **Path variable:** `$TOOLS` below is the directory on the host holding
+> adb, backups, sideload zips and screenshots. Substitute your own path.
 
 
 Shells: bash blocks = Git Bash on Windows (the doc uses
 `MSYS_NO_PATHCONV=1`, equivalent to `MSYS2_ARG_CONV_EXCL="*"`); device-side
 snippets are meant to run inside an adb root shell as marked. See README
 "Shell conventions".
-Date started: 2026-10-31
-Status: **BASIC passes, DEVICE still open** (updated 2026-10-31 15:35)
+Date started: 2026-10-31. This is a dated work log: the module stack below
+is the one measured on 2026-10-31; after the 2026-11-29 factory reset the
+backups were restored again (see docs/33/16) and the verdicts should be
+re-measured before relying on them.
 
-- persistent Magisk root works on `boot_b` (bootloader still unlocked);
+Status as of 2026-10-31 15:35: **BASIC passes, DEVICE still open**
+
+- persistent Magisk root worked on `boot_b` (bootloader unlocked);
   the full rooting procedure is written up in
   [`docs/16-magisk-root-how-to.md`](16-magisk-root-how-to.md);
 - **MEETS_BASIC_INTEGRITY is stable** across boots (last check s29, 14:35);
@@ -37,7 +40,7 @@ bootloader** and without losing the current setup:
 - stock Android 11 (RORS31.335-58-1, security patch 2024-02-05), GMS 26.43.30
 - bootloader unlocked in software via the `miscdata` marker
   (`ro.boot.flash.locked=0`, `ro.boot.verifiedbootstate=orange`)
-- `boot_a` = the proven restore rescue; `boot_b` = stock Android
+- `boot_a` = the proven restore rescue; `boot_b` = the Android image under test
 - root is **persistent Magisk** on `boot_b` (the runtime exploit `mali_kroot`
   is kept only as an independent path - it forces SELinux Permissive and
   breaks the BASIC verdict)

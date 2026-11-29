@@ -198,7 +198,7 @@ Evidence: [evidence/2026-10-30-slot-b-channel-working.txt](evidence/2026-10-30-s
   that is the point of keeping the blob inside the image.
 * Unisoc BROM/FDL remains the fallback if `boot_a` itself is ever lost.
 
-## Update 2026-10-31: the channel carries a Magisk boot image
+## Historical (2026-10-31, superseded by docs/33): the channel carries a Magisk boot image
 
 The same channel now runs **persistent root** instead of a test kernel:
 Magisk v31.1 patched the *stock* `boot_b` ramdisk (kernel untouched), the

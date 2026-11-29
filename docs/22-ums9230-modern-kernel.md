@@ -1,4 +1,4 @@
-# 21 - Modern-kernel research: how new can the Moto E32 go? (6.x / 7.x)
+# 22 - Modern-kernel research: how new can the Moto E32 go? (6.x / 7.x)
 
 Date: 2026-11-04. Research only - nothing built or flashed yet.
 
@@ -125,7 +125,7 @@ Date: 2026-11-04. Research only - nothing built or flashed yet.
 
 ## First boot on the device (2026-11-04)
 
-The fork was cloned to the VPS (`~/linux-ums9230`, branch `hawaii-test`),
+The fork was cloned to the build host (`$KERNEL_TREE_FORK`, branch `hawaii-test`),
 the 4.14 v5 on-panel indicator ported (`include/linux/diag_stage.h`,
 `head.S` pre-MMU bar in the new `primary_entry`/PI layout, `setup.c` and
 `main.c` hooks; `dcache_clean_inval_poc()` replaces `__flush_dcache_area`),
@@ -349,7 +349,7 @@ research and mechanism analysis: `docs/22-kexec-hang-research.md`.
 
 ## 2026-11-11: the 7.1 tree is published as branch "7.1"
 
-The 7.1-rc1 bring-up tree (VPS `~/linux-ums9230`, upstream base
+The 7.1-rc1 bring-up tree (build host `$KERNEL_TREE_FORK`, upstream base
 `codeberg.org/ums9230-mainline/linux` branch `ums9230`) is now published
 as the **`7.1` branch** of
 <https://github.com/CreitinGameplays/motorola-moto-e32-kernel> (the
@@ -393,7 +393,7 @@ top.  The tree content is byte-identical to the working branch.
 
 The tree had **no untracked and no ignored files** (everything is
 tracked, the biggest tracked file is 23 MB - under GitHub's 100 MB
-per-file limit), and the builds happen out-of-tree in `~/l71out`, so
+per-file limit), and the builds happen out-of-tree in `$OUT_71`, so
 nothing stale or cache-like was published.  The appended local section
 covers what the hawaii workflow could drop into the tree (in-tree
 `.config`, `out/`, `build/`, `l71out/`, patch/diff/editor leftovers).

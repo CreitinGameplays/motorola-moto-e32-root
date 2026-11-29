@@ -23,7 +23,7 @@ DONT_NEED-UAF memory layout.
 
 ## Reverse-engineering evidence on the live source
 
-Stock kernel tree on the VPS (`~/kernel-sprd`, branch `4.14`) contains the
+Stock kernel tree on the VPS (`$KERNEL_TREE_414`, branch `4.14`) contains the
 vulnerable code verbatim:
 
 1. `drivers/gpu/arm/midgard/mali_kbase_mem_linux.c:1640` and `:1650`
@@ -120,7 +120,7 @@ and `packages.xml` can be repaired. Keep `boot_a` rescue intact.
    verify the second mapping is writable and that a write is visible in the
    first mapping.
 2. Dump `kbase` ioctl struct layouts from the vendor headers in
-   `~/kernel-sprd/drivers/gpu/arm/midgard/` (the kernel-side and userspace
+   `$KERNEL_TREE_414/drivers/gpu/arm/midgard/` (the kernel-side and userspace
    ABI must match the shipped `libGLES_mali.so` / r28p0 `mali.ko`).
 3. Identify a root-owned process that maps libc and calls a chosen function
    with attacker-influenced data; validate injection in a throwaway boot.
@@ -161,7 +161,7 @@ same-VA allocation) — **not a quick win for the current recovery**.
 Static verification of the Windows tool (no flash performed):
 
 ```
-D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release\spd_dump.exe
+$TOOLS/spd/spd_dump_LibUSB_Release/spd_dump.exe
   write_part
   write_part part_name/part_id FILE       <- write a whole partition
   write_parts|write_parts_a|write_parts_b save_location
@@ -210,7 +210,7 @@ This is a **non-GPU root route verified end-to-end on this exact device**;
 
 | Route | Public material | Verdict for this unit |
 | --- | --- | --- |
-| **CVE-2022-38694 — Unisoc BootROM unchecked write / FDL signature bypass** | `TomKing062/CVE-2022-38694_unlock_bootloader` (explicit `ums9230` = T606/T612/T616 support, addresses `0x65015f08` / `0x65000800` / `0x9efffe00`), `nethgraves/Unisoc_UBL`, `DiegoPtit/unisoc_tools`, SailfishOS UMS9230 flashing wiki. The wiki documents exactly: `spd_dump exec_addr ... fdl ... fdl2 ... exec w <partition> <image> reset`. | **Best non-GPU route.** OS patch level cannot fix a BootROM bug; our `brom_set_slot.ps1` already proves the exact bypass + FDL2 + partition-write chain on this device. `spd_dump.exe` in `D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release` exposes `write_part part_name/part_id FILE`. Writing the Magisk boot image to `boot_b` gives persistent root with no Android userspace, no GPU and no `mali_kroot`. Needs a fresh BootROM window and user confirmation. |
+| **CVE-2022-38694 — Unisoc BootROM unchecked write / FDL signature bypass** | `TomKing062/CVE-2022-38694_unlock_bootloader` (explicit `ums9230` = T606/T612/T616 support, addresses `0x65015f08` / `0x65000800` / `0x9efffe00`), `nethgraves/Unisoc_UBL`, `DiegoPtit/unisoc_tools`, SailfishOS UMS9230 flashing wiki. The wiki documents exactly: `spd_dump exec_addr ... fdl ... fdl2 ... exec w <partition> <image> reset`. | **Best non-GPU route.** OS patch level cannot fix a BootROM bug; our `brom_set_slot.ps1` already proves the exact bypass + FDL2 + partition-write chain on this device. `spd_dump.exe` in `$TOOLS/spd/spd_dump_LibUSB_Release` exposes `write_part part_name/part_id FILE`. Writing the Magisk boot image to `boot_b` gives persistent root with no Android userspace, no GPU and no `mali_kroot`. Needs a fresh BootROM window and user confirmation. |
 | CVE-2019-2215 (Binder `binder_thread` UAF) | Public 4.14 PoCs (`ashfaq` Android kernel exploitation workshop, BlueFrost) run from `adb shell`, no GPU. | **Patched here.** The stock source has the fix: `BINDER_LOOPER_STATE_POLL` and `binder_inner_proc_lock()` in `binder_poll()` (`drivers/android/binder.c:4744`), so the exploit's freed-thread wait-queue trick no longer applies. |
 | CVE-2020-0041 (Binder OOB write) | Public exploit with Sony Xperia 1/5 (kernel 4.14, Android 11) hardcoded offsets. | Security patch level 2024-02-05; would need full port of offsets and is almost certainly patched. Not worth pursuing. |
 | CVE-2023-20938 (Binder UAF, Android Red Team) | Detailed public write-up + exploit. | Affects **GKI 5.4/5.10 only**; this device is non-GKI 4.14. |

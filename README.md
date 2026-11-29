@@ -1,6 +1,7 @@
 # motorola-moto-e32-root
 
-> Note: The main host used was Windows 10 and some of the required files (such as Android SDK, firmware files and others) were moved to an external disk (D:) to save C: storage space.
+> Large, non-reproducible inputs (SDK, firmware, build outputs) are kept
+> outside the repository - see **Paths** below.
 
 Runtime root on the **Motorola Moto E32 (XT2227-1, "hawaii", Unisoc T606)**
 via the ARM Mali GPU use-after-free **CVE-2021-28663 / CVE-2021-28664**, and
@@ -10,58 +11,42 @@ The exploit turns the Mali `kbase` UAF into kernel physical read/write, then
 patches its own `cred` (uid/gid/capabilities) and `selinux_state.enforcing`.
 Root survives until reboot and is inherited by the parent adb shell.
 
-> **Status (2026-11-03): two root paths are live on this unit, and the
-> custom kernel boots Android fully - with KVM and the whole vendor
-> module stack.**
+> **Status (2026-11-29): persistent Magisk root is active on the daily driver.**
 >
-> 1. **Runtime root (the exploit)** - working and hardened. Final build
->    verified **5/5 fresh boots and 3/3 same-boot reruns**, first attempt,
->    2-5 s per run, no panic. It needs no unlock and no pre-existing root and
->    it writes nothing to flash, but the elevation is **lost on reboot**.
->    Note: it only works on the **stock** kernel (it needs the vendor Mali
->    module's memory layout); on the custom kernel Magisk `su` is the only
->    root path.
-> 2. **Persistent root (Magisk 31.1)** - the device's current state. A
->    Magisk-patched `boot_b` (stock kernel, patched ramdisk) is flashed, so
->    root survives reboots and Zygisk modules can run. The bootloader is
->    unlocked (software `VerifiedBoot-UNLOCK` marker in `miscdata`).
->    Module stack and Play Integrity results: `docs/15-play-integrity.md`;
->    how the image was flashed: `docs/12-slot-b-testing-channel.md`.
-> 3. **Custom kernel (in-tree Mali)** - the kernel built from source now
->    boots the phone all the way: `sys.boot_completed=1`, SurfaceFlinger
->    running, GPU probed (`Probed as mali0`) by a Magisk module that loads
->    the in-tree `mali_kbase.ko` at post-fs-data, Magisk `su` Enforcing.
->    Kernel history: [motorola-moto-e32-kernel](https://github.com/CreitinGameplays/motorola-moto-e32-kernel);
+> 1. **Persistent root (Magisk 31.1)** - `boot_b` carries the custom 4.14
+>    kernel with a Magisk-patched ramdisk (`boot_perf_magisk.img`, SHA-256
+>    `49d74b20…`); slot `_b` is active, `su` gives `u:r:magisk:s0` and
+>    SELinux is **Enforcing**. Zygisk is enabled and the backed-up module set
+>    is restored. After `/data/system` corruption a factory reset was done;
+>    the non-destructive repair chain and the pre-format backup are in
+>    `docs/33` and `artifacts/pre-format-backup-20261128/`. Flashing is done
+>    through BootROM (`docs/34`), not fastboot; see also `docs/16`.
+> 2. **Runtime root (the exploit)** - CVE-2021-28663/28664 UAF turned into
+>    kernel physical read/write; hardened and verified **5/5 fresh boots and
+>    3/3 same-boot reruns**, first attempt, 2-5 s, no panic. It needs no unlock
+>    and no pre-existing root, but elevation is **lost on reboot** and it
+>    works on the **stock** kernel only (it needs the vendor Mali module's
+>    memory layout). **Careful:** it clears `selinux_state.enforcing`, leaving
+>    SELinux Permissive until reboot - on any boot where an integrity verdict
+>    matters, use Magisk `su` instead.
+> 3. **Custom kernel** - the 4.14 kernel built from source boots Android
+>    fully (`sys.boot_completed=1`), with the vendor module stack (Mali,
+>    Wi-Fi, camera, BT, FM, SAR) loading via Magisk modules. Kernel history:
+>    [motorola-moto-e32-kernel](https://github.com/CreitinGameplays/motorola-moto-e32-kernel);
 >    bring-up evidence: `docs/evidence/2026-11-02-mali-autoload-success.txt`.
->    **The vendor module stack loads in full on the daily "kvmcompat"
->    kernel** (docs/17 "2026-11-03 (result)", docs/18 section 8): camera
->    stack, flash IC, BT, FM, SAR sensor, `incrementalfs`, WiFi (in-tree
->    SC2355) and **KVM**: Windows 11 IoT Enterprise LTSC
->    24H2 ARM64 runs on the phone under KVM (System > About: "KVM
->    Virtual Machine", 6 vCPU, build 26100.ge_release; screenshots in
->    `screenshots/kvm_win11_screenshots/`), Debian 13 arm64 also verified.
->    See `docs/evidence/2026-11-02-kvm-verified.txt`.
-> 4. **Overclocking research: closed as fused-capped.** The GPU (650 MHz)
+> 4. **KVM** - Windows 11 IoT Enterprise LTSC 24H2 ARM64 and Debian 13 arm64
+>    were verified under KVM (screenshots in
+>    `screenshots/kvm_win11_screenshots/`, evidence
+>    `docs/evidence/2026-11-02-kvm-verified.txt`).
+> 5. **Overclocking research: closed as fused-capped.** The GPU (650 MHz)
 >    and CPU (1612 MHz, both clusters) ceilings are enforced by fused
->    per-product tables inside the DVFS engines - proven with the
->    hardware's own register content, runtime register experiments and
->    us-resolution transition captures: `docs/20-gpu-clock-dvfs.md`
->    (section 3d) and `docs/21-cpu-dvfs-hwdvfs.md` (sections 6-7). The
->    T606 is the fused-down qogirl6 grade; no software path lifts either
->    ceiling.
+>    per-product tables inside the DVFS engines: `docs/20-gpu-clock-dvfs.md`
+>    (section 3d) and `docs/21-cpu-dvfs-hwdvfs.md` (sections 6-7).
 >
-> **Careful:** the runtime exploit clears `selinux_state.enforcing`, leaving
-> SELinux **Permissive** until the next reboot. That is a tamper signal and it
-> breaks Play Integrity's BASIC verdict - on any boot where an integrity
-> verdict matters, use Magisk `su` instead of the exploit.
->
-> **Update:** the bootloader is unlocked in software, using the runtime root
-> to mint the secure-world `VerifiedBoot-UNLOCK` marker into `miscdata`. See
+> **Bootloader** unlocked in software (`miscdata` marker);
 > `docs/07-bootloader-unlock-how-to.md` and `docs/06-secure-world-unlock-path.md`.
->
-> **Proof:** an Android 15 GSI with no Motorola signature now boots on the
-> device (`ro.boot.flash.locked=0`, `verifiedbootstate=orange`,
-> `vbmeta.device_state=unlocked`) - see `docs/09-gsi-proof.md`.
+> **Proof:** an Android 15 GSI with no Motorola signature boots on the device
+> (`verifiedbootstate=orange`) - see `docs/09-gsi-proof.md`.
 
 ## Target
 
@@ -70,9 +55,9 @@ Root survives until reboot and is inherited by the parent adb shell.
 | Device | Motorola Moto E32, XT2227-1, codename `hawaii` |
 | SoC / GPU | Unisoc UMS9230 / T606, ARM64, Mali-G57 (Valhall, JM), kbase DDK r28p0 |
 | OS | Android 11, build `RORS31.335-58-1`, security patch 2024-02-05 |
-| Kernel | stock `4.14.199+-ab612c2` (`#1 SMP PREEMPT`); our custom build from the same source also boots fully - the daily driver is the stock-config + KVM "kvmcompat" build (see status #3) |
+| Kernel | stock `4.14.199+-ab612c2` (`#1 SMP PREEMPT`); the daily driver is the custom 4.14 build with a Magisk-patched ramdisk (`boot_perf_magisk.img`, see status #1) |
 | Bootloader | unlocked in software (`ro.boot.flash.locked=0`, `verifiedbootstate=orange`) |
-| Current root | Magisk 31.1 (Magisk-patched `boot_b`, slot `_b`; on the custom kernel `boot_b` holds the custom kernel + Magisk ramdisk), Zygisk Next 1.5.2 + modules; the exploit is kept as an independent path (stock kernel only) |
+| Current root | Magisk 31.1 on `boot_b` (slot `_b`), Zygisk enabled with the restored modules; the exploit is kept as an independent stock-kernel path |
 | Access needed | USB debugging, `adb` shell (uid 2000); the exploit needs **no** unlock and **no** pre-existing root |
 
 Kernel addresses and struct offsets in the exploit are hardcoded for this
@@ -125,15 +110,18 @@ firmware. Other builds need their symbols re-derived - see
 - Bootloader: the exploit works whether it is locked or unlocked (this unit has
   since been unlocked in software - see `docs/07-bootloader-unlock-how-to.md`)
 
-Paths: this project keeps the big binary dependencies out of the repo.
-The docs use **`$TOOLS`** as a variable for wherever you keep them - the
-author's value is `D:\AndroidSDKTools` (adb/platform-tools, avbtool,
-backups, firmware/FDL images, spd_dump, sideload zips) - and
-`<build-host>` for the Linux box that builds the kernel (any machine;
-the author uses a small VPS).  Build outputs land in `artifacts/`
-(gitignored).  Scripts resolve their tools in this order: explicit
-parameter > environment variable (`HAWAII_*`) > `PATH` > the author's
-layout as a last resort.
+Paths: this project keeps large binary dependencies out of the repo.
+Docs use **`$TOOLS`** for the directory holding adb/platform-tools,
+avbtool, firmware/FDL images, `spd_dump`, backups and sideload zips, and
+**`<build-host>`** for any Linux machine that builds kernels. Set the
+environment variables named in each script (for example
+`HAWAII_FIRMWARE_DIR`, `HAWAII_SPD_DIR`, `KERNEL_TREE`, `OUT`) or pass the
+equivalent CLI parameter. Resolution order: explicit parameter >
+environment variable > `PATH`. Build outputs land in `artifacts/`
+(gitignored). Kernel-research docs additionally use `$KERNEL_TREE`,
+`$KERNEL_TREE_414`, `$KERNEL_TREE_71`, `$OUT`, `$OUT_54`, `$OUT_71` and
+`<build-host>` as placeholders for directories on the build machine - set
+them to match your own checkout.
 
 ## Repository layout
 
@@ -174,12 +162,28 @@ docs/
   21-cpu-dvfs-hwdvfs.md     CPU hwdvfs engine: register map, decode,
                             experiments - the 1612 MHz fused ceiling,
                             proven at the deepest software-reachable level
-  evidence/                 captured successful-run logs
+  22-ums9230-modern-kernel.md  newer SPRD kernel options
+  23-7.1-flash-bringup.md   Linux 7.1 port: DTB, initramfs, serial
+  24-kexec-hang-research.md kexec experiments and hang analysis
+  25-wifi-poweroff-panic.md Wi-Fi power-off panic investigation
+  26-kernel-performance-config.md  performance config changes
+  27-motorola-newer-sprd-kernels.md  5.4/5.15 vendor branches compared
+  28-7.1-self-contained-dts-port.md  porting the board DTB to 7.1
+  29-7.1-dtbl-boot-failure.md  DT_TABLE/U-Boot boot failure analysis
+  30-7.1-host-adb-over-rndis.md  ADB over RNDIS on the 7.1 kernel
+  31-7.1-trusty-port.md     Trusty/TEE port and dm-default-key fix
+  32-alternative-root-route-research.md  non-GPU root routes
+  33-nondestructive-pm-state-repair.md  /data repair and factory reset
+  34-flash-custom-kernel-via-brom.md  writing boot_b through BROM
+  evidence/                 captured run/repro logs (raw transcripts)
 patches/
-  kernel-sprd/              the measured header delta (git patch) + the
-                            reconstructed production config fragment +
-                            branch-hawaii-diag/ (the whole kernel branch as
-                            an applicable 17-patch series)
+  kernel-sprd/              the measured header delta, config fragments and
+                            branch-hawaii-diag/ (the patch series)
+  kernel-5.4/, kernel-7.1/  DTS/UFS/WDT/Trusty port patches
+modules/                    Magisk module sources (Mali autoload, Wi-Fi,
+                            GPU DVFS, arm-wdt, ...)
+benchmarks/                 GPU/CPU benchmark captures
+screenshots/                device and KVM screenshots (device-panics/ ...)
 scripts/
   mali/                     target-side C: exploit + primitive probes
   host/                     host-side Python/PowerShell helpers
@@ -189,10 +193,8 @@ scripts/
                             slot helpers, flash crumb writer, ...)
   build.ps1 / build.sh      build the exploit with the NDK
   run_matrix.ps1            reliability matrix (N boot + run cycles)
-artifacts/                  local build output, dumps, the Mali Magisk-module
-                            skeleton (mali-module/) and research scraps
-                            (research-scraps/); all gitignored
-tools/, apks/, ...          local working data (gitignored)
+artifacts/                  local build output, images and backups; gitignored
+tools/, apks/, decompiles/, dumps/  local working data; gitignored
 ```
 
 ## Shell conventions (Windows host)
@@ -203,8 +205,7 @@ runs in - do not mix them:
 | label | where | used for |
 |---|---|---|
 | ```bash / ```sh | **Git Bash (MSYS2)** on the Windows host, or any Linux box | adb / fastboot / ssh / python one-liners / heredocs |
-| ```powershell | **Windows PowerShell** | the repo's helper scripts (`scripts\host\*.ps1`, `scripts
-un_matrix.ps1`) |
+| ```powershell | **Windows PowerShell** | the repo's helper scripts (`scripts/host/*.ps1`, `scripts/run_matrix.ps1`) |
 | unlabeled blocks | command *output* dumps, not commands | - |
 
 Gotchas that otherwise break the bash blocks on Windows:
@@ -223,11 +224,11 @@ Gotchas that otherwise break the bash blocks on Windows:
   Git-for-Windows equivalent and works too.)
 
 * Use forward-slash Windows paths in bash blocks (`C:/dir/...` style),
-  never backslashes; and for `adb push`/`adb pull` local paths use
-  `C:/Users/...` style, not MSYS `/c/Users/...` (adb.exe does not
-  understand `/c/`).
+  never backslashes; for `adb push`/`adb pull` local paths use a real
+  drive-letter path (for example `<tools-dir>/adb/adb.exe`), not MSYS
+  `/c/...` paths (adb.exe does not understand them).
 * `adb` below means whatever `adb` resolves to on your machine
-  (`D:/AndroidSDKTools/adb/adb.exe` for the author).
+  (`$TOOLS/adb/adb.exe` when platform-tools live in `$TOOLS`).
 * The build VM / any Linux box: plain bash, no Windows paths, no MSYS
   variables.
 
