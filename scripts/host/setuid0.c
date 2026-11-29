@@ -93,12 +93,30 @@ int main(int argc, char **argv)
 		return 0;
 	}
 	if (argc > 1 && !strcmp(argv[1], "--commit-ckpt")) {
-		if (mount("/dev/block/dm-7", "/data", "none",
+		/* /data's dm device changes across boots; take it from /proc/mounts */
+		char dev[256] = {};
+		FILE *f = fopen("/proc/mounts", "r");
+		if (f) {
+			char line[1024], d[256], mnt[256];
+			while (fgets(line, sizeof(line), f)) {
+				if (sscanf(line, "%255s %255s", d, mnt) == 2 &&
+				    !strcmp(mnt, "/data")) {
+					snprintf(dev, sizeof(dev), "%s", d);
+					break;
+				}
+			}
+			fclose(f);
+		}
+		if (!dev[0]) {
+			printf("CKPT: /data not found in /proc/mounts\n");
+			return 1;
+		}
+		if (mount(dev, "/data", "none",
 			  MS_REMOUNT | MS_NOATIME | MS_NOSUID | MS_NODEV,
 			  "checkpoint=enable") == 0)
-			printf("CKPT: committed\n");
+			printf("CKPT: committed (%s)\n", dev);
 		else
-			printf("CKPT: remount failed: %s\n", strerror(errno));
+			printf("CKPT: remount %s failed: %s\n", dev, strerror(errno));
 		return 0;
 	}
 	if (argc > 2 && !strcmp(argv[1], "--cat")) {
