@@ -112,7 +112,7 @@ int main(int argc, char **argv)
 		int out = open("/data/system/users/0/package-restrictions.xml",
 				O_CREAT | O_TRUNC | O_WRONLY, 0660);
 		if (out < 0) { printf("GEN: restrictions: %s\n", strerror(errno)); free(buf); return 1; }
-		const char *head = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<restrictions>\n";
+		const char *head = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<package-restrictions>\n";
 		(void)write(out, head, strlen(head));
 		unsigned count = 0;
 		char *p = buf;
@@ -126,9 +126,16 @@ int main(int argc, char **argv)
 			count++;
 			p = end;
 		}
-		const char *tail = "</restrictions>\n";
+		const char *tail = "</package-restrictions>\n";
 		(void)write(out, tail, strlen(tail));
 		close(out); free(buf);
+		static const char *const stale[] = {
+			"/data/system/users/0/package-restrictions-backup.xml",
+			"/data/system/users/0/package-restrictions.xml.reservecopy",
+			"/data/system/users/0/package-restrictions-backup-oplus.xml",
+		};
+		unsigned i;
+		for (i = 0; i < sizeof(stale) / sizeof(stale[0]); i++) rm(stale[i]);
 		printf("GEN: %u package restrictions written\n", count);
 		return 0;
 	}
