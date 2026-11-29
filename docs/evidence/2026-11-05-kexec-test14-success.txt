@@ -1,0 +1,2386 @@
+pstore at collection time (this boot's view of the previous boot):
+
+===== console-ramoops-0 =====
+ c6 DIAG: initcall kone_init
+[    1.635117] c6 DIAG: initcall koneplus_init
+[    1.635138] c6 DIAG: initcall konepure_init
+[    1.635160] c6 DIAG: initcall kovaplus_init
+[    1.635185] c6 DIAG: initcall lua_driver_init
+[    1.635202] c6 DIAG: initcall pyra_init
+[    1.635222] c6 DIAG: initcall ryos_init
+[    1.635243] c6 DIAG: initcall savu_init
+[    1.635264] c6 DIAG: initcall saitek_driver_init
+[    1.635281] c6 DIAG: initcall samsung_driver_init
+[    1.635296] c6 DIAG: initcall sjoy_driver_init
+[    1.635313] c6 DIAG: initcall sony_init
+[    1.635327] c6 DIAG: initcall speedlink_driver_init
+[    1.638775] c6 DIAG: initcall sp_driver_init
+[    1.638793] c6 DIAG: initcall ga_driver_init
+[    1.638813] c6 DIAG: initcall tm_driver_init
+[    1.638829] c6 DIAG: initcall tivo_driver_init
+[    1.638846] c6 DIAG: initcall ts_driver_init
+[    1.638862] c6 DIAG: initcall twinhan_driver_init
+[    1.638877] c6 DIAG: initcall uclogic_driver_init
+[    1.638893] c6 DIAG: initcall zp_driver_init
+[    1.638910] c6 DIAG: initcall zc_driver_init
+[    1.638925] c6 DIAG: initcall wacom_driver_init
+[    1.638946] c6 DIAG: initcall waltop_driver_init
+[    1.638961] c6 DIAG: initcall wiimote_hid_driver_init
+[    1.638978] c6 DIAG: initcall hid_init
+[    1.639017] c6 DIAG: initcall vhost_net_init
+[    1.639056] c6 DIAG: initcall vhost_init
+[    1.639063] c6 DIAG: initcall ion_system_heap_create
+[    1.639425] c6 DIAG: initcall ion_page_pool_init
+[    1.639431] c6 DIAG: initcall ashmem_init
+[    1.639528] c6 DIAG: initcall dbg_log_driver_init
+[    1.640110] c6 DIAG: initcall apsys_dvfs_register
+[    1.640538] c6 DIAG: initcall dpu_dvfs_init
+[    1.640987] c6 DIAG: initcall vsp_dvfs_init
+[    1.641242] c6 DIAG: initcall top_dvfs_init
+[    1.641676] c6 DIAG: initcall dfs_auto_freq_drvier_init
+[    1.642288] c6 DIAG: initcall extcon_class_init
+[    1.642294] c6 DIAG: initcall usb_extcon_driver_init
+[    1.642822] c6 DIAG: initcall sc27xx_adc_driver_init
+[    1.643227] c6 DIAG: initcall shub_driver_init
+[    1.643901] c6 DIAG: initcall etm_perf_init
+[    1.643951] c6 DIAG: initcall tmc_driver_init
+[    1.645919] c6 DIAG: initcall static_funnel_driver_init
+[    1.646109] c6 DIAG: initcall dynamic_funnel_driver_init
+[    1.646772] c6 DIAG: initcall replicator_driver_init
+[    1.646953] c6 DIAG: initcall etm4x_driver_init
+[    1.649668] c6 DIAG: initcall apetb_driver_init
+[    1.650716] c6 DIAG: initcall binder_init
+[    1.650737] c6 DIAG: initcall sprd_efuse_driver_init
+[    1.651189] c6 DIAG: initcall sprd_efuse_driver_init
+[    1.651435] c6 DIAG: initcall sc27xx_efuse_driver_init
+[    1.651783] c6 DIAG: initcall gpio_boardid_init
+[    1.653311] c6 DIAG: initcall trusty_irq_driver_init
+[    1.655522] c6 DIAG: initcall trusty_log_driver_init
+[    1.655784] c6 DIAG: initcall trusty_virtio_driver_init
+[    1.657547] c6 DIAG: initcall trusty_pm_init
+[    1.657560] c6 DIAG: initcall tshm_init
+[    1.657918] c6 DIAG: initcall alsa_hwdep_init
+[    1.657930] c6 DIAG: initcall alsa_timer_init
+[    1.657969] c6 DIAG: initcall alsa_pcm_init
+[    1.657978] c6 DIAG: initcall alsa_rawmidi_init
+[    1.657984] c6 DIAG: initcall snd_compress_init
+[    1.657990] c6 DIAG: initcall usb_audio_driver_init
+[    1.658035] c6 DIAG: initcall snd_soc_init
+[    1.658343] c6 DIAG: initcall sprd_pcm_driver_init
+[    1.658674] c6 DIAG: initcall sprd_pcm_routing_driver_init
+[    1.658945] c6 DIAG: initcall sprd_platform_compr_driver_init
+[    1.659246] c6 DIAG: initcall sprd_dummy_playback_codec_init
+[    1.659436] c6 DIAG: initcall pdm_driver_init
+[    1.659704] c6 DIAG: initcall sock_diag_init
+[    1.659767] c6 DIAG: initcall blackhole_init
+[    1.659775] c6 DIAG: initcall htb_module_init
+[    1.659782] c6 DIAG: initcall ingress_module_init
+[    1.659788] c6 DIAG: initcall init_u32
+[    1.659798] c6 DIAG: initcall init_fw
+[    1.659804] c6 DIAG: initcall cls_bpf_init_mod
+[    1.659809] c6 DIAG: initcall init_em_u32
+[    1.659814] c6 DIAG: initcall nfnetlink_init
+[    1.659826] c6 DIAG: initcall nfnetlink_queue_init
+[    1.659841] c6 DIAG: initcall nfnetlink_log_init
+[    1.659850] c6 DIAG: initcall nf_conntrack_standalone_init
+[    1.660055] c6 DIAG: initcall nf_ct_proto_gre_init
+[    1.660068] c6 DIAG: initcall ctnetlink_init
+[    1.660077] c6 DIAG: initcall cttimeout_init
+[    1.660084] c6 DIAG: initcall nf_conntrack_amanda_init
+[    1.660097] c6 DIAG: initcall nf_conntrack_ftp_init
+[    1.660109] c6 DIAG: initcall nf_conntrack_h323_init
+[    1.660126] c6 DIAG: initcall nf_conntrack_irc_init
+[    1.660135] c6 DIAG: initcall nf_conntrack_netbios_ns_init
+[    1.660144] c6 DIAG: initcall nf_conntrack_pptp_init
+[    1.660152] c6 DIAG: initcall nf_conntrack_sane_init
+[    1.660164] c6 DIAG: initcall nf_conntrack_sip_init
+[    1.660179] c6 DIAG: initcall nf_conntrack_tftp_init
+[    1.660189] c6 DIAG: initcall nf_log_common_init
+[    1.660194] c6 DIAG: initcall nf_nat_init
+[    1.660221] c6 DIAG: initcall nf_nat_amanda_init
+[    1.660227] c6 DIAG: initcall nf_nat_ftp_init
+[    1.660232] c6 DIAG: initcall nf_nat_irc_init
+[    1.660238] c6 DIAG: initcall nf_nat_sip_init
+[    1.660245] c6 DIAG: initcall nf_nat_tftp_init
+[    1.660250] c6 DIAG: initcall synproxy_core_init
+[    1.660262] c6 DIAG: initcall xt_init
+[    1.660271] c6 DIAG: initcall tcpudp_mt_init
+[    1.660278] c6 DIAG: initcall mark_mt_init
+[    1.660284] c6 DIAG: initcall connmark_mt_init
+[    1.660290] c6 DIAG: initcall xt_nat_init
+[    1.660297] c6 DIAG: initcall classify_tg_init
+[    1.660304] c6 DIAG: initcall connsecmark_tg_init
+[    1.660309] c6 DIAG: initcall xt_ct_tg_init
+[    1.660314] c6 DIAG: initcall dscp_tg_init
+[    1.660320] c6 DIAG: initcall hl_tg_init
+[    1.660326] c6 DIAG: initcall log_tg_init
+[    1.660331] c6 DIAG: initcall netmap_tg_init
+[    1.660336] c6 DIAG: initcall nflog_tg_init
+[    1.660340] c6 DIAG: initcall nfqueue_tg_init
+[    1.660344] c6 DIAG: initcall redirect_tg_init
+[    1.660349] c6 DIAG: initcall secmark_tg_init
+[    1.660353] c6 DIAG: initcall tproxy_tg_init
+[    1.660357] c6 DIAG: initcall tcpmss_tg_init
+[    1.660361] c6 DIAG: initcall tee_tg_init
+[    1.660366] c6 DIAG: initcall trace_tg_init
+[    1.660370] c6 DIAG: initcall idletimer_tg_init
+[    1.660405] c6 DIAG: initcall addrtype_mt_init
+[    1.660410] c6 DIAG: initcall bpf_mt_init
+[    1.660414] c6 DIAG: initcall comment_mt_init
+[    1.660419] c6 DIAG: initcall connbytes_mt_init
+[    1.660424] c6 DIAG: initcall connlimit_mt_init
+[    1.660444] c6 DIAG: initcall conntrack_mt_init
+[    1.660448] c6 DIAG: initcall ecn_mt_init
+[    1.660453] c6 DIAG: initcall esp_mt_init
+[    1.660457] c6 DIAG: initcall hashlimit_mt_init
+[    1.660472] c6 DIAG: initcall helper_mt_init
+[    1.660477] c6 DIAG: initcall hl_mt_init
+[    1.660481] c6 DIAG: initcall comp_mt_init
+[    1.660486] c6 DIAG: initcall iprange_mt_init
+[    1.660491] c6 DIAG: initcall l2tp_mt_init
+[    1.660495] c6 DIAG: initcall length_mt_init
+[    1.660500] c6 DIAG: initcall limit_mt_init
+[    1.660504] c6 DIAG: initcall mac_mt_init
+[    1.660508] c6 DIAG: initcall multiport_mt_init
+[    1.660513] c6 DIAG: initcall owner_mt_init
+[    1.660518] c6 DIAG: initcall pkttype_mt_init
+[    1.660523] c6 DIAG: initcall policy_mt_init
+[    1.660528] c6 DIAG: initcall quota_mt_init
+[    1.660532] c6 DIAG: initcall quota_mt2_init
+[    1.660546] c6 DIAG: initcall sctp_mt_init
+[    1.660551] c6 DIAG: initcall socket_mt_init
+[    1.660556] c6 DIAG: initcall state_mt_init
+[    1.660560] c6 DIAG: initcall statistic_mt_init
+[    1.660564] c6 DIAG: initcall string_mt_init
+[    1.660568] c6 DIAG: initcall tcpmss_mt_init
+[    1.660572] c6 DIAG: initcall time_mt_init
+[    1.660578] c6 DIAG: initcall u32_mt_init
+[    1.660582] c6 DIAG: initcall gre_offload_init
+[    1.660587] c6 DIAG: initcall sysctl_ipv4_init
+[    1.660680] c6 DIAG: initcall gre_init
+[    1.660687] c6 DIAG: initcall vti_init
+[    1.660903] c6 DIAG: initcall ah4_init
+[    1.660910] c6 DIAG: initcall esp4_init
+[    1.660916] c6 DIAG: initcall ipcomp4_init
+[    1.660922] c6 DIAG: initcall ipip_init
+[    1.660928] c6 DIAG: initcall xfrm4_beet_init
+[    1.660934] c6 DIAG: initcall tunnel4_init
+[    1.660940] c6 DIAG: initcall xfrm4_transport_init
+[    1.660945] c6 DIAG: initcall xfrm4_mode_tunnel_init
+[    1.660951] c6 DIAG: initcall nf_conntrack_l3proto_ipv4_init
+[    1.661017] c6 DIAG: initcall nf_nat_l3proto_ipv4_init
+[    1.661024] c6 DIAG: initcall nf_defrag_init
+[    1.661029] c6 DIAG: initcall nf_log_ipv4_init
+[    1.661035] c6 DIAG: initcall init
+[    1.661041] c6 DIAG: initcall nf_nat_helper_pptp_init
+[    1.661046] c6 DIAG: initcall nf_nat_proto_gre_init
+[    1.661052] c6 DIAG: initcall ip_tables_init
+[    1.661066] c6 DIAG: initcall iptable_filter_init
+[    1.661135] c6 DIAG: initcall iptable_vowifi_ipsec_dec_dump_init
+[    1.661158] c6 DIAG: initcall iptable_mangle_init
+[    1.661233] c6 DIAG: initcall iptable_nat_init
+[    1.661274] c6 DIAG: initcall iptable_raw_init
+[    1.661302] c6 DIAG: initcall iptable_security_init
+[    1.661353] c6 DIAG: initcall ah_mt_init
+[    1.661359] c6 DIAG: initcall rpfilter_mt_init
+[    1.661364] c6 DIAG: initcall ecn_tg_init
+[    1.661370] c6 DIAG: initcall masquerade_tg_init
+[    1.661377] c6 DIAG: initcall reject_tg_init
+[    1.661383] c6 DIAG: initcall synproxy_tg4_init
+[    1.661389] c6 DIAG: initcall arp_tables_init
+[    1.661403] c6 DIAG: initcall arpt_mangle_init
+[    1.661409] c6 DIAG: initcall arptable_filter_init
+[    1.661452] c6 DIAG: initcall inet_diag_init
+[    1.661461] c6 DIAG: initcall tcp_diag_init
+[    1.661467] c6 DIAG: initcall udp_diag_init
+[    1.661473] c6 DIAG: initcall raw_diag_init
+[    1.661478] c6 DIAG: initcall cubictcp_register
+[    1.661484] c6 DIAG: initcall xfrm_user_init
+[    1.661499] c6 DIAG: initcall xfrmi_init
+[    1.661511] c6 DIAG: initcall inet6_init
+[    1.662492] c6 DIAG: initcall ah6_init
+[    1.662499] c6 DIAG: initcall esp6_init
+[    1.662506] c6 DIAG: initcall ipcomp6_init
+[    1.662512] c6 DIAG: initcall xfrm6_tunnel_init
+[    1.662527] c6 DIAG: initcall tunnel6_init
+[    1.662532] c6 DIAG: initcall xfrm6_transport_init
+[    1.662538] c6 DIAG: initcall xfrm6_mode_tunnel_init
+[    1.662544] c6 DIAG: initcall xfrm6_beet_init
+[    1.662550] c6 DIAG: initcall mip6_init
+[    1.662557] c6 DIAG: initcall ip6_tables_init
+[    1.662573] c6 DIAG: initcall ip6table_filter_init
+[    1.662626] c6 DIAG: initcall ip6table_vowifi_ipsec_dec_dump_init
+[    1.662648] c6 DIAG: initcall ip6table_mangle_init
+[    1.662718] c6 DIAG: initcall ip6table_raw_init
+[    1.662748] c6 DIAG: initcall ip6table_security_init
+[    1.662784] c6 DIAG: initcall nf_conntrack_l3proto_ipv6_init
+[    1.662805] c6 DIAG: initcall nf_nat_l3proto_ipv6_init
+[    1.662813] c6 DIAG: initcall nf_defrag_init
+[    1.662833] c6 DIAG: initcall nf_log_ipv6_init
+[    1.662839] c6 DIAG: initcall eui64_mt6_init
+[    1.662845] c6 DIAG: initcall rpfilter_mt_init
+[    1.662851] c6 DIAG: initcall reject_tg6_init
+[    1.662857] c6 DIAG: initcall synproxy_tg6_init
+[    1.662863] c6 DIAG: initcall vti6_tunnel_init
+[    1.663100] c6 DIAG: initcall sit_init
+[    1.663289] c6 DIAG: initcall ip6_tunnel_init
+[    1.663492] c6 DIAG: initcall packet_init
+[    1.663505] c6 DIAG: initcall ipsec_pfkey_init
+[    1.663517] c6 DIAG: initcall l2tp_init
+[    1.663535] c6 DIAG: initcall pppol2tp_init
+[    1.663546] c6 DIAG: initcall init_dns_resolver
+[    1.663563] c6 DIAG: initcall imsbr_init
+[    1.665625] c6 DIAG: initcall imsbr_nf_ip_init
+[    1.665704] c6 DIAG: initcall sprd_cluster0_thermal_init
+[    1.666325] c6 DIAG: initcall sprd_cluster1_thermal_init
+[    1.666685] c6 DIAG: initcall sprd_soc_thermal_init
+[    1.667138] c6 DIAG: initcall init_machine_late
+[    1.667147] c6 DIAG: initcall sys_reg_genericv8_init
+[    1.667157] c6 DIAG: initcall init_oops_id
+[    1.667166] c6 DIAG: initcall walt_init_ops
+[    1.667173] c6 DIAG: initcall sched_init_debug
+[    1.667179] c6 DIAG: initcall core_ctl_init
+[    1.667634] c6 DIAG: initcall pm_qos_power_init
+[    1.667916] c6 DIAG: initcall wakeup_reason_init
+[    1.667937] c6 DIAG: initcall printk_late_init
+[    1.667945] c6 DIAG: initcall taskstats_init
+[    1.667962] c6 DIAG: initcall load_system_certificate_list
+[    1.667971] c6 DIAG: initcall vmpressure_global_init
+[    1.667978] c6 DIAG: initcall max_swapfiles_check
+[    1.667985] c6 DIAG: initcall check_early_ioremap_leak
+[    1.667991] c6 DIAG: initcall fscrypt_init
+[    1.668102] c6 DIAG: initcall fsverity_init
+[    1.668134] c6 DIAG: initcall init_root_keyring
+[    1.668152] c6 DIAG: initcall prandom_reseed
+[    1.668169] c6 DIAG: initcall sprd_debugstat_init
+[    1.668181] c6 DIAG: initcall sprd_hang_debug_init
+[    1.670381] c6 DIAG: initcall sprd_wdh_atf_init
+[    1.670389] c6 sprd_wdh: func_addr = 0xffffff80080853cc, pgd = 0x817ef000
+[    1.670396] c6 DIAG: initcall pinctrl_init
+[    1.670812] c6 DIAG: initcall gpio_test_init
+[    1.670820] c6 DIAG: initcall deferred_probe_initcall
+[    1.856892] c7 DIAG: initcall marlin_init
+[    1.859191] c7 DIAG: initcall otg_wakelock_init
+[    1.859206] c7 DIAG: initcall musb_sprd_driver_init
+[    1.891832] c6 DIAG: initcall gpio_keys_init
+[    1.892723] c6 DIAG: initcall ts_init
+[    1.893014] c6 DIAG: initcall rtc_hctosys
+[    1.893336] c6 DIAG: initcall charger_manager_init
+[    1.902314] c6 DIAG: initcall sprd_cpu_cooling_device_init
+[    1.902590] c6 DIAG: initcall sprd_wdt_fiq_init_ops
+[    1.902596] c6 DIAG: initcall of_fdt_raw_init
+[    1.903040] c6 DIAG: initcall init_sfp_module
+[    1.903167] c6 DIAG: initcall sprd_vbc_driver_init
+[    1.904103] c6 DIAG: initcall sprd_fe_dai_driver_init
+[    1.904343] c6 DIAG: initcall sprd_codec_driver_init
+[    1.944113] c6 DIAG: initcall ucp1301_init
+[    1.944163] c6 DIAG: initcall tcp_congestion_default
+[    1.944170] c6 DIAG: initcall ip_auto_config
+[    1.944180] c6 DIAG: initcall clear_boot_tracer
+[    1.944190] c6 DIAG: initcall clk_disable_unused
+[    1.944367] c6 DIAG: initcall sysdump_sysctl_init
+[    1.944802] c6 sprd-sysdump: section_native_hang in. 
+[    1.944807] c6 sprd-sysdump: section_native_hang out.
+[    1.944904] c6 sprd-sysdump: scproc added successfully in minidump section:paddr_start=62010000,paddr_end=6205dfff
+[    1.944910] c6 sprd-sysdump: vmcoreinfo added successfully in minidump section:paddr_start=17af3a000,paddr_end=17af3a710
+[    1.944920] c6 DIAG: initcall regulator_init_complete
+[    1.946448] c6 DIAG: initcall hwinfo_init
+[    1.946556] c6 DIAG: initcall vbc_rxpx_codec_sc27xx_init
+[    2.099502] c6 DIAG: initcall alsa_sound_last_init
+[    2.100288] c6 run init
+[    4.017128] c6 DIAG: initcall init_module.cfi_jt
+[    4.432119] c6 DIAG: initcall init_module.cfi_jt
+[    4.434602] c6 DIAG: initcall init_module.cfi_jt
+[    4.471978] c6 DIAG: initcall init_module.cfi_jt
+[    4.493328] c6 DIAG: initcall init_module.cfi_jt
+[    4.502387] c6 DIAG: initcall init_module.cfi_jt
+[    4.506974] c6 DIAG: initcall init_module.cfi_jt
+[    4.511418] c6 DIAG: initcall init_module.cfi_jt
+[    4.546836] c6 DIAG: initcall init_module.cfi_jt
+[    7.209441] c7 DIAG: initcall init_module
+[   12.419432] c6 DIAG: initcall init_module.cfi_jt
+[   12.426796] c6 DIAG: initcall init_module.cfi_jt
+[   12.907185] c1 sprd-sysdump: sp_aon_iram added successfully in minidump section:paddr_start=62010000,paddr_end=62038000
+[   12.907203] c1 sprd-sysdump: sp_aon_dram added successfully in minidump section:paddr_start=62038000,paddr_end=6205e000
+[   13.283995] c5 DIAG: initcall init_module.cfi_jt
+[   16.975952] c0 systemserver cmd , get para: ( 50)
+[   46.977153] c0 systemserver cmd , get para: ( 50)
+[   76.978359] c0 systemserver cmd , get para: ( 50)
+[  106.979695] c0 systemserver cmd , get para: ( 50)
+[  136.981059] c0 systemserver cmd , get para: ( 50)
+[  166.982373] c0 systemserver cmd , get para: ( 50)
+[  196.983730] c0 systemserver cmd , get para: ( 50)
+[  226.985128] c0 systemserver cmd , get para: ( 50)
+[  256.986508] c0 systemserver cmd , get para: ( 50)
+[  286.987845] c0 systemserver cmd , get para: ( 50)
+[  316.989292] c0 systemserver cmd , get para: ( 50)
+[  346.990558] c0 systemserver cmd , get para: ( 50)
+[  376.991945] c0 systemserver cmd , get para: ( 50)
+[  406.993328] c0 systemserver cmd , get para: ( 50)
+[  436.994400] c4 systemserver cmd , get para: ( 50)
+[  466.995129] c4 systemserver cmd , get para: ( 50)
+[  496.995942] c0 systemserver cmd , get para: ( 50)
+[  526.997316] c0 systemserver cmd , get para: ( 50)
+[  556.998300] c0 systemserver cmd , get para: ( 50)
+[  586.999348] c0 systemserver cmd , get para: ( 50)
+[  617.000505] c0 systemserver cmd , get para: ( 50)
+[  647.001944] c0 systemserver cmd , get para: ( 50)
+[  677.003029] c0 systemserver cmd , get para: ( 50)
+[  707.004107] c0 systemserver cmd , get para: ( 50)
+[  737.005492] c0 systemserver cmd , get para: ( 50)
+[  767.006697] c0 systemserver cmd , get para: ( 50)
+[  795.000212] c0 Internal error: Oops: 96000005 [#1] PREEMPT SMP
+[  795.000243] c0 sprd-sysdump: dump_die_cb save pregs_die_g ok .
+[  795.000255] c0 Modules linked in: flash_ic_ocp8135b(O) sprd_sdio_fm(O) sprdbt_sdio_tty(O) sprdwl_ng mali_kbase(O) aw9610x_sar(O) sprd_fd(O) mmdvfs(O) sprd_cpp(O) sprd_camera(O) sprd_flash_drv(O) sprd_sensor(O) incrementalfs
+[  795.000335] c0 Process scsi_eh_0 (pid: 222, stack limit = 0x00000000ec2652ff)
+[  795.000356] c0 CPU: 0 PID: 222 Comm: scsi_eh_0 Tainted: G S      W  O    4.14.199+-ab612c2 #2
+[  795.000369] c0 Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[  795.000384] c0 task: 00000000ef7a944f task.stack: 00000000ec2652ff
+[  795.000418] c0 pc : __wake_up_locked+0x40/0x88
+[  795.000435] c0 lr : complete+0x48/0x64
+[  795.000447] c0 sp : ffffff8008003d60 pstate : a04001c5
+[  795.000460] c0 x29: ffffff8008003d60 x28: ffffff8008ef8845 
+[  795.000481] c0 x27: 000000000000001f x26: 0000000000070800 
+[  795.000500] c0 x25: ffffff8008f0ce27 x24: ffffff8008f0ce65 
+[  795.000519] c0 x23: ffffff8008f3b835 x22: ffffff8008f8b0eb 
+[  795.000538] c0 x21: 0000000000000003 x20: ffffff8009f8bbb8 
+[  795.000557] c0 x19: 0000000000000001 x18: 0000000000009115 
+[  795.000576] c0 x17: 0000aec2416d3dcc x16: 0000000000000000 
+[  795.000594] c0 x15: 000000000005d883 x14: ffffff800930e000 
+[  795.000614] c0 x13: 0000000000000004 x12: 00000004d007a892 
+[  795.000633] c0 x11: 0000000000010000 x10: 0000000000000000 
+[  795.000652] c0 x9 : ffffff8009f8bbb0 x8 : 0000000000000000 
+[  795.000670] c0 x7 : 0000000000000000 x6 : 000000000000003f 
+[  795.000690] c0 x5 : 0000000000000040 x4 : 0000000000000000 
+[  795.000709] c0 x3 : ffffff800a3fba00 x2 : 0000000000000001 
+[  795.000728] c0 x1 : 0000000000000003 x0 : 0000000000000000 
+[  795.000757] c0 
+[  795.000757] c0 PC: 0xffffff800813a47c:
+[  795.000773] c0 a47c  394003e8 36100068 aa1603e0 17fffff0 f85f83a8 f0008e89 f947c529 eb08013f
+[  795.000817] c0 a49c  540000e1 a9464ff4 a94557f6 a9445ff8 a9437bfd 9101c3ff d65f03c0 97fe97fc
+[  795.000855] c0 a4bc  a9bc7bfd f9000bf7 a90257f6 a9034ff4 910003fd aa0003f4 f8408e88 eb08029f
+[  795.000893] c0 a4dc  540002a0 2a0203f3 2a0103f5 14000004 aa1603e8 eb16029f 540001e0 aa0803e0
+[  795.000931] c0 a4fc  b85e8c17 f9400116 3717ff57 f85f8108 2a1503e1 2a1f03e2 aa1f03e3 d63f0100
+[  795.000969] c0 a51c  37f800a0 3607fe77 34fffe40 71000673 54fffe01 a9434ff4 a94257f6 f9400bf7
+[  795.001007] c0 a53c  a8c47bfd d65f03c0 a9ba7bfd f9000bfb a90267fa a9035ff8 a90457f6 a9054ff4
+[  795.001045] c0 a55c  910003fd aa0503f4 aa0403f6 2a0303f7 2a0203f3 2a0103f8 aa0003f9 b4000065
+[  795.001086] c0 
+[  795.001086] c0 LR: 0xffffff800813b414:
+[  795.001101] c0 b414  940e976a 36000080 a940a269 f9000528 f9000109 f9000675 f9000a75 aa1403e0
+[  795.001139] c0 b434  aa1603e1 942af1af a9424ff4 a94157f6 a8c37bfd d65f03c0 a9bd7bfd f9000bf5
+[  795.001177] c0 b454  a9024ff4 910003fd aa0003f5 91002013 aa1303e0 942af15a b94002a8 aa0003f4
+[  795.001215] c0 b474  3100051f 54000060 11000508 b90002a8 aa1303e0 52800061 52800022 97fffc0b
+[  795.001253] c0 b494  aa1303e0 aa1403e1 942af196 a9424ff4 f9400bf5 a8c37bfd d65f03c0 a9bd7bfd
+[  795.001291] c0 b4b4  f9000bf5 a9024ff4 910003fd aa0003f3 91002014 aa1403e0 942af141 12800008
+[  795.001331] c0 b4d4  aa0003f5 b9000268 aa1403e0 52800061 2a1f03e2 97fffbf5 aa1403e0 aa1503e1
+[  795.001368] c0 b4f4  942af180 a9424ff4 f9400bf5 a8c37bfd d65f03c0 a9bd7bfd f9000bf5 a9024ff4
+[  795.001411] c0 
+[  795.001411] c0 SP: 0xffffff8008003ce0:
+[  795.001425] c0 3ce0  08003d40 ffffff80 08115a78 ffffff80 ffe78d80 ffffffc0 00000000 00000000
+[  795.001464] c0 3d00  fa8fe580 ffffffc0 00000000 00000000 08003d40 ffffff80 08115a88 ffffff80
+[  795.001502] c0 3d20  08003d50 ffffff80 00000000 00000000 00000004 00000000 81346900 c416bd5d
+[  795.001539] c0 3d40  08003da0 ffffff80 0811756c ffffff80 00000000 00000000 09339868 ffffff80
+[  795.001578] c0 3d60  08003da0 ffffff80 0813b494 ffffff80 08f3b835 ffffff80 09339498 ffffff80
+[  795.001615] c0 3d80  08f8b0eb ffffff80 09f8bba8 ffffff80 000001c0 00000000 09f8bbb0 ffffff80
+[  795.001653] c0 3da0  08003e20 ffffff80 086ab964 ffffff80 00070804 00000000 08168170 ffffff80
+[  795.001691] c0 3dc0  00000440 00000000 f71c0788 ffffffc0 09339480 ffffff80 09339480 ffffff80
+[  795.001739] c0 
+[  795.001739] c0 X3: 0xffffff800a3fb980:
+[  795.001754] c0 b980  001296b6 00000000 08143fac ffffff80 0a3fb9c0 ffffff80 0812ddb8 ffffff80
+[  795.001793] c0 b9a0  62669049 0000003c 08126e38 ffffff80 f7176580 ffffffc0 001296b6 00000000
+[  795.001831] c0 b9c0  0a3fba40 ffffff80 081278c8 ffffff80 00000000 00000000 ffffffff 00000000
+[  795.001870] c0 b9e0  0a3fba70 ffffff80 081295ac ffffff80 094fe000 ffffff80 09306000 ffffff80
+[  795.001907] c0 ba00  00000000 00000000 00000140 00000000 00000001 00000000 f7176580 ffffffc0
+[  795.001945] c0 ba20  00000000 00000000 00000040 00000000 0000003f 00000000 00000000 00000000
+[  795.001982] c0 ba40  086a4174 ffffff80 0bc30024 ffffff80 00000470 00000000 0bc30000 ffffff80
+[  795.002021] c0 ba60  00000470 00000000 00000031 00000000 0930e000 ffffff80 0005d883 00000000
+[  795.002069] c0 
+[  795.002069] c0 X9: 0xffffff8009f8bb30:
+[  795.002085] c0 bb30  09f8ba88 ffffff80 81346900 c416bd5d 09f8bbd0 ffffff80 086ae100 ffffff80
+[  795.002125] c0 bb50  fae0d810 ffffffc0 18bce7a0 000000b9 097af000 ffffff80 090f5018 ffffff80
+[  795.002163] c0 bb70  08ebccd2 ffffff80 00000017 00000000 08ebcce7 ffffff80 f71c0788 ffffffc0
+[  795.002201] c0 bb90  00000017 00000000 00000000 00000000 00000000 00000000 00000001 00000000
+[  795.002238] c0 bbb0  00010000 00000000 00000000 00000000 00000000 00000000 81346900 c416bd5d
+[  795.002277] c0 bbd0  09f8bc30 ffffff80 086acfec ffffff80 f0134880 ffffffc0 08c12000 ffffff80
+[  795.002314] c0 bbf0  fae0d810 ffffffc0 094fa000 ffffff80 097af000 ffffff80 00000000 00000000
+[  795.002353] c0 bc10  00000003 00000000 00000000 00000000 00000002 00000000 f71c0788 ffffffc0
+[  795.002398] c0 
+[  795.002398] c0 X14: 0xffffff800930df80:
+[  795.002414] c0 df80  00000005 00000001 81346900 c416bd5d ffffffff 00000000 00000000 00000000
+[  795.002451] c0 dfa0  00119fff 00000000 0037b0d6 00000001 0000001f 00010000 00000000 00000000
+[  795.002489] c0 dfc0  080b01b0 ffffff80 080b01d4 ffffff80 00000010 00000000 00000000 00000000
+[  795.002526] c0 dfe0  00000001 00000000 000000ff 00000000 000000ff 00000000 00000001 00000000
+[  795.002564] c0 e000  00000000 00000000 00000100 00000000 fa808600 ffffffc0 fa808800 ffffffc0
+[  795.002601] c0 e020  fa808a00 ffffffc0 fa808c00 ffffffc0 fa808e00 ffffffc0 fa809000 ffffffc0
+[  795.002639] c0 e040  fa809200 ffffffc0 01fe573b 00000020 000003e8 00000001 fa804300 ffffffc0
+[  795.002677] c0 e060  00000001 00000001 0007a120 00989680 00000019 00000000 00000000 00000000
+[  795.002721] c0 
+[  795.002721] c0 X20: 0xffffff8009f8bb38:
+[  795.002736] c0 bb38  81346900 c416bd5d 09f8bbd0 ffffff80 086ae100 ffffff80 fae0d810 ffffffc0
+[  795.002775] c0 bb58  18bce7a0 000000b9 097af000 ffffff80 090f5018 ffffff80 08ebccd2 ffffff80
+[  795.002813] c0 bb78  00000017 00000000 08ebcce7 ffffff80 f71c0788 ffffffc0 00000017 00000000
+[  795.002850] c0 bb98  00000000 00000000 00000000 00000000 00000001 00000000 00010000 00000000
+[  795.002887] c0 bbb8  00000000 00000000 00000000 00000000 81346900 c416bd5d 09f8bc30 ffffff80
+[  795.002924] c0 bbd8  086acfec ffffff80 f0134880 ffffffc0 08c12000 ffffff80 fae0d810 ffffffc0
+[  795.002962] c0 bbf8  094fa000 ffffff80 097af000 ffffff80 00000000 00000000 00000003 00000000
+[  795.003000] c0 bc18  00000000 00000000 00000002 00000000 f71c0788 ffffffc0 09f8bc70 ffffff80
+[  795.003042] c0 
+[  795.003042] c0 X22: 0xffffff8008f8b06b:
+[  795.003058] c0 b068  66666f20 656e696c 55504320 3301000a 464f7025 6f43203a 68206572 62207361
+[  795.003097] c0 b088  2068746f 65726874 20736461 20646e61 0a555043 46504200 5352415f 6f6e2048
+[  795.003134] c0 b0a8  75732074 726f7070 20646574 20726f66 62203233 41207469 000a554c 255b4d54
+[  795.003172] c0 b0c8  2d205d64 73615420 614d206b 6567616e 746e656d 71655220 74736575 49505520
+[  795.003209] c0 b0e8  54000a55 64255b4d 202d205d 6b736154 6e614d20 6d656761 20746e65 70736552
+[  795.003248] c0 b108  65736e6f 49505520 01000a55 5f747836 696c6f70 203a7963 75706e69 6f702074
+[  795.003286] c0 b128  7963696c 746f6e20 6c617620 69206469 4f50206e 4f525453 4e495455 6e612047
+[  795.003324] c0 b148  554f2064 54555054 3601000a 615f7478 74726464 3a657079 706e6920 69207475
+[  795.003361] c0 b168  7265746e 65636166 6d696c20 74617469 206e6f69 20746f6e 696c6176 6e692064
+[  795.003403] c0 
+[  795.003403] c0 X23: 0xffffff8008f3b7b5:
+[  795.003419] c0 b7b4  6c626174 72652065 20726f72 68206e69 65646165 20000a72 63202020 6e6e6168
+[  795.003460] c0 b7d4  3a736c65 66655220 74207265 7473206f 6d616572 61656820 0a726564 766e6900
+[  795.003497] c0 b7f4  64696c61 6e6f6320 6c6f7274 61656820 0a726564 4f330100 66203a46 203a7464
+[  795.003536] c0 b814  61766e49 2064696c 69766564 74206563 20656572 626f6c62 61656820 0a726564
+[  795.003573] c0 b834  5b4d5400 205d6425 6154202d 4d206b73 67616e61 6e656d65 65482074 72656461
+[  795.003612] c0 b854  3301000a 203a7325 6c696166 74206465 6567206f 75622074 756e2073 7265626d
+[  795.003649] c0 b874  3401000a 5f646968 63636f72 203a7461 276e6163 65672074 616d2074 20726f6a
+[  795.003686] c0 b894  626d756e 000a7265 69683401 63203a64 74276e61 74656720 6a616d20 6e20726f
+[  795.003723] c0 b8b4  65626d75 01000a72 61727a33 55203a6d 6c62616e 6f742065 74656720 6a616d20
+[  795.003763] c0 
+[  795.003763] c0 X24: 0xffffff8008f0cde5:
+[  795.003778] c0 cde4  49505500 52502055 203a5444 74754f00 20747570 203a5444 706e4900 44207475
+[  795.003817] c0 ce04  00203a54 55495055 51455220 5400203a 4552204d 00203a51 55495055 50535220
+[  795.003855] c0 ce24  5400203a 5352204d 00203a50 4c496301 4b455449 4f00203a 75707475 3a492074
+[  795.003893] c0 ce44  6e490020 20747570 00203a49 4d52412b 3a474f4c 50550020 54205549 203a4452
+[  795.003931] c0 ce64  204d5400 3a445254 44430020 00203a42 20706d74 67617473 3a322065 6d740020
+[  795.003970] c0 ce84  74732070 20656761 00203a31 64727073 6864732d 31317263 30202b20 30303278
+[  795.004008] c0 cea4  7400203a 7320706d 65676174 203a3020 64756100 25287469 2e756c6c 6c333025
+[  795.004046] c0 cec4  75253a75 00203a29 3830255b 5d786c6c 646c2520 3330252e 736d646c 252b2820
+[  795.004084] c0 cee4  252e646c 646c3330 3a29736d 6e490020 69746361 61286576 296e6f6e 4900203a
+[  795.004125] c0 
+[  795.004125] c0 X25: 0xffffff8008f0cda7:
+[  795.004140] c0 cda4  63257375 6400203a 3a617461 654e0020 61522077 6d6f646e 74614420 00203a61
+[  795.004178] c0 cdc4  5b424443 78323025 00203a5d 7074754f 56207475 4900203a 7475706e 203a5620
+[  795.004216] c0 cde4  49505500 52502055 203a5444 74754f00 20747570 203a5444 706e4900 44207475
+[  795.004254] c0 ce04  00203a54 55495055 51455220 5400203a 4552204d 00203a51 55495055 50535220
+[  795.004292] c0 ce24  5400203a 5352204d 00203a50 4c496301 4b455449 4f00203a 75707475 3a492074
+[  795.004329] c0 ce44  6e490020 20747570 00203a49 4d52412b 3a474f4c 50550020 54205549 203a4452
+[  795.004367] c0 ce64  204d5400 3a445254 44430020 00203a42 20706d74 67617473 3a322065 6d740020
+[  795.004404] c0 ce84  74732070 20656761 00203a31 64727073 6864732d 31317263 30202b20 30303278
+[  795.004441] c0 cea4  7400203a 7320706d 65676174 203a3020 64756100 25287469 2e756c6c 6c333025
+[  795.004483] c0 
+[  795.004483] c0 X28: 0xffffff8008ef87c5:
+[  795.004498] c0 87c4  2d434100 72740033 66736e61 625f7265 73657479 7369685f 325f6f74 4f00332d
+[  795.004536] c0 87e4  75707475 00332074 6e6b6e75 206e776f 6f520033 33206d6f 766e4900 64696c61
+[  795.004575] c0 8804  65727020 706d652d 69736168 656c2073 206c6576 202c6425 6e697375 00332067
+[  795.004613] c0 8824  61766e49 2064696c 69777376 6c20676e 6c657665 2c642520 69737520 3320676e
+[  795.004651] c0 8844  00330100 61706163 696c6962 00327974 6964694d 726f7053 78322074 706f0032
+[  795.004689] c0 8864  72206e65 00327761 652d6372 726f636e 6e652d65 3276746c 62616300 69685f63
+[  795.004728] c0 8884  765f7473 61700032 5f657372 69647561 6f665f6f 74616d72 7461725f 765f7365
+[  795.004765] c0 88a4  65740032 645f7473 796d6d75 636e655f 74707972 5f6e6f69 76003276 705f6362
+[  795.004804] c0 88c4  615f7475 69695f67 78655f73 65735f74 32765f6c 5f676100 34736969 7478655f
+[  795.004844] c0 
+[  795.004844] c0 X29: 0xffffff8008003ce0:
+[  795.004859] c0 3ce0  08003d40 ffffff80 08115a78 ffffff80 ffe78d80 ffffffc0 00000000 00000000
+[  795.004897] c0 3d00  fa8fe580 ffffffc0 00000000 00000000 08003d40 ffffff80 08115a88 ffffff80
+[  795.004936] c0 3d20  08003d50 ffffff80 00000000 00000000 00000004 00000000 81346900 c416bd5d
+[  795.004973] c0 3d40  08003da0 ffffff80 0811756c ffffff80 00000000 00000000 09339868 ffffff80
+[  795.005011] c0 3d60  08003da0 ffffff80 0813b494 ffffff80 08f3b835 ffffff80 09339498 ffffff80
+[  795.005049] c0 3d80  08f8b0eb ffffff80 09f8bba8 ffffff80 000001c0 00000000 09f8bbb0 ffffff80
+[  795.005087] c0 3da0  08003e20 ffffff80 086ab964 ffffff80 00070804 00000000 08168170 ffffff80
+[  795.005126] c0 3dc0  00000440 00000000 f71c0788 ffffffc0 09339480 ffffff80 09339480 ffffff80
+[  795.005164] c0 
+[  795.005175] c0 Call trace:
+[  795.005194] c0  __wake_up_locked+0x40/0x88
+[  795.005209] c0  complete+0x48/0x64
+[  795.005232] c0  ufshcd_intr+0x708/0x7d0
+[  795.005253] c0  __handle_irq_event_percpu+0xfc/0x29c
+[  795.005267] c0  handle_irq_event+0x5c/0xd0
+[  795.005283] c0  handle_fasteoi_irq+0x108/0x200
+[  795.005299] c0  __handle_domain_irq+0x7c/0xbc
+[  795.005319] c0  gic_handle_irq+0x14c/0x1bc
+[  795.005333] c0  el1_irq+0xf0/0x198
+[  795.005348] c0  ufshcd_hba_enable+0x1d0/0x20c
+[  795.005366] c0  ufshcd_host_reset_and_restore+0x174/0x1d4
+[  795.005383] c0  ufshcd_reset_and_restore+0x2c/0xc0
+[  795.005402] c0  ufshcd_eh_host_reset_handler+0x90/0x114
+[  795.005423] c0  scsi_try_host_reset+0x2c/0xb8
+[  795.005438] c0  scsi_eh_ready_devs+0x940/0xae8
+[  795.005453] c0  scsi_error_handler+0x18c/0x388
+[  795.005474] c0  kthread+0x17c/0x18c
+[  795.005490] c0  ret_from_fork+0x10/0x18
+[  795.005510] c0 Code: aa1603e8 eb16029f 540001e0 aa0803e0 (b85e8c17) 
+[  795.005536] c0 ---[ end trace eb8b3e7b62b9081d ]---
+[  795.067784] c0 Kernel panic - not syncing: Fatal exception in interrupt
+[  795.067825] c0 sprd-sysdump: (sysdump_panic_event) ------ in (0)
+[  796.068153] c0 sprd-sysdump: 
+[  796.068176] c0 sprd-sysdump: *****************************************************
+[  796.068190] c0 sprd-sysdump: *                                                   *
+[  796.068201] c0 sprd-sysdump: *  Sysdump enter, preparing debug info to dump ...  *
+[  796.068213] c0 sprd-sysdump: *                                                   *
+[  796.068224] c0 sprd-sysdump: *****************************************************
+[  796.068234] c0 sprd-sysdump: 
+[  796.068255] c0 sprd-sysdump: reason: Fatal exception in interrupt, sprd_sysdump_info->crash_key: 0
+[  796.068685] c0 sprd-sysdump: KTXT VERIFY...
+[  796.236601] c0 sprd-sysdump: KTXT [0xffffff8008080800--0xffffff8008c10000]
+[  796.236624] c0 sprd-sysdump: SHA1:
+[  796.236639] c0 sprd-sysdump: 415b3111 6d9f6090 e65d0185 29690f31 805125a8
+[  796.236650] c0 sprd-sysdump: 
+[  796.236662] c0 sprd-sysdump: *****************************************************
+[  796.236674] c0 sprd-sysdump: *                                                   *
+[  796.236686] c0 sprd-sysdump: *  Try to reboot system ...                         *
+[  796.236696] c0 sprd-sysdump: *                                                   *
+[  796.236708] c0 sprd-sysdump: *****************************************************
+[  796.236718] c0 sprd-sysdump: 
+[  797.237030] c0 Kernel Offset: disabled
+[  797.237054] c0 CPU features: 0x0002238
+[  797.237066] c0 Memory Limit: none
+[  797.237081] c0 trusty-log panic notifier - trusty version qogirl6, Built: 14:16:06 Sep  8 2023
+[  797.299079] c0 Rebooting in 5 seconds..
+[  802.399806] c0 sprd-dfs-auto scene-frequency: info cm4 to save soc_dump data
+
+===== dmesg-ramoops-0 =====
+Oops#1 Part1
+<6>[  755.983722] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  755.984067] c2 WCN SLP_MGR: allow sleep
+<6>[  756.957048] c1 sc27xx-fgu sc27xx-fgu: track not satisfy power on start condition.
+<6>[  756.957060] c1 sc27xx-fgu sc27xx-fgu: track_sts: 1
+<6>[  756.962626] c0 WCN BASE: tx:at+loopcheck=756958,22508
+<6>[  756.962626] c0 
+<6>[  756.963047] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  756.964081] c4 WCN BASE: rx:loopcheck_ack:ap_send=756958,cp2_bootup=22508,cp2_send=756922
+<6>[  756.964081] c4 
+<6>[  756.988265] c0 WCN SLP_MGR: irq_cnt323!!
+<6>[  756.988349] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  756.988366] c0 WCN SLP_MGR: allow sleep
+<3>[  757.214190] c1 bq2560x_chg 5-006b: bq25601 [0]=04 [1]=1a [2]=89 [3]=22  [4]=98 [5]=87 [6]=66 [7]=4d
+<3>[  757.214201] c1 bq2560x_chg 5-006b: bq25601 [8]=bc [9]=00 [a]=80 [b]=6c  [c]=75 [d]=01 [e]=80 [f]=80
+<6>[  757.214388] c1 charger-manager charger-manager: cm_manager_get_jeita_status: jeita status:(2) 2 2, temperature:338, jeita_size:4
+<6>[  757.214394] c1 charger-manager charger-manager: current-last jeita status: 2-2, current temperature: 338
+<6>[  757.214503] c1 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223246,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  757.214613] c1 charger-manager charger-manager: EVENT_HANDLE: Battery Fully Charged
+<6>[  757.214644] c2 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223246,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<4>[  757.215133] c1 charger-manager charger-manager: cant not get input_cur.
+<3>[  757.215709] c1 charger-manager charger-manager: chg_check_vbus;5016
+<6>[  757.215725] c1 charger-manager charger-manager: target 4, charging_status 0
+<6>[  757.217798] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223246,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  757.217977] c0 charger-manager charger-manager: vbat=4418,OCV=4417,ibat=1,ibus=0,vbus=5016,soc=1000,1000,chg_sts=4,frce_full=0,chg_lmt_cur=540,inpt_lmt_cur = 500, chgr_type = 1, Tboard = 338, Tbatt = 338 ,thm_cur=3600,thm_pwr=18W,is_fst_chg=0,fst_chg_en=0,term_vol=4456
+<6>[  757.217984] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap = 1000
+<6>[  757.217988] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap_buf:1000
+<6>[  757.218163] c1 charger-manager charger-manager: fuel = 1000, cm->desc->cap = 1000, fuel_cap_buf = 1000
+<3>[  757.469470] c0 generic-adc-thermal thermal-sensor: T_AP=39329
+<3>[  759.470570] c0 generic-adc-thermal thermal-sensor: T_AP=38828
+<6>[  759.575902] c7 PR low efficiency,skip 2 reclaim
+<3>[  761.472061] c0 generic-adc-thermal thermal-sensor: T_AP=38411
+<6>[  762.082447] c0 WCN BASE: tx:at+loopcheck=762078,22508
+<6>[  762.082447] c0 
+<6>[  762.082880] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  762.083922] c4 WCN BASE: rx:loopcheck_ack:ap_send=762078,cp2_bootup=22508,cp2_send=762042
+<6>[  762.083922] c4 
+<6>[  762.108282] c0 WCN SLP_MGR: irq_cnt324!!
+<6>[  762.108342] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  762.108365] c0 WCN SLP_MGR: allow sleep
+<3>[  763.473508] c0 generic-adc-thermal thermal-sensor: T_AP=38077
+<6>[  763.899202] c6 process reclaim skip reclaim left 1
+<6>[  763.903836] c6 process reclaim skip reclaim left 0
+<6>[  764.178880] c7 PR low efficiency,skip 2 reclaim
+<6>[  764.358798] c6 process reclaim skip reclaim left 1
+<6>[  764.364489] c6 process reclaim skip reclaim left 0
+<4>[  764.669101] c4 sc2355, tx_work_queue, fw_awake = 0
+<4>[  764.674997] c5 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  765.174840] c2 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3044
+<6>[  765.174850] c2 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<3>[  765.474820] c0 generic-adc-thermal thermal-sensor: T_AP=38411
+<6>[  765.582888] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  765.583175] c3 sc2355, tx_work_queue, fw_awake = 0
+<6>[  765.584432] c5 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  765.585085] c0 WCN SLP_MGR: irq_cnt325!!
+<6>[  765.585565] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  765.585602] c0 WCN SLP_MGR: allow sleep
+<4>[  767.006688] c0 real time: 2026-11-05 14:23:43.613589 UTC
+<0>[  767.006697] c0 systemserver cmd , get para: ( 50)
+<4>[  767.134675] c1 sc2355, tx_work_queue, fw_awake = 0
+<4>[  767.141588] c1 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  767.202230] c7 WCN BASE: tx:at+loopcheck=767198,22508
+<6>[  767.202230] c7 
+<6>[  767.202499] c7 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  767.203029] c5 WCN BASE: rx:loopcheck_ack:ap_send=767198,cp2_bootup=22508,cp2_send=767161
+<6>[  767.203029] c5 
+<3>[  767.476767] c0 generic-adc-thermal thermal-sensor: T_AP=38494
+<6>[  767.641620] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3046
+<6>[  767.641630] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  767.749538] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  767.749617] c2 sc2355, tx_work_queue, fw_awake = 0
+<6>[  767.750399] c5 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  767.750978] c0 WCN SLP_MGR: irq_cnt326!!
+<6>[  767.751517] c1 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  767.751556] c4 WCN SLP_MGR: allow sleep
+<6>[  768.988060] c0  ###--POWER DOMAIN STATE
+<6>[  768.988170] c0   ##--PMU_APB.APCPU_PCHANNEL_STATE0: 0x00000000
+<6>[  768.988178] c0   ##--PMU_APB.APCPU_PCHANNEL_STATE2: 0x00000000
+<6>[  768.988184] c0   ##--PMU_APB.APCPU_MODE_STATE0: 0x07070702
+<6>[  768.988187] c0    #--APCPU_CORE0_POWER_MODE_STATE: 2
+<6>[  768.988192] c0   ##--PMU_APB.APCPU_MODE_STATE1: 0x07020707
+<6>[  768.988194] c0    #--APCPU_CORE6_POWER_MODE_STATE: 2
+<6>[  768.988198] c0   ##--PMU_APB.APCPU_MODE_STATE4: 0x00000002
+<6>[  768.988200] c0    #--APCPU_CORINTH_POWER_MODE_STATE: 2
+<6>[  768.988204] c0   ##--PMU_APB.PWR_STATUS_DBG0: 0x07000000
+<6>[  768.988206] c0    #--PD_AP_SYS_STATE: 0
+<6>[  768.988208] c0    #--PD_APCPU_TOP_STATE: 0
+<6>[  768.988210] c0    #--PD_APCPU_CORE0_STATE: 0
+<6>[  768.988217] c0   ##--PMU_APB.PWR_STATUS_DBG1: 0x07070707
+<6>[  768.988220] c0   ##--PMU_APB.PWR_STATUS_DBG2: 0x00000700
+<6>[  768.988222] c0    #--PD_APCPU_CORE6_STATE: 0
+<6>[  768.988229] c0   ##--PMU_APB.PWR_STATUS_DBG4: 0x07070000
+<6>[  768.988235] c0   ##--PMU_APB.PWR_STATUS_DBG6: 0x07000000
+<6>[  768.988242] c0   ##--PMU_APB.PWR_STATUS_DBG9: 0x00070000
+<6>[  768.988248] c0   ##--PMU_APB.PWR_STATUS_DBG11: 0x00000700
+<6>[  768.988254] c0   ##--PMU_APB.PWR_STATUS_DBG12: 0x07070000
+<6>[  768.988257] c0   ##--PMU_APB.PWR_STATUS_DBG13: 0x07070007
+<6>[  768.988264] c0   ##--PMU_APB.PWR_STATUS_DBG14: 0x07070707
+<6>[  768.988270] c0   ##--PMU_APB.PWR_STATUS_DBG18: 0x07000000
+<6>[  768.988277] c0   ##--PMU_APB.PWR_STATUS_DBG19: 0x07000707
+<6>[  768.988279] c0    #--PD_WIFI_WRAP_STATE: 7
+<6>[  768.988280] c0    #--PD_WIFI_MAC_STATE: 7
+<6>[  768.988283] c0    #--PD_BTWF_SS_STATE: 7
+<6>[  768.988288] c0   ##--PMU_APB.PWR_STATUS_DBG20: 0x00000707
+<6>[  768.988289] c0    #--PD_GNSS_SS_STATE: 7
+<6>[  768.988291] c0    #--PD_GNSS_IP_STATE: 7
+<6>[  768.988298] c0   ##--PMU_APB.PWR_STATUS_DBG21: 0x00070700
+<6>[  768.988305] c0   ##--PMU_APB.PWR_STATUS_DBG23: 0x00000000
+<6>[  768.988306] c0    #--PD_PUB_STATE: 0
+<6>[  768.988313] c0   ##--PMU_APB.DEEP_SLEEP_MON0: 0x0000018e
+<6>[  768.988315] c0    #--AP_DEEP_SLEEP: 0
+<6>[  768.988322] c0   ##--PMU_APB.DEEP_SLEEP_MON1: 0x00000000
+<6>[  768.988324] c0    #--PUB_DEEP_SLEEP: 0
+<6>[  768.988331] c0   ##--PMU_APB.LIGHT_SLEEP_MON0: 0x0000018e
+<6>[  768.988332] c0    #--AP_LIGHT_SLEEP: 0
+<6>[  768.988339] c0   ##--PMU_APB.LIGHT_SLEEP_MON1: 0x00000000
+<6>[  768.988342] c0    #--PUB_LIGHT_SLEEP: 0
+<6>[  768.988348] c0   ##--PMU_APB.SLEEP_STATUS0: 0x00000006
+<6>[  768.988350] c0    #--AP_SLP_SLEEP: 6
+<6>[  768.988355] c0   ##--PMU_APB.SLEEP_STATUS1: 0x00000004
+<6>[  768.988356] c0    #--SP_SLP_SLEEP: 4
+<6>[  768.988363] c0   ##--PMU_APB.DDR_SLP_STATUS: 0x00000000
+<6>[  768.988369] c0   ##--PMU_APB.AP_DEEP_SLEEP_CNT: 0x00000000
+<6>[  768.988376] c0   ##--PMU_APB.PUBCP_DEEP_SLEEP_CNT: 0x00000065
+<6>[  768.988379] c0    #--PUBCP_DEEP_SLEEP_CNT: 101
+<6>[  768.988386] c0   ##--PMU_APB.WTLCP_DEEP_SLEEP_CNT: 0x000000c9
+<6>[  768.988388] c0    #--WTLCP_DEEP_SLEEP_CNT: 201
+<6>[  768.988394] c0   ##--PMU_APB.AUDCP_DEEP_SLEEP_CNT: 0x00000007
+<6>[  768.988396] c0    #--AUDCP_DEEP_SLEEP_CNT: 7
+<6>[  768.988403] c0   ##--PMU_APB.WCN_DEEP_SLEEP_CNT: 0x00000001
+<6>[  768.988405] c0    #--WCN_DEEP_SLEEP_CNT: 1
+<6>[  768.988411] c0   ##--PMU_APB.SP_DEEP_SLEEP_CNT: 0x0000007c
+<6>[  768.988413] c0    #--SP_DEEP_SLEEP_CNT: 124
+<6>[  768.988420] c0   ##--PMU_APB.PUB_DEEP_SLEEP_CNT: 0x00000000
+<6>[  768.988426] c0   ##--PMU_APB.APCPU_TOP_DEEP_STOP_FINAL_CNT: 0x00000001
+<6>[  768.988428] c0    #--APCPU_TOP_DEEP_STOP_FINAL_CNT: 1
+<6>[  768.988434] c0   ##--PMU_APB.AP_LIGHT_SLEEP_CNT: 0x0000006e
+<6>[  768.988436] c0    #--AP_LIGHT_SLEEP_CNT: 110
+<6>[  768.988444] c0   ##--PMU_APB.PUBCP_LIGHT_SLEEP_CNT: 0x000000ec
+<6>[  768.988446] c0    #--PUBCP_LIGHT_SLEEP_CNT: 236
+<6>[  768.988452] c0   ##--PMU_APB.WTLCP_LIGHT_SLEEP_CNT: 0x00000084
+<6>[  768.988454] c0    #--WTLCP_LIGHT_SLEEP_CNT: 132
+<6>[  768.988461] c0   ##--PMU_APB.AUDCP_LIGHT_SLEEP_CNT: 0x00000007
+<6>[  768.988463] c0    #--AUDCP_LIGHT_SLEEP_CNT: 7
+<6>[  768.988469] c0   ##--PMU_APB.WCN_LIGHT_SLEEP_CNT: 0x00000001
+<6>[  768.988471] c0    #--WCN_LIGHT_SLEEP_CNT: 1
+<6>[  768.988477] c0   ##--PMU_APB.AON_LIGHT_SLEEP_CNT: 0x000000d2
+<6>[  768.988479] c0    #--AON_LIGHT_SLEEP_CNT: 210
+<6>[  768.988486] c0   ##--PMU_APB.PUB_LIGHT_SLEEP_CNT: 0x00000012
+<6>[  768.988488] c0    #--PUB_LIGHT_SLEEP_CNT: 18
+<6>[  768.988494] c0   ##--PMU_APB.APCPU_TOP_LIGHT_STOP_FINAL_CNT: 0x000000da
+<6>[  768.988496] c0    #--APCPU_TOP_LIGHT_STOP_FINAL_CNT: 218
+<6>[  768.988503] c0   ##--PMU_APB.AP_SYS_STOP_CNT: 0x00000000
+<6>[  768.988510] c0   ##--PMU_APB.PUBCP_SYS_STOP_CNT: 0x00000064
+<6>[  768.988511] c0    #--PUBCP_SYS_STOP_CNT: 100
+<6>[  768.988518] c0   ##--PMU_APB.WTLCP_SYS_STOP_CNT: 0x000000c9
+<6>[  768.988520] c0    #--WTLCP_SYS_STOP_CNT: 201
+<6>[  768.988526] c0   ##--PMU_APB.AUDCP_SYS_STOP_CNT: 0x00000007
+<6>[  768.988528] c0    #--AUDCP_SYS_STOP_CNT: 7
+<6>[  768.988534] c0   ##--PMU_APB.WCN_SYS_STOP_CNT: 0x00000001
+<6>[  768.988536] c0    #--WCN_SYS_STOP_CNT: 1
+<6>[  768.988543] c0   ##--PMU_APB.APCPU_TOP_SYS_STOP_CNT: 0x00000000
+<6>[  768.988559] c0   ##--AON_APB.SP_CFG_BUS: 0x000000c1
+<6>[  768.988566] c0   ##--AON_APB.APCPU_TOP_MTX_M0_LPC_CTRL: 0x0000ffbf
+<6>[  768.988572] c0   ##--AON_APB.APCPU_DDR_AB_LPC_CTRL: 0x000000ff
+<6>[  768.988579] c0   ##--AON_APB.APCPU_DBG_BLK_LPC_CTRL: 0x000000fe
+<6>[  768.988581] c0    #--APCPU_DBG_BLK_LP_EB: 0
+<6>[  768.988589] c0   ##--AON_APB.APCPU_GIC600_GIC_LPC_CTRL: 0x000000ff
+<6>[  768.988595] c0   ##--AON_APB.APCPU_CLUSTER_SCU_LPC_CTRL: 0x000000ff
+<6>[  768.988601] c0   ##--AON_APB.APCPU_CLUSTER_GIC_LPC_CTRL: 0x000000ff
+<6>[  768.988609] c0   ##--AON_APB.APCPU_CLUSTER_APB_LPC_CTRL: 0x000000ff
+<6>[  768.988615] c0   ##--AON_APB.APCPU_CLUSTER_ATB_LPC_CTRL: 0x000000ff
+<6>[  768.988617] c0  ###--END
+<3>[  769.477939] c0 generic-adc-thermal thermal-sensor: T_AP=38327
+<4>[  771.183640] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  771.188326] c1 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<3>[  771.479576] c0 generic-adc-thermal thermal-sensor: T_AP=38160
+<6>[  771.688443] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3048
+<6>[  771.688452] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  771.795777] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  771.796050] c2 sc2355, tx_work_queue, fw_awake = 0
+<6>[  771.797224] c5 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  771.797922] c0 WCN SLP_MGR: irq_cnt327!!
+<6>[  771.798407] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  771.798435] c0 WCN SLP_MGR: allow sleep
+<6>[  772.060489] c0 sc27xx-fgu sc27xx-fgu: track not satisfy power on start condition.
+<6>[  772.060499] c0 sc27xx-fgu sc27xx-fgu: track_sts: 1
+<4>[  772.231766] c2 sc2355, tx_work_queue, fw_awake = 0
+<4>[  772.232833] c2 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<3>[  772.318305] c1 bq2560x_chg 5-006b: bq25601 [0]=04 [1]=1a [2]=89 [3]=22  [4]=98 [5]=87 [6]=66 [7]=4d
+<3>[  772.318316] c1 bq2560x_chg 5-006b: bq25601 [8]=bc [9]=00 [a]=80 [b]=6c  [c]=75 [d]=01 [e]=80 [f]=80
+<6>[  772.318513] c1 charger-manager charger-manager: cm_manager_get_jeita_status: jeita status:(2) 2 2, temperature:338, jeita_size:4
+<6>[  772.318518] c1 charger-manager charger-manager: current-last jeita status: 2-2, current temperature: 338
+<6>[  772.318563] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223250,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<4>[  772.319097] c2 charger-manager charger-manager: cant not get input_cur.
+<6>[  772.320997] c2 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223250,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  772.321116] c2 charger-manager charger-manager: EVENT_HANDLE: Battery Fully Charged
+<3>[  772.321836] c0 charger-manager charger-manager: chg_check_vbus;4937
+<6>[  772.321869] c0 charger-manager charger-manager: target 4, charging_status 0
+<6>[  772.321887] c1 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223250,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  772.322057] c1 charger-manager charger-manager: vbat=4417,OCV=4416,ibat=1,ibus=0,vbus=4950,soc=1000,1000,chg_sts=4,frce_full=0,chg_lmt_cur=540,inpt_lmt_cur = 500, chgr_type = 1, Tboard = 338, Tbatt = 338 ,thm_cur=3600,thm_pwr=18W,is_fst_chg=0,fst_chg_en=0,term_vol=4456
+<6>[  772.322064] c1 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap = 1000
+<6>[  772.322068] c1 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap_buf:1000
+<6>[  772.322273] c1 charger-manager charger-manager: fuel = 1000, cm->desc->cap = 1000, fuel_cap_buf = 1000
+<6>[  772.326147] c2 WCN BASE: tx:at+loopcheck=772322,22508
+<6>[  772.326147] c2 
+<6>[  772.326517] c2 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  772.326579] c5 WCN BASE: rx:loopcheck_ack:ap_send=772322,cp2_bootup=22508,cp2_send=772285
+<6>[  772.326579] c5 
+<6>[  772.428296] c1 sprd-hwdvfs-normal: Get cpu frequency-index7
+<6>[  772.428359] c1 sprd-cpufreqhw: Disables boost it is 60 seconds after boot up
+<4>[  772.433148] c1 IRQ 2: no longer affine to CPU1
+<5>[  772.433287] c2 CPU1: shutdown
+<6>[  772.433298] c2 psci: CPU1 killed (polled 0 ms)
+<4>[  772.436442] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.436452] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.436457] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  772.436461] c0 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436465] c0 WARN: cpu=4, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436469] c0 WARN: cpu=3, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436473] c0 WARN: cpu=2, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436477] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  772.440041] c3 CPU5: update max cpu_capacity 544
+<6>[  772.448034] c7 CPU7: update max cpu_capacity 1024
+<6>[  772.676177] c2 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  772.680736] c3 CPU2: shutdown
+<6>[  772.680743] c3 psci: CPU2 killed (polled 0 ms)
+<4>[  772.682922] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.682932] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.682940] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  772.682944] c0 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.682948] c0 WARN: cpu=4, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.682953] c0 WARN: cpu=3, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.682957] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  772.684120] c7 CPU7: update max cpu_capacity 1024
+<6>[  772.724784] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3051
+<6>[  772.724793] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  772.855599] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  772.855657] c3 sc2355, tx_work_queue, fw_awake = 0
+<6>[  772.855914] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  772.857013] c0 WCN SLP_MGR: irq_cnt328!!
+<6>[  772.857070] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  772.857092] c0 WCN SLP_MGR: allow sleep
+<6>[  772.896156] c3 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  772.900662] c4 CPU3: shutdown
+<6>[  772.900670] c4 psci: CPU3 killed (polled 0 ms)
+<4>[  772.902607] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.902615] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.902621] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  772.902626] c0 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.902630] c0 WARN: cpu=4, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.902635] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  772.904010] c7 CPU7: update max cpu_capacity 1024
+<14>[  773.092043] c4 init: Untracked pid 12658 exited with status 0
+<14>[  773.092557] c5 init: Untracked pid 12672 exited with status 0
+<14>[  773.094690] c0 init: Untracked pid 12665 exited with status 0
+<6>[  773.113101] c4 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  773.114777] c0 CPU4: shutdown
+<6>[  773.114785] c0 psci: CPU4 killed (polled 0 ms)
+<4>[  773.116489] c5 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.116498] c5 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.116503] c5 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  773.116507] c5 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  773.116511] c5 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.124046] c6 CPU6: update max cpu_capacity 1024
+<14>[  773.312655] c0 init: Untracked pid 12712 exited with status 0
+<6>[  773.328243] c5 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  773.330140] c7 CPU5: shutdown
+<6>[  773.330151] c7 psci: CPU5 killed (polled 0 ms)
+<4>[  773.331516] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.331525] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.331531] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  773.331534] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.332162] c7 CPU7: update max cpu_capacity 1024
+<3>[  773.480717] c0 generic-adc-thermal thermal-sensor: T_AP=38411
+<6>[  773.528143] c6 sprd-hwdvfs-normal: Get cpu frequency-index5
+<4>[  773.532316] c6 IRQ 2: no longer affine to CPU6
+<5>[  773.532409] c7 CPU6: shutdown
+<6>[  773.532413] c7 psci: CPU6 killed (polled 0 ms)
+<4>[  773.534220] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.534229] c0 WARN: cpu=7, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  773.534234] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.540076] c7 CPU7: update max cpu_capacity 1024
+<14>[  773.580747] c7 init: Untracked pid 12725 exited with status 0
+<6>[  773.736174] c7 sprd-hwdvfs-normal: Cluster1's hardware dvfs is disable
+<5>[  773.738045] c0 CPU7: shutdown
+<6>[  773.738055] c0 psci: CPU7 killed (polled 0 ms)
+<4>[  773.742456] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.784061] c0 CPU0: update max cpu_capacity 544
+<14>[  773.956060] c0 init: Untracked pid 12745 exited with status 0
+<14>[  774.150525] c0 init: Untracked pid 12765 exited with status 0
+<14>[  774.638250] c0 init: Untracked pid 12785 exited with status 0
+<3>[  775.481877] c0 generic-adc-thermal thermal-sensor: T_AP=38494
+<14>[  776.570043] c0 init: Untracked pid 12804 exited with status 0
+<14>[  777.067544] c0 init: Untracked pid 12821 exited with status 0
+<6>[  777.442159] c0 WCN BASE: tx:at+loopcheck=777438,22508
+<6>[  777.442159] c0 
+<6>[  777.442591] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  777.442765] c0 WCN BASE: rx:loopcheck_ack:ap_send=777438,cp2_bootup=22508,cp2_send=777402
+<6>[  777.442765] c0 
+<6>[  777.479508] c0 WCN SLP_MGR: irq_cnt329!!
+<6>[  777.479636] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  777.479652] c0 WCN SLP_MGR: allow sleep
+<3>[  777.482976] c0 generic-adc-thermal thermal-sensor: T_AP=38327
+<4>[  777.708445] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  777.710872] c0 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<36>[  777.739128] c0 type=1400 audit(1793888634.339:1330): avc: denied { write } for comm="ThreadPoolForeg" name="traced_producer" dev="tmpfs" ino=11078 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+<6>[  778.209958] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=16, clear=12, mib=3054
+<6>[  778.209967] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  778.618285] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  778.618427] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  778.618638] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  778.619723] c0 WCN SLP_MGR: irq_cnt330!!
+<6>[  778.619785] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  778.619808] c0 WCN SLP_MGR: allow sleep
+<6>[  778.707076] c0 WCN SLP_MGR: irq_cnt331!!
+<6>[  778.707172] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  778.707194] c0 WCN SLP_MGR: allow sleep
+<3>[  779.484104] c0 generic-adc-thermal thermal-sensor: T_AP=38327
+<3>[  781.485551] c0 generic-adc-thermal thermal-sensor: T_AP=38077
+<4>[  782.562749] c0 real time: 2026-11-05 14:23:59.169659 UTC
+<6>[  782.562758] c0 WCN BASE: tx:at+loopcheck=782558,22508
+<6>[  782.562758] c0 
+<6>[  782.563150] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  782.563304] c0 WCN BASE: rx:loopcheck_ack:ap_send=782558,cp2_bootup=22508,cp2_send=782522
+<6>[  782.563304] c0 
+<6>[  782.599572] c0 WCN SLP_MGR: irq_cnt332!!
+<6>[  782.599632] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  782.599654] c0 WCN SLP_MGR: allow sleep
+<6>[  783.189127] c0 sprd-wlan: incoming ARP packet
+<6>[  783.189132] c0 sprd-wlan: sprd_tx_filter_packet special_data_flag: 0
+<4>[  783.191031] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  783.486988] c0 generic-adc-thermal thermal-sensor: T_AP=38077
+<6>[  783.513866] c0 WCN SLP_MGR: irq_cnt333!!
+<6>[  783.514207] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  783.514223] c0 WCN SLP_MGR: allow sleep
+<6>[  787.164635] c0 sc27xx-fgu sc27xx-fgu: track not satisfy power on start condition.
+<6>[  787.164645] c0 sc27xx-fgu sc27xx-fgu: track_sts: 1
+<6>[  787.420613] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223265,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<3>[  787.422115] c0 bq2560x_chg 5-006b: bq25601 [0]=04 [1]=1a [2]=89 [3]=22  [4]=98 [5]=87 [6]=66 [7]=4d
+<3>[  787.422123] c0 bq2560x_chg 5-006b: bq25601 [8]=bc [9]=00 [a]=80 [b]=6c  [c]=75 [d]=01 [e]=80 [f]=80
+<6>[  787.422308] c0 charger-manager charger-manager: cm_manager_get_jeita_status: jeita status:(2) 2 2, temperature:338, jeita_size:4
+<6>[  787.422313] c0 charger-manager charger-manager: current-last jeita status: 2-2, current temperature: 338
+<6>[  787.422407] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223265,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  787.422518] c0 charger-manager charger-manager: EVENT_HANDLE: Battery Fully Charged
+<4>[  787.422653] c0 charger-manager charger-manager: cant not get input_cur.
+<3>[  787.423210] c0 charger-manager charger-manager: chg_check_vbus;5029
+<6>[  787.423227] c0 charger-manager charger-manager: target 4, charging_status 0
+<6>[  787.425351] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223265,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  787.425468] c0 charger-manager charger-manager: vbat=4417,OCV=4416,ibat=1,ibus=0,vbus=4990,soc=1000,1000,chg_sts=4,frce_full=0,chg_lmt_cur=540,inpt_lmt_cur = 500, chgr_type = 1, Tboard = 338, Tbatt = 338 ,thm_cur=3600,thm_pwr=18W,is_fst_chg=0,fst_chg_en=0,term_vol=4456
+<6>[  787.425473] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap = 1000
+<6>[  787.425476] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap_buf:1000
+<6>[  787.425646] c0 charger-manager charger-manager: fuel = 1000, cm->desc->cap = 1000, fuel_cap_buf = 1000
+<6>[  787.682236] c0 WCN BASE: tx:at+loopcheck=787678,22508
+<6>[  787.682236] c0 
+<6>[  787.682656] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  787.682812] c0 WCN BASE: rx:loopcheck_ack:ap_send=787678,cp2_bootup=22508,cp2_send=787642
+<6>[  787.682812] c0 
+<6>[  787.692556] c0 WCN SLP_MGR: irq_cnt334!!
+<6>[  787.692657] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  787.692685] c0 WCN SLP_MGR: allow sleep
+<6>[  788.033418] c0 wlan0: sc2355_scan n_channels 22
+<3>[  788.033440] c0 ieee80211 phy0: random mac feature disabled
+<4>[  788.037148] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  788.039038] c0 sprd-wlan: sc2355_rx_rsp_process ctx_id 0 recv rsp[CMD_RND_MAC] status[SPRD_CMD_STATUS_EXEC_ERROR]
+<4>[  788.039220] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  788.042831] c0 sprd-wlan: ctx_id:0 cmd_id:11 [CMD_SCAN]rsp received
+<6>[  788.091752] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.108181] c0 wlan0:    beacon   , b6:c0:c3:46:75:60 0, channel  3, signal -5600, freq 2422
+<6>[  788.113955] c0 wlan0:    beacon   , b6:c0:c3:56:75:60 0, channel  3, signal -5700, freq 2422
+<6>[  788.156045] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.159657] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.164031] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.175682] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.179569] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.183699] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.194443] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.256298] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.296511] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.399215] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.501924] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.541301] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3054
+<6>[  788.541310] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  788.603963] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.706428] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.808761] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.911382] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  789.014003] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  789.041852] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3054
+<6>[  789.041856] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  789.055840] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.056570] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5500, freq 5240
+<6>[  789.076533] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.076567] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5500, freq 5240
+<6>[  789.095553] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.096067] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.115715] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  789.133049] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.133566] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.146463] c0 wlan0:    beacon   , b6:c0:c3:46:75:62 0, channel 48, signal -5400, freq 5240
+<6>[  789.150583] c0 wlan0:    beacon   , b6:c0:c3:56:75:62 0, channel 48, signal -5400, freq 5240
+<6>[  789.218690] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  789.321088] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  789.423369] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<4>[  789.432185] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  789.432694] c0 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  789.464423] c0 wlan0: sprd_report_scan_done scan is Done
+<6>[  789.464453] c0 wlan0: cmdevt_report_scan_done_evt got 33 BSSes
+<4>[  789.506631] c0 sprd-wlan: ctx_id:0 cmd_id:56 [CMD_LLSTAT]rsp received
+<6>[  789.506645] c0 sprd-wlan: beacon_rx=373, rssi_mgmt=-58
+<6>[  789.506647] c0 sprd-wlan: on_time=260511, tx_time=1552
+<6>[  789.506650] c0 sprd-wlan: rx_time=31410, on_time_scan=5788,
+<4>[  789.506871] c0 sprd-wlan: ctx_id:0 cmd_id:89 [CMD_EXTENDED_LLSTAT]rsp received
+<6>[  789.506883] c0 ieee80211 phy0: channel num 1
+<6>[  789.506885] c0 sprd-wlan: cca busy time : 5, on time : 100
+<6>[  789.506889] c0 sprd-wlan: center width : 1, center_freq : 2432, center_freq0 : 2432, center_freq1  :2432
+<6>[  789.506891] c0 sprd-wlan: start to put radio data
+<6>[  789.506910] c0 sprd-wlan: start to put iface data
+<6>[  789.510579] c0 sprd-wlan: dns,check:9983,skb->ip_summed:3
+<6>[  789.510585] c0 sprd-wlan: csum:a0a3,check:5f5c
+<6>[  789.510588] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.511461] c0 sprd-wlan: dns,check:9383,skb->ip_summed:3
+<6>[  789.511464] c0 sprd-wlan: csum:650e,check:9af1
+<6>[  789.511467] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.512077] c0 sprd-wlan: dns,check:9c83,skb->ip_summed:3
+<6>[  789.512079] c0 sprd-wlan: csum:39d7,check:c628
+<6>[  789.512082] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.512715] c0 sprd-wlan: dns,check:9083,skb->ip_summed:3
+<6>[  789.512717] c0 sprd-wlan: csum:bfe9,check:4016
+<6>[  789.512719] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.545009] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3055
+<6>[  789.545018] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  789.566691] c0 sprd-wlan: dns,check:9483,skb->ip_summed:3
+<6>[  789.566700] c0 sprd-wlan: csum:afc4,check:503b
+<6>[  789.566703] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.567530] c0 sprd-wlan: dns,check:9d83,skb->ip_summed:3
+<6>[  789.567536] c0 sprd-wlan: csum:30fa,check:cf05
+<6>[  789.567538] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  790.043130] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3057
+<6>[  790.043139] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  790.055189] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  790.055313] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  790.055516] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  790.056639] c0 WCN SLP_MGR: irq_cnt335!!
+<6>[  790.056693] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  790.056715] c0 WCN SLP_MGR: allow sleep
+<4>[  790.364459] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  790.366443] c0 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  790.866986] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3067
+<6>[  790.866996] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  791.366665] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3083
+<6>[  791.366675] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  791.867330] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3086
+<6>[  791.867341] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  792.174523] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  792.174639] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  792.174840] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  792.175974] c0 WCN SLP_MGR: irq_cnt336!!
+<6>[  792.176079] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  792.176100] c0 WCN SLP_MGR: allow sleep
+<12>[  792.682649] c0 healthd: battery l=100 v=4417 t=33.8 h=2 st=2 c=0 fc=4850000 chg=u
+<6>[  792.802553] c0 WCN BASE: tx:at+loopcheck=792798,22508
+<6>[  792.802553] c0 
+<6>[  792.802985] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  792.803671] c0 WCN BASE: rx:loopcheck_ack:ap_send=792798,cp2_bootup=22508,cp2_send=792762
+<6>[  792.803671] c0 
+<6>[  792.839585] c0 WCN SLP_MGR: irq_cnt337!!
+<6>[  792.839644] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  792.839666] c0 WCN SLP_MGR: allow sleep
+<6>[  794.786487] c0 SFP:iface_stat: DOWN dev ifindex = 0
+<6>[  794.786569] c0 wlan0: iface_set_multicast multicast address num: 4
+<6>[  794.786575] c0 wlan0: iface_set_multicast set mac: 01:00:5e:00:00:01
+<6>[  794.786578] c0 wlan0: iface_set_multicast set mac: 33:33:00:00:00:01
+<6>[  794.786580] c0 wlan0: iface_set_multicast set mac: 33:33:ff:2d:70:09
+<6>[  794.786583] c0 wlan0: iface_set_multicast set mac: 33:33:00:00:00:fb
+<4>[  794.790313] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.790836] c0 wlan0: iface_set_multicast multicast address num: 3
+<6>[  794.790840] c0 wlan0: iface_set_multicast set mac: 01:00:5e:00:00:01
+<6>[  794.790843] c0 wlan0: iface_set_multicast set mac: 33:33:00:00:00:01
+<6>[  794.790845] c0 wlan0: iface_set_multicast set mac: 33:33:ff:2d:70:09
+<4>[  794.792338] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.792578] c0 wlan0: iface_set_multicast multicast address num: 3
+<6>[  794.792594] c0 wlan0: sprd_cfg80211_disconnect b4:c0:c3:26:75:60 reason: 3
+<4>[  794.794553] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.798368] c0 sprd-wlan: ctx_id:0,action:0,lut:6
+<6>[  794.798375] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 0
+<6>[  794.798390] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 3
+<6>[  794.798402] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 4
+<6>[  794.798412] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 5
+<3>[  794.798425] c0 sprd-wlan: disconnect, flush qoslist, sc2355_dis_flush_txlist, 1232
+<4>[  794.800345] c0 iface_start_xmit, 721, error! should not send this data
+<4>[  794.800446] c0 iface_start_xmit, 721, error! should not send this data
+<6>[  794.801903] c0 wlan0: sprd_report_disconnection b4:c0:c3:26:75:60, active disconnection, reason_code 0
+<6>[  794.806825] c0 WCN SLP_MGR: irq_cnt338!!
+<6>[  794.806894] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  794.806917] c0 WCN SLP_MGR: allow sleep
+<6>[  794.807181] c0 wlan0: iface_close
+<4>[  794.810607] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.813525] c0 sprd-wlan:  sc2355_close_fw, 1673, _fc_, clear mode1 because closed
+<6>[  794.813534] c0 wlan0: sprd_uninit_fw type 2, mode 1
+<6>[  794.813537] c0 wlan0: Power off WCN (2 time)
+<6>[  794.814069] c0 WCN SLP_MGR: irq_cnt339!!
+<6>[  794.815899] c0 SFP:iface_stat: DOWN dev ifindex = 21
+<6>[  794.816002] c0 wlan0: sprd_cfg80211_del_key key_index=0, pairwise=0
+<3>[  794.816084] c0 wlan0: sprd_cfg80211_del_key key index 0 is empty!
+<6>[  794.816088] c0 wlan0: sprd_cfg80211_del_key key_index=1, pairwise=0
+<6>[  794.825020] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<4>[  794.827151] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  794.827189] c0 sprd-wlan: sc2355_rx_rsp_process ctx_id 0 recv rsp[CMD_KEY] status[SPRD_CMD_STATUS_WIFIMODE_ERROR]
+<6>[  794.831092] c0 WCN SLP_MGR: allow sleep
+<6>[  794.831676] c0 wlan0: sprd_cfg80211_del_key key_index=2, pairwise=0
+<3>[  794.831682] c0 wlan0: sprd_cfg80211_del_key key index 2 is empty!
+<6>[  794.831684] c0 wlan0: sprd_cfg80211_del_key key_index=3, pairwise=0
+<3>[  794.831687] c0 wlan0: sprd_cfg80211_del_key key index 3 is empty!
+<6>[  794.831689] c0 wlan0: sprd_cfg80211_del_key key_index=4, pairwise=0
+<3>[  794.831692] c0 wlan0: sprd_cfg80211_del_key key index 4 is empty!
+<6>[  794.831695] c0 wlan0: sprd_cfg80211_del_key key_index=5, pairwise=0
+<3>[  794.831697] c0 wlan0: sprd_cfg80211_del_key key index 5 is empty!
+<6>[  794.831702] c0 wlan0: sprd_cfg80211_set_qos_map
+<6>[  794.831825] c0 ieee80211 phy0: sc2355_reg_notify 00 initiator 0 hint_type 0
+<4>[  794.835238] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  794.837126] c0 sprd-wlan: read prj_name err
+<6>[  794.837154] c0 sprd-wlan: hulkBC_fcc
+<6>[  794.837156] c0 sprd-wlan: not fcc country, need reset fcc power
+<6>[  794.837159] c0 sprd-wlan: current_power_bo is NULL, reset default!
+<4>[  794.837234] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.839523] c0 WCN SLP_MGR: irq_cnt340!!
+<6>[  794.843041] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  794.843124] c0 WCN SLP_MGR: allow sleep
+<6>[  794.862875] c0 kvm: exiting hardware virtualization
+<6>[  794.862940] c0 sprd-sensor sprd-sensorhub: sensor_status[67]
+<6>[  794.862949] c0 sprd-sensor sprd-sensorhub: sensor_status[170]
+<6>[  794.862953] c0 sprd-sensor sprd-sensorhub: reboot action=1
+<5>[  794.863897] c0 sd 0:0:0:2: [sdc] Synchronizing SCSI cache
+<5>[  794.873451] c0 sd 0:0:0:1: [sdb] Synchronizing SCSI cache
+<5>[  794.876871] c0 sd 0:0:0:0: [sda] Synchronizing SCSI cache
+<6>[  794.881027] c0 sc27xx-typec-pd sc27xx-pd: pd := off
+<3>[  794.881291] c0 [ts-novatek] nvt_ts_shutdown +1944: Shutdown driver...
+<3>[  794.881303] c0 [ts-novatek] nvt_irq_enable +169: enable=0, desc->depth=1
+<3>[  794.881347] c0 [ts-novatek] nvt_mp_proc_deinit +1619: Removed /proc/nvt_selftest
+<3>[  794.881362] c0 [ts-novatek] nvt_extra_proc_deinit +659: Removed /proc/nvt_fw_version
+<3>[  794.881371] c0 [ts-novatek] nvt_extra_proc_deinit +665: Removed /proc/nvt_baseline
+<3>[  794.881383] c0 [ts-novatek] nvt_extra_proc_deinit +671: Removed /proc/nvt_raw
+<3>[  794.881395] c0 [ts-novatek] nvt_extra_proc_deinit +677: Removed /proc/nvt_diff
+<3>[  794.881407] c0 [ts-novatek] nvt_extra_proc_deinit +683: Removed /proc/nvt_update
+<3>[  794.881420] c0 [ts-novatek] nvt_flash_proc_deinit +876: Removed /proc/NVTSPI
+<6>[  794.882336] c0 No poweroff alarm found
+<4>[  794.882715] c0 [drm] dpu has already powered off
+<4>[  794.882719] c0 [drm] dpu has already powered off
+<4>[  794.882722] c0 [drm] dpu has already powered off
+<4>[  794.882726] c0 [drm] dpu has already powered off
+<3>[  794.988337] c0 ufshcd-sprd 20200000.ufs: ufshcd_eh_device_reset_handler: failed with err 5
+<6>[  794.988382] c0 ufshcd-sprd 20200000.ufs: ufs hardware reset!
+<1>[  795.000141] c0 Unable to handle kernel paging request at virtual address ffffffffffffffe8
+<1>[  795.000150] c0 Mem abort info:
+<1>[  795.000157] c0   Exception class = DABT (current EL), IL = 32 bits
+<1>[  795.000162] c0   SET = 0, FnV = 0
+<1>[  795.000166] c0   EA = 0, S1PTW = 0
+<1>[  795.000170] c0 Data abort info:
+<1>[  795.000174] c0   ISV = 0, ISS = 0x00000005
+<1>[  795.000178] c0   CM = 0, WnR = 0
+<1>[  795.000188] c0 swapper pgtable: 4k pages, 39-bit VAs, pgd = 000000009cdcb13a
+<1>[  795.000195] c0 [ffffffffffffffe8] *pgd=0000000000000000, *pud=0000000000000000
+<0>[  795.000212] c0 Internal error: Oops: 96000005 [#1] PREEMPT SMP
+<0>[  795.000243] c0 sprd-sysdump: dump_die_cb save pregs_die_g ok .
+<4>[  795.000255] c0 Modules linked in: flash_ic_ocp8135b(O) sprd_sdio_fm(O) sprdbt_sdio_tty(O) sprdwl_ng mali_kbase(O) aw9610x_sar(O) sprd_fd(O) mmdvfs(O) sprd_cpp(O) sprd_camera(O) sprd_flash_drv(O) sprd_sensor(O) incrementalfs
+<0>[  795.000335] c0 Process scsi_eh_0 (pid: 222, stack limit = 0x00000000ec2652ff)
+<4>[  795.000356] c0 CPU: 0 PID: 222 Comm: scsi_eh_0 Tainted: G S      W  O    4.14.199+-ab612c2 #2
+<4>[  795.000369] c0 Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+<4>[  795.000384] c0 task: 00000000ef7a944f task.stack: 00000000ec2652ff
+<4>[  795.000418] c0 pc : __wake_up_locked+0x40/0x88
+<4>[  795.000435] c0 lr : complete+0x48/0x64
+<4>[  795.000447] c0 sp : ffffff8008003d60 pstate : a04001c5
+<4>[  795.000460] c0 x29: ffffff8008003d60 x28: ffffff8008ef8845 
+<4>[  795.000481] c0 x27: 000000000000001f x26: 0000000000070800 
+<4>[  795.000500] c0 x25: ffffff8008f0ce27 x24: ffffff8008f0ce65 
+<4>[  795.000519] c0 x23: ffffff8008f3b835 x22: ffffff8008f8b0eb 
+<4>[  795.000538] c0 x21: 0000000000000003 x20: ffffff8009f8bbb8 
+<4>[  795.000557] c0 x19: 0000000000000001 x18: 0000000000009115 
+<4>[  795.000576] c0 x17: 0000aec2416d3dcc x16: 0000000000000000 
+<4>[  795.000594] c0 x15: 000000000005d883 x14: ffffff800930e000 
+<4>[  795.000614] c0 x13: 0000000000000004 x12: 00000004d007a892 
+<4>[  795.000633] c0 x11: 0000000000010000 x10: 0000000000000000 
+<4>[  795.000652] c0 x9 : ffffff8009f8bbb0 x8 : 0000000000000000 
+<4>[  795.000670] c0 x7 : 0000000000000000 x6 : 000000000000003f 
+<4>[  795.000690] c0 x5 : 0000000000000040 x4 : 0000000000000000 
+<4>[  795.000709] c0 x3 : ffffff800a3fba00 x2 : 0000000000000001 
+<4>[  795.000728] c0 x1 : 0000000000000003 x0 : 0000000000000000 
+<4>[  795.000757] c0 
+<4>[  795.000757] c0 PC: 0xffffff800813a47c:
+<4>[  795.000773] c0 a47c  394003e8 36100068 aa1603e0 17fffff0 f85f83a8 f0008e89 f947c529 eb08013f
+<4>[  795.000817] c0 a49c  540000e1 a9464ff4 a94557f6 a9445ff8 a9437bfd 9101c3ff d65f03c0 97fe97fc
+<4>[  795.000855] c0 a4bc  a9bc7bfd f9000bf7 a90257f6 a9034ff4 910003fd aa0003f4 f8408e88 eb08029f
+<4>[  795.000893] c0 a4dc  540002a0 2a0203f3 2a0103f5 14000004 aa1603e8 eb16029f 540001e0 aa0803e0
+<4>[  795.000931] c0 a4fc  b85e8c17 f9400116 3717ff57 f85f8108 2a1503e1 2a1f03e2 aa1f03e3 d63f0100
+<4>[  795.000969] c0 a51c  37f800a0 3607fe77 34fffe40 71000673 54fffe01 a9434ff4 a94257f6 f9400bf7
+<4>[  795.001007] c0 a53c  a8c47bfd d65f03c0 a9ba7bfd f9000bfb a90267fa a9035ff8 a90457f6 a9054ff4
+<4>[  795.001045] c0 a55c  910003fd aa0503f4 aa0403f6 2a0303f7 2a0203f3 2a0103f8 aa0003f9 b4000065
+<4>[  795.001086] c0 
+<4>[  795.001086] c0 LR: 0xffffff800813b414:
+<4>[  795.001101] c0 b414  940e976a 36000080 a940a269 f9000528 f9000109 f9000675 f9000a75 aa1403e0
+<4>[  795.001139] c0 b434  aa1603e1 942af1af a9424ff4 a94157f6 a8c37bfd d65f03c0 a9bd7bfd f9000bf5
+<4>[  795.001177] c0 b454  a9024ff4 910003fd aa0003f5 91002013 aa1303e0 942af15a b94002a8 aa0003f4
+<4>[  795.001215] c0 b474  3100051f 54000060 11000508 b90002a8 aa1303e0 52800061 52800022 97fffc0b
+<4>[  795.001253] c0 b494  aa1303e0 aa1403e1 942af196 a9424ff4 f9400bf5 a8c37bfd d65f03c0 a9bd7bfd
+<4>[  795.001291] c0 b4b4  f9000bf5 a9024ff4 910003fd aa0003f3 91002014 aa1403e0 942af141 12800008
+<4>[  795.001331] c0 b4d4  aa0003f5 b9000268 aa1403e0 52800061 2a1f03e2 97fffbf5 aa1403e0 aa1503e1
+<4>[  795.001368] c0 b4f4  942af180 a9424ff4 f9400bf5 a8c37bfd d65f03c0 a9bd7bfd f9000bf5 a9024ff4
+<4>[  795.001411] c0 
+<4>[  795.001411] c0 SP: 0xffffff8008003ce0:
+<4>[  795.001425] c0 3ce0  08003d40 ffffff80 08115a78 ffffff80 ffe78d80 ffffffc0 00000000 00000000
+<4>[  795.001464] c0 3d00  fa8fe580 ffffffc0 00000000 00000000 08003d40 ffffff80 08115a88 ffffff80
+<4>[  795.001502] c0 3d20  08003d50 ffffff80 00000000 00000000 00000004 00000000 81346900 c416bd5d
+<4>[  795.001539] c0 3d40  08003da0 ffffff80 0811756c ffffff80 00000000 00000000 09339868 ffffff80
+<4>[  795.001578] c0 3d60  08003da0 ffffff80 0813b494 ffffff80 08f3b835 ffffff80 09339498 ffffff80
+<4>[  795.001615] c0 3d80  08f8b0eb ffffff80 09f8bba8 ffffff80 000001c0 00000000 09f8bbb0 ffffff80
+<4>[  795.001653] c0 3da0  08003e20 ffffff80 086ab964 ffffff80 00070804 00000000 08168170 ffffff80
+<4>[  795.001691] c0 3dc0  00000440 00000000 f71c0788 ffffffc0 09339480 ffffff80 09339480 ffffff80
+<4>[  795.001739] c0 
+<4>[  795.001739] c0 X3: 0xffffff800a3fb980:
+<4>[  795.001754] c0 b980  001296b6 00000000 08143fac ffffff80 0a3fb9c0 ffffff80 0812ddb8 ffffff80
+<4>[  795.001793] c0 b9a0  62669049 0000003c 08126e38 ffffff80 f7176580 ffffffc0 001296b6 00000000
+<4>[  795.001831] c0 b9c0  0a3fba40 ffffff80 081278c8 ffffff80 00000000 00000000 ffffffff 00000000
+<4>[  795.001870] c0 b9e0  0a3fba70 ffffff80 081295ac ffffff80 094fe000 ffffff80 09306000 ffffff80
+<4>[  795.001907] c0 ba00  00000000 00000000 00000140 00000000 00000001 00000000 f7176580 ffffffc0
+<4>[  795.001945] c0 ba20  00000000 00000000 00000040 00000000 0000003f 00000000 00000000 00000000
+<4>[  795.001982] c0 ba40  086a4174 ffffff80 0bc30024 ffffff80 00000470 00000000 0bc30000 ffffff80
+<4>[  795.002021] c0 ba60  00000470 00000000 00000031 00000000 0930e000 ffffff80 0005d883 00000000
+<4>[  795.002069] c0 
+<4>[  795.002069] c0 X9: 0xffffff8009f8bb30:
+<4>[  795.002085] c0 bb30  09f8ba88 ffffff80 81346900 c416bd5d 09f8bbd0 ffffff80 086ae100 ffffff80
+<4>[  795.002125] c0 bb50  fae0d810 ffffffc0 18bce7a0 000000b9 097af000 ffffff80 090f5018 ffffff80
+<4>[  795.002163] c0 bb70  08ebccd2 ffffff80 00000017 00000000 08ebcce7 ffffff80 f71c0788 ffffffc0
+<4>[  795.002201] c0 bb90  00000017 00000000 00000000 00000000 00000000 00000000 00000001 00000000
+<4>[  795.002238] c0 bbb0  00010000 00000000 00000000 00000000 00000000 00000000 81346900 c416bd5d
+<4>[  795.002277] c0 bbd0  09f8bc30 ffffff80 086acfec ffffff80 f0134880 ffffffc0 08c12000 ffffff80
+<4>[  795.002314] c0 bbf0  fae0d810 ffffffc0 094fa000 ffffff80 097af000 ffffff80 00000000 00000000
+<4>[  795.002353] c0 bc10  00000003 00000000 00000000 00000000 00000002 00000000 f71c0788 ffffffc0
+<4>[  795.002398] c0 
+<4>[  795.002398] c0 X14: 0xffffff800930df80:
+<4>[  795.002414] c0 df80  00000005 00000001 81346900 c416bd5d ffffffff 00000000 00000000 00000000
+<4>[  795.002451] c0 dfa0  00119fff 00000000 0037b0d6 00000001 0000001f 00010000 00000000 00000000
+<4>[  795.002489] c0 dfc0  080b01b0 ffffff80 080b01d4 ffffff80 00000010 00000000 00000000 00000000
+<4>[  795.002526] c0 dfe0  00000001 00000000 000000ff 00000000 000000ff 00000000 00000001 00000000
+<4>[  795.002564] c0 e000  00000000 00000000 00000100 00000000 fa808600 ffffffc0 fa808800 ffffffc0
+<4>[  795.002601] c0 e020  fa808a00 ffffffc0 fa808c00 ffffffc0 fa808e00 ffffffc0 fa809000 ffffffc0
+<4>[  795.002639] c0 e040  fa809200 ffffffc0 01fe573b 00000020 000003e8 00000001 fa804300 ffffffc0
+<4>[  795.002677] c0 e060  00000001 00000001 0007a120 00989680 00000019 00000000 00000000 00000000
+<4>[  795.002721] c0 
+<4>[  795.002721] c0 X20: 0xffffff8009f8bb38:
+<4>[  795.002736] c0 bb38  81346900 c416bd5d 09f8bbd0 ffffff80 086ae100 ffffff80 fae0d810 ffffffc0
+<4>[  795.002775] c0 bb58  18bce7a0 000000b9 097af000 ffffff80 090f5018 ffffff80 08ebccd2 ffffff80
+<4>[  795.002813] c0 bb78  00000017 00000000 08ebcce7 ffffff80 f71c0788 ffffffc0 00000017 00000000
+<4>[  795.002850] c0 bb98  00000000 00000000 00000000 00000000 00000001 00000000 00010000 00000000
+<4>[  795.002887] c0 bbb8  00000000 00000000 00000000 00000000 81346900 c416bd5d 09f8bc30 ffffff80
+<4>[  795.002924] c0 bbd8  086acfec ffffff80 f0134880 ffffffc0 08c12000 ffffff80 fae0d810 ffffffc0
+<4>[  795.002962] c0 bbf8  094fa000 ffffff80 097af000 ffffff80 00000000 00000000 00000003 00000000
+<4>[  795.003000] c0 bc18  00000000 00000000 00000002 00000000 f71c0788 ffffffc0 09f8bc70 ffffff80
+<4>[  795.003042] c0 
+<4>[  795.003042] c0 X22: 0xffffff8008f8b06b:
+<4>[  795.003058] c0 b068  66666f20 656e696c 55504320 3301000a 464f7025 6f43203a 68206572 62207361
+<4>[  795.003097] c0 b088  2068746f 65726874 20736461 20646e61 0a555043 46504200 5352415f 6f6e2048
+<4>[  795.003134] c0 b0a8  75732074 726f7070 20646574 20726f66 62203233 41207469 000a554c 255b4d54
+<4>[  795.003172] c0 b0c8  2d205d64 73615420 614d206b 6567616e 746e656d 71655220 74736575 49505520
+<4>[  795.003209] c0 b0e8  54000a55 64255b4d 202d205d 6b736154 6e614d20 6d656761 20746e65 70736552
+<4>[  795.003248] c0 b108  65736e6f 49505520 01000a55 5f747836 696c6f70 203a7963 75706e69 6f702074
+<4>[  795.003286] c0 b128  7963696c 746f6e20 6c617620 69206469 4f50206e 4f525453 4e495455 6e612047
+<4>[  795.003324] c0 b148  554f2064 54555054 3601000a 615f7478 74726464 3a657079 706e6920 69207475
+<4>[  795.003361] c0 b168  7265746e 65636166 6d696c20 74617469 206e6f69 20746f6e 696c6176 6e692064
+<4>[  795.003403] c0 
+<4>[  795.003403] c0 X23: 0xffffff8008f3b7b5:
+<4>[  795.003419] c0 b7b4  6c626174 72652065 20726f72 68206e69 65646165 20000a72 63202020 6e6e6168
+<4>[  795.003460] c0 b7d4  3a736c65 66655220 74207265 7473206f 6d616572 61656820 0a726564 766e6900
+<4>[  795.003497] c0 b7f4  64696c61 6e6f6320 6c6f7274 61656820 0a726564 4f330100 66203a46 203a7464
+<4>[  795.003536] c0 b814  61766e49 2064696c 69766564 74206563 20656572 626f6c62 61656820 0a726564
+<4>[  795.003573] c0 b834  5b4d5400 205d6425 6154202d 4d206b73 67616e61 6e656d65 65482074 72656461
+<4>[  795.003612] c0 b854  3301000a 203a7325 6c696166 74206465 6567206f 75622074 756e2073 7265626d
+<4>[  795.003649] c0 b874  3401000a 5f646968 63636f72 203a7461 276e6163 65672074 616d2074 20726f6a
+<4>[  795.003686] c0 b894  626d756e 000a7265 69683401 63203a64 74276e61 74656720 6a616d20 6e20726f
+<4>[  795.003723] c0 b8b4  65626d75 01000a72 61727a33 55203a6d 6c62616e 6f742065 74656720 6a616d20
+<4>[  795.003763] c0 
+<4>[  795.003763] c0 X24: 0xffffff8008f0cde5:
+<4>[  795.003778] c0 cde4  49505500 52502055 203a5444 74754f00 20747570 203a5444 706e4900 44207475
+<4>[  795.003817] c0 ce04  00203a54 55495055 51455220 5400203a 4552204d 00203a51 55495055 50535220
+<4>[  795.003855] c0 ce24  5400203a 5352204d 00203a50 4c496301 4b455449 4f00203a 75707475 3a492074
+<4>[  795.003893] c0 ce44  6e490020 20747570 00203a49 4d52412b 3a474f4c 50550020 54205549 203a4452
+<4>[  795.003931] c0 ce64  204d5400 3a445254 44430020 00203a42 20706d74 67617473 3a322065 6d740020
+<4>[  795.003970] c0 ce84  74732070 20656761 00203a31 64727073 6864732d 31317263 30202b20 30303278
+<4>[  795.004008] c0 cea4  7400203a 7320706d 65676174 203a3020 64756100 25287469 2e756c6c 6c333025
+<4>[  795.004046] c0 cec4  75253a75 00203a29 3830255b 5d786c6c 646c2520 3330252e 736d646c 252b2820
+<4>[  795.004084] c0 cee4  252e646c 646c3330 3a29736d 6e490020 69746361 61286576 296e6f6e 4900203a
+<4>[  795.004125] c0 
+<4>[  795.004125] c0 X25: 0xffffff8008f0cda7:
+<4>[  795.004140] c0 cda4  63257375 6400203a 3a617461 654e0020 61522077 6d6f646e 74614420 00203a61
+<4>[  795.004178] c0 cdc4  5b424443 78323025 00203a5d 7074754f 56207475 4900203a 7475706e 203a5620
+<4>[  795.004216] c0 cde4  49505500 52502055 203a5444 74754f00 20747570 203a5444 706e4900 44207475
+<4>[  795.004254] c0 ce04  00203a54 55495055 51455220 5400203a 4552204d 00203a51 55495055 50535220
+<4>[  795.004292] c0 ce24  5400203a 5352204d 00203a50 4c496301 4b455449 4f00203a 75707475 3a492074
+<4>[  795.004329] c0 ce44  6e490020 20747570 00203a49 4d52412b 3a474f4c 50550020 54205549 203a4452
+<4>[  795.004367] c0 ce64  204d5400 3a445254 44430020 00203a42 20706d74 67617473 3a322065 6d740020
+<4>[  795.004404] c0 ce84  74732070 20656761 00203a31 64727073 6864732d 31317263 30202b20 30303278
+<4>[  795.004441] c0 cea4  7400203a 7320706d 65676174 203a3020 64756100 25287469 2e756c6c 6c333025
+<4>[  795.004483] c0 
+<4>[  795.004483] c0 X28: 0xffffff8008ef87c5:
+<4>[  795.004498] c0 87c4  2d434100 72740033 66736e61 625f7265 73657479 7369685f 325f6f74 4f00332d
+<4>[  795.004536] c0 87e4  75707475 00332074 6e6b6e75 206e776f 6f520033 33206d6f 766e4900 64696c61
+<4>[  795.004575] c0 8804  65727020 706d652d 69736168 656c2073 206c6576 202c6425 6e697375 00332067
+<4>[  795.004613] c0 8824  61766e49 2064696c 69777376 6c20676e 6c657665 2c642520 69737520 3320676e
+<4>[  795.004651] c0 8844  00330100 61706163 696c6962 00327974 6964694d 726f7053 78322074 706f0032
+<4>[  795.004689] c0 8864  72206e65 00327761 652d6372 726f636e 6e652d65 3276746c 62616300 69685f63
+<4>[  795.004728] c0 8884  765f7473 61700032 5f657372 69647561 6f665f6f 74616d72 7461725f 765f7365
+<4>[  795.004765] c0 88a4  65740032 645f7473 796d6d75 636e655f 74707972 5f6e6f69 76003276 705f6362
+<4>[  795.004804] c0 88c4  615f7475 69695f67 78655f73 65735f74 32765f6c 5f676100 34736969 7478655f
+<4>[  795.004844] c0 
+<4>[  795.004844] c0 X29: 0xffffff8008003ce0:
+<4>[  795.004859] c0 3ce0  08003d40 ffffff80 08115a78 ffffff80 ffe78d80 ffffffc0 00000000 00000000
+<4>[  795.004897] c0 3d00  fa8fe580 ffffffc0 00000000 00000000 08003d40 ffffff80 08115a88 ffffff80
+<4>[  795.004936] c0 3d20  08003d50 ffffff80 00000000 00000000 00000004 00000000 81346900 c416bd5d
+<4>[  795.004973] c0 3d40  08003da0 ffffff80 0811756c ffffff80 00000000 00000000 09339868 ffffff80
+<4>[  795.005011] c0 3d60  08003da0 ffffff80 0813b494 ffffff80 08f3b835 ffffff80 09339498 ffffff80
+<4>[  795.005049] c0 3d80  08f8b0eb ffffff80 09f8bba8 ffffff80 000001c0 00000000 09f8bbb0 ffffff80
+<4>[  795.005087] c0 3da0  08003e20 ffffff80 086ab964 ffffff80 00070804 00000000 08168170 ffffff80
+<4>[  795.005126] c0 3dc0  00000440 00000000 f71c0788 ffffffc0 09339480 ffffff80 09339480 ffffff80
+<4>[  795.005164] c0 
+<4>[  795.005175] c0 Call trace:
+<4>[  795.005194] c0  __wake_up_locked+0x40/0x88
+<4>[  795.005209] c0  complete+0x48/0x64
+<4>[  795.005232] c0  ufshcd_intr+0x708/0x7d0
+<4>[  795.005253] c0  __handle_irq_event_percpu+0xfc/0x29c
+<4>[  795.005267] c0  handle_irq_event+0x5c/0xd0
+<4>[  795.005283] c0  handle_fasteoi_irq+0x108/0x200
+<4>[  795.005299] c0  __handle_domain_irq+0x7c/0xbc
+<4>[  795.005319] c0  gic_handle_irq+0x14c/0x1bc
+<4>[  795.005333] c0  el1_irq+0xf0/0x198
+<4>[  795.005348] c0  ufshcd_hba_enable+0x1d0/0x20c
+<4>[  795.005366] c0  ufshcd_host_reset_and_restore+0x174/0x1d4
+<4>[  795.005383] c0  ufshcd_reset_and_restore+0x2c/0xc0
+<4>[  795.005402] c0  ufshcd_eh_host_reset_handler+0x90/0x114
+<4>[  795.005423] c0  scsi_try_host_reset+0x2c/0xb8
+<4>[  795.005438] c0  scsi_eh_ready_devs+0x940/0xae8
+<4>[  795.005453] c0  scsi_error_handler+0x18c/0x388
+<4>[  795.005474] c0  kthread+0x17c/0x18c
+<4>[  795.005490] c0  ret_from_fork+0x10/0x18
+<0>[  795.005510] c0 Code: aa1603e8 eb16029f 540001e0 aa0803e0 (b85e8c17) 
+<4>[  795.005536] c0 ---[ end trace eb8b3e7b62b9081d ]---
+
+===== dmesg-ramoops-1 =====
+Panic#2 Part1
+<6>[  757.217798] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223246,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  757.217977] c0 charger-manager charger-manager: vbat=4418,OCV=4417,ibat=1,ibus=0,vbus=5016,soc=1000,1000,chg_sts=4,frce_full=0,chg_lmt_cur=540,inpt_lmt_cur = 500, chgr_type = 1, Tboard = 338, Tbatt = 338 ,thm_cur=3600,thm_pwr=18W,is_fst_chg=0,fst_chg_en=0,term_vol=4456
+<6>[  757.217984] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap = 1000
+<6>[  757.217988] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap_buf:1000
+<6>[  757.218163] c1 charger-manager charger-manager: fuel = 1000, cm->desc->cap = 1000, fuel_cap_buf = 1000
+<3>[  757.469470] c0 generic-adc-thermal thermal-sensor: T_AP=39329
+<3>[  759.470570] c0 generic-adc-thermal thermal-sensor: T_AP=38828
+<6>[  759.575902] c7 PR low efficiency,skip 2 reclaim
+<3>[  761.472061] c0 generic-adc-thermal thermal-sensor: T_AP=38411
+<6>[  762.082447] c0 WCN BASE: tx:at+loopcheck=762078,22508
+<6>[  762.082447] c0 
+<6>[  762.082880] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  762.083922] c4 WCN BASE: rx:loopcheck_ack:ap_send=762078,cp2_bootup=22508,cp2_send=762042
+<6>[  762.083922] c4 
+<6>[  762.108282] c0 WCN SLP_MGR: irq_cnt324!!
+<6>[  762.108342] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  762.108365] c0 WCN SLP_MGR: allow sleep
+<3>[  763.473508] c0 generic-adc-thermal thermal-sensor: T_AP=38077
+<6>[  763.899202] c6 process reclaim skip reclaim left 1
+<6>[  763.903836] c6 process reclaim skip reclaim left 0
+<6>[  764.178880] c7 PR low efficiency,skip 2 reclaim
+<6>[  764.358798] c6 process reclaim skip reclaim left 1
+<6>[  764.364489] c6 process reclaim skip reclaim left 0
+<4>[  764.669101] c4 sc2355, tx_work_queue, fw_awake = 0
+<4>[  764.674997] c5 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  765.174840] c2 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3044
+<6>[  765.174850] c2 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<3>[  765.474820] c0 generic-adc-thermal thermal-sensor: T_AP=38411
+<6>[  765.582888] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  765.583175] c3 sc2355, tx_work_queue, fw_awake = 0
+<6>[  765.584432] c5 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  765.585085] c0 WCN SLP_MGR: irq_cnt325!!
+<6>[  765.585565] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  765.585602] c0 WCN SLP_MGR: allow sleep
+<4>[  767.006688] c0 real time: 2026-11-05 14:23:43.613589 UTC
+<0>[  767.006697] c0 systemserver cmd , get para: ( 50)
+<4>[  767.134675] c1 sc2355, tx_work_queue, fw_awake = 0
+<4>[  767.141588] c1 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  767.202230] c7 WCN BASE: tx:at+loopcheck=767198,22508
+<6>[  767.202230] c7 
+<6>[  767.202499] c7 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  767.203029] c5 WCN BASE: rx:loopcheck_ack:ap_send=767198,cp2_bootup=22508,cp2_send=767161
+<6>[  767.203029] c5 
+<3>[  767.476767] c0 generic-adc-thermal thermal-sensor: T_AP=38494
+<6>[  767.641620] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3046
+<6>[  767.641630] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  767.749538] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  767.749617] c2 sc2355, tx_work_queue, fw_awake = 0
+<6>[  767.750399] c5 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  767.750978] c0 WCN SLP_MGR: irq_cnt326!!
+<6>[  767.751517] c1 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  767.751556] c4 WCN SLP_MGR: allow sleep
+<6>[  768.988060] c0  ###--POWER DOMAIN STATE
+<6>[  768.988170] c0   ##--PMU_APB.APCPU_PCHANNEL_STATE0: 0x00000000
+<6>[  768.988178] c0   ##--PMU_APB.APCPU_PCHANNEL_STATE2: 0x00000000
+<6>[  768.988184] c0   ##--PMU_APB.APCPU_MODE_STATE0: 0x07070702
+<6>[  768.988187] c0    #--APCPU_CORE0_POWER_MODE_STATE: 2
+<6>[  768.988192] c0   ##--PMU_APB.APCPU_MODE_STATE1: 0x07020707
+<6>[  768.988194] c0    #--APCPU_CORE6_POWER_MODE_STATE: 2
+<6>[  768.988198] c0   ##--PMU_APB.APCPU_MODE_STATE4: 0x00000002
+<6>[  768.988200] c0    #--APCPU_CORINTH_POWER_MODE_STATE: 2
+<6>[  768.988204] c0   ##--PMU_APB.PWR_STATUS_DBG0: 0x07000000
+<6>[  768.988206] c0    #--PD_AP_SYS_STATE: 0
+<6>[  768.988208] c0    #--PD_APCPU_TOP_STATE: 0
+<6>[  768.988210] c0    #--PD_APCPU_CORE0_STATE: 0
+<6>[  768.988217] c0   ##--PMU_APB.PWR_STATUS_DBG1: 0x07070707
+<6>[  768.988220] c0   ##--PMU_APB.PWR_STATUS_DBG2: 0x00000700
+<6>[  768.988222] c0    #--PD_APCPU_CORE6_STATE: 0
+<6>[  768.988229] c0   ##--PMU_APB.PWR_STATUS_DBG4: 0x07070000
+<6>[  768.988235] c0   ##--PMU_APB.PWR_STATUS_DBG6: 0x07000000
+<6>[  768.988242] c0   ##--PMU_APB.PWR_STATUS_DBG9: 0x00070000
+<6>[  768.988248] c0   ##--PMU_APB.PWR_STATUS_DBG11: 0x00000700
+<6>[  768.988254] c0   ##--PMU_APB.PWR_STATUS_DBG12: 0x07070000
+<6>[  768.988257] c0   ##--PMU_APB.PWR_STATUS_DBG13: 0x07070007
+<6>[  768.988264] c0   ##--PMU_APB.PWR_STATUS_DBG14: 0x07070707
+<6>[  768.988270] c0   ##--PMU_APB.PWR_STATUS_DBG18: 0x07000000
+<6>[  768.988277] c0   ##--PMU_APB.PWR_STATUS_DBG19: 0x07000707
+<6>[  768.988279] c0    #--PD_WIFI_WRAP_STATE: 7
+<6>[  768.988280] c0    #--PD_WIFI_MAC_STATE: 7
+<6>[  768.988283] c0    #--PD_BTWF_SS_STATE: 7
+<6>[  768.988288] c0   ##--PMU_APB.PWR_STATUS_DBG20: 0x00000707
+<6>[  768.988289] c0    #--PD_GNSS_SS_STATE: 7
+<6>[  768.988291] c0    #--PD_GNSS_IP_STATE: 7
+<6>[  768.988298] c0   ##--PMU_APB.PWR_STATUS_DBG21: 0x00070700
+<6>[  768.988305] c0   ##--PMU_APB.PWR_STATUS_DBG23: 0x00000000
+<6>[  768.988306] c0    #--PD_PUB_STATE: 0
+<6>[  768.988313] c0   ##--PMU_APB.DEEP_SLEEP_MON0: 0x0000018e
+<6>[  768.988315] c0    #--AP_DEEP_SLEEP: 0
+<6>[  768.988322] c0   ##--PMU_APB.DEEP_SLEEP_MON1: 0x00000000
+<6>[  768.988324] c0    #--PUB_DEEP_SLEEP: 0
+<6>[  768.988331] c0   ##--PMU_APB.LIGHT_SLEEP_MON0: 0x0000018e
+<6>[  768.988332] c0    #--AP_LIGHT_SLEEP: 0
+<6>[  768.988339] c0   ##--PMU_APB.LIGHT_SLEEP_MON1: 0x00000000
+<6>[  768.988342] c0    #--PUB_LIGHT_SLEEP: 0
+<6>[  768.988348] c0   ##--PMU_APB.SLEEP_STATUS0: 0x00000006
+<6>[  768.988350] c0    #--AP_SLP_SLEEP: 6
+<6>[  768.988355] c0   ##--PMU_APB.SLEEP_STATUS1: 0x00000004
+<6>[  768.988356] c0    #--SP_SLP_SLEEP: 4
+<6>[  768.988363] c0   ##--PMU_APB.DDR_SLP_STATUS: 0x00000000
+<6>[  768.988369] c0   ##--PMU_APB.AP_DEEP_SLEEP_CNT: 0x00000000
+<6>[  768.988376] c0   ##--PMU_APB.PUBCP_DEEP_SLEEP_CNT: 0x00000065
+<6>[  768.988379] c0    #--PUBCP_DEEP_SLEEP_CNT: 101
+<6>[  768.988386] c0   ##--PMU_APB.WTLCP_DEEP_SLEEP_CNT: 0x000000c9
+<6>[  768.988388] c0    #--WTLCP_DEEP_SLEEP_CNT: 201
+<6>[  768.988394] c0   ##--PMU_APB.AUDCP_DEEP_SLEEP_CNT: 0x00000007
+<6>[  768.988396] c0    #--AUDCP_DEEP_SLEEP_CNT: 7
+<6>[  768.988403] c0   ##--PMU_APB.WCN_DEEP_SLEEP_CNT: 0x00000001
+<6>[  768.988405] c0    #--WCN_DEEP_SLEEP_CNT: 1
+<6>[  768.988411] c0   ##--PMU_APB.SP_DEEP_SLEEP_CNT: 0x0000007c
+<6>[  768.988413] c0    #--SP_DEEP_SLEEP_CNT: 124
+<6>[  768.988420] c0   ##--PMU_APB.PUB_DEEP_SLEEP_CNT: 0x00000000
+<6>[  768.988426] c0   ##--PMU_APB.APCPU_TOP_DEEP_STOP_FINAL_CNT: 0x00000001
+<6>[  768.988428] c0    #--APCPU_TOP_DEEP_STOP_FINAL_CNT: 1
+<6>[  768.988434] c0   ##--PMU_APB.AP_LIGHT_SLEEP_CNT: 0x0000006e
+<6>[  768.988436] c0    #--AP_LIGHT_SLEEP_CNT: 110
+<6>[  768.988444] c0   ##--PMU_APB.PUBCP_LIGHT_SLEEP_CNT: 0x000000ec
+<6>[  768.988446] c0    #--PUBCP_LIGHT_SLEEP_CNT: 236
+<6>[  768.988452] c0   ##--PMU_APB.WTLCP_LIGHT_SLEEP_CNT: 0x00000084
+<6>[  768.988454] c0    #--WTLCP_LIGHT_SLEEP_CNT: 132
+<6>[  768.988461] c0   ##--PMU_APB.AUDCP_LIGHT_SLEEP_CNT: 0x00000007
+<6>[  768.988463] c0    #--AUDCP_LIGHT_SLEEP_CNT: 7
+<6>[  768.988469] c0   ##--PMU_APB.WCN_LIGHT_SLEEP_CNT: 0x00000001
+<6>[  768.988471] c0    #--WCN_LIGHT_SLEEP_CNT: 1
+<6>[  768.988477] c0   ##--PMU_APB.AON_LIGHT_SLEEP_CNT: 0x000000d2
+<6>[  768.988479] c0    #--AON_LIGHT_SLEEP_CNT: 210
+<6>[  768.988486] c0   ##--PMU_APB.PUB_LIGHT_SLEEP_CNT: 0x00000012
+<6>[  768.988488] c0    #--PUB_LIGHT_SLEEP_CNT: 18
+<6>[  768.988494] c0   ##--PMU_APB.APCPU_TOP_LIGHT_STOP_FINAL_CNT: 0x000000da
+<6>[  768.988496] c0    #--APCPU_TOP_LIGHT_STOP_FINAL_CNT: 218
+<6>[  768.988503] c0   ##--PMU_APB.AP_SYS_STOP_CNT: 0x00000000
+<6>[  768.988510] c0   ##--PMU_APB.PUBCP_SYS_STOP_CNT: 0x00000064
+<6>[  768.988511] c0    #--PUBCP_SYS_STOP_CNT: 100
+<6>[  768.988518] c0   ##--PMU_APB.WTLCP_SYS_STOP_CNT: 0x000000c9
+<6>[  768.988520] c0    #--WTLCP_SYS_STOP_CNT: 201
+<6>[  768.988526] c0   ##--PMU_APB.AUDCP_SYS_STOP_CNT: 0x00000007
+<6>[  768.988528] c0    #--AUDCP_SYS_STOP_CNT: 7
+<6>[  768.988534] c0   ##--PMU_APB.WCN_SYS_STOP_CNT: 0x00000001
+<6>[  768.988536] c0    #--WCN_SYS_STOP_CNT: 1
+<6>[  768.988543] c0   ##--PMU_APB.APCPU_TOP_SYS_STOP_CNT: 0x00000000
+<6>[  768.988559] c0   ##--AON_APB.SP_CFG_BUS: 0x000000c1
+<6>[  768.988566] c0   ##--AON_APB.APCPU_TOP_MTX_M0_LPC_CTRL: 0x0000ffbf
+<6>[  768.988572] c0   ##--AON_APB.APCPU_DDR_AB_LPC_CTRL: 0x000000ff
+<6>[  768.988579] c0   ##--AON_APB.APCPU_DBG_BLK_LPC_CTRL: 0x000000fe
+<6>[  768.988581] c0    #--APCPU_DBG_BLK_LP_EB: 0
+<6>[  768.988589] c0   ##--AON_APB.APCPU_GIC600_GIC_LPC_CTRL: 0x000000ff
+<6>[  768.988595] c0   ##--AON_APB.APCPU_CLUSTER_SCU_LPC_CTRL: 0x000000ff
+<6>[  768.988601] c0   ##--AON_APB.APCPU_CLUSTER_GIC_LPC_CTRL: 0x000000ff
+<6>[  768.988609] c0   ##--AON_APB.APCPU_CLUSTER_APB_LPC_CTRL: 0x000000ff
+<6>[  768.988615] c0   ##--AON_APB.APCPU_CLUSTER_ATB_LPC_CTRL: 0x000000ff
+<6>[  768.988617] c0  ###--END
+<3>[  769.477939] c0 generic-adc-thermal thermal-sensor: T_AP=38327
+<4>[  771.183640] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  771.188326] c1 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<3>[  771.479576] c0 generic-adc-thermal thermal-sensor: T_AP=38160
+<6>[  771.688443] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3048
+<6>[  771.688452] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  771.795777] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  771.796050] c2 sc2355, tx_work_queue, fw_awake = 0
+<6>[  771.797224] c5 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  771.797922] c0 WCN SLP_MGR: irq_cnt327!!
+<6>[  771.798407] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  771.798435] c0 WCN SLP_MGR: allow sleep
+<6>[  772.060489] c0 sc27xx-fgu sc27xx-fgu: track not satisfy power on start condition.
+<6>[  772.060499] c0 sc27xx-fgu sc27xx-fgu: track_sts: 1
+<4>[  772.231766] c2 sc2355, tx_work_queue, fw_awake = 0
+<4>[  772.232833] c2 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<3>[  772.318305] c1 bq2560x_chg 5-006b: bq25601 [0]=04 [1]=1a [2]=89 [3]=22  [4]=98 [5]=87 [6]=66 [7]=4d
+<3>[  772.318316] c1 bq2560x_chg 5-006b: bq25601 [8]=bc [9]=00 [a]=80 [b]=6c  [c]=75 [d]=01 [e]=80 [f]=80
+<6>[  772.318513] c1 charger-manager charger-manager: cm_manager_get_jeita_status: jeita status:(2) 2 2, temperature:338, jeita_size:4
+<6>[  772.318518] c1 charger-manager charger-manager: current-last jeita status: 2-2, current temperature: 338
+<6>[  772.318563] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223250,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<4>[  772.319097] c2 charger-manager charger-manager: cant not get input_cur.
+<6>[  772.320997] c2 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223250,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  772.321116] c2 charger-manager charger-manager: EVENT_HANDLE: Battery Fully Charged
+<3>[  772.321836] c0 charger-manager charger-manager: chg_check_vbus;4937
+<6>[  772.321869] c0 charger-manager charger-manager: target 4, charging_status 0
+<6>[  772.321887] c1 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223250,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  772.322057] c1 charger-manager charger-manager: vbat=4417,OCV=4416,ibat=1,ibus=0,vbus=4950,soc=1000,1000,chg_sts=4,frce_full=0,chg_lmt_cur=540,inpt_lmt_cur = 500, chgr_type = 1, Tboard = 338, Tbatt = 338 ,thm_cur=3600,thm_pwr=18W,is_fst_chg=0,fst_chg_en=0,term_vol=4456
+<6>[  772.322064] c1 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap = 1000
+<6>[  772.322068] c1 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap_buf:1000
+<6>[  772.322273] c1 charger-manager charger-manager: fuel = 1000, cm->desc->cap = 1000, fuel_cap_buf = 1000
+<6>[  772.326147] c2 WCN BASE: tx:at+loopcheck=772322,22508
+<6>[  772.326147] c2 
+<6>[  772.326517] c2 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  772.326579] c5 WCN BASE: rx:loopcheck_ack:ap_send=772322,cp2_bootup=22508,cp2_send=772285
+<6>[  772.326579] c5 
+<6>[  772.428296] c1 sprd-hwdvfs-normal: Get cpu frequency-index7
+<6>[  772.428359] c1 sprd-cpufreqhw: Disables boost it is 60 seconds after boot up
+<4>[  772.433148] c1 IRQ 2: no longer affine to CPU1
+<5>[  772.433287] c2 CPU1: shutdown
+<6>[  772.433298] c2 psci: CPU1 killed (polled 0 ms)
+<4>[  772.436442] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.436452] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.436457] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  772.436461] c0 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436465] c0 WARN: cpu=4, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436469] c0 WARN: cpu=3, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436473] c0 WARN: cpu=2, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.436477] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  772.440041] c3 CPU5: update max cpu_capacity 544
+<6>[  772.448034] c7 CPU7: update max cpu_capacity 1024
+<6>[  772.676177] c2 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  772.680736] c3 CPU2: shutdown
+<6>[  772.680743] c3 psci: CPU2 killed (polled 0 ms)
+<4>[  772.682922] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.682932] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.682940] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  772.682944] c0 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.682948] c0 WARN: cpu=4, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.682953] c0 WARN: cpu=3, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.682957] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  772.684120] c7 CPU7: update max cpu_capacity 1024
+<6>[  772.724784] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=15, clear=12, mib=3051
+<6>[  772.724793] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  772.855599] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  772.855657] c3 sc2355, tx_work_queue, fw_awake = 0
+<6>[  772.855914] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  772.857013] c0 WCN SLP_MGR: irq_cnt328!!
+<6>[  772.857070] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  772.857092] c0 WCN SLP_MGR: allow sleep
+<6>[  772.896156] c3 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  772.900662] c4 CPU3: shutdown
+<6>[  772.900670] c4 psci: CPU3 killed (polled 0 ms)
+<4>[  772.902607] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.902615] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  772.902621] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  772.902626] c0 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.902630] c0 WARN: cpu=4, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  772.902635] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  772.904010] c7 CPU7: update max cpu_capacity 1024
+<14>[  773.092043] c4 init: Untracked pid 12658 exited with status 0
+<14>[  773.092557] c5 init: Untracked pid 12672 exited with status 0
+<14>[  773.094690] c0 init: Untracked pid 12665 exited with status 0
+<6>[  773.113101] c4 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  773.114777] c0 CPU4: shutdown
+<6>[  773.114785] c0 psci: CPU4 killed (polled 0 ms)
+<4>[  773.116489] c5 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.116498] c5 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.116503] c5 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  773.116507] c5 WARN: cpu=5, domain=MC: incr. energy eff 4239[0]->4420[1]
+<4>[  773.116511] c5 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.124046] c6 CPU6: update max cpu_capacity 1024
+<14>[  773.312655] c0 init: Untracked pid 12712 exited with status 0
+<6>[  773.328243] c5 sprd-hwdvfs-normal: Get cpu frequency-index8
+<5>[  773.330140] c7 CPU5: shutdown
+<6>[  773.330151] c7 psci: CPU5 killed (polled 0 ms)
+<4>[  773.331516] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.331525] c0 WARN: cpu=6, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.331531] c0 WARN: cpu=6, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  773.331534] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.332162] c7 CPU7: update max cpu_capacity 1024
+<3>[  773.480717] c0 generic-adc-thermal thermal-sensor: T_AP=38411
+<6>[  773.528143] c6 sprd-hwdvfs-normal: Get cpu frequency-index5
+<4>[  773.532316] c6 IRQ 2: no longer affine to CPU6
+<5>[  773.532409] c7 CPU6: shutdown
+<6>[  773.532413] c7 psci: CPU6 killed (polled 0 ms)
+<4>[  773.534220] c0 WARN: cpu=7, domain=MC: incr. energy eff 1975[0]->2131[1]
+<4>[  773.534229] c0 WARN: cpu=7, domain=DIE: incr. energy eff 14697[0]->18265[1]
+<4>[  773.534234] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.540076] c7 CPU7: update max cpu_capacity 1024
+<14>[  773.580747] c7 init: Untracked pid 12725 exited with status 0
+<6>[  773.736174] c7 sprd-hwdvfs-normal: Cluster1's hardware dvfs is disable
+<5>[  773.738045] c0 CPU7: shutdown
+<6>[  773.738055] c0 psci: CPU7 killed (polled 0 ms)
+<4>[  773.742456] c0 WARN: cpu=0, domain=MC: incr. energy eff 4239[0]->4420[1]
+<6>[  773.784061] c0 CPU0: update max cpu_capacity 544
+<14>[  773.956060] c0 init: Untracked pid 12745 exited with status 0
+<14>[  774.150525] c0 init: Untracked pid 12765 exited with status 0
+<14>[  774.638250] c0 init: Untracked pid 12785 exited with status 0
+<3>[  775.481877] c0 generic-adc-thermal thermal-sensor: T_AP=38494
+<14>[  776.570043] c0 init: Untracked pid 12804 exited with status 0
+<14>[  777.067544] c0 init: Untracked pid 12821 exited with status 0
+<6>[  777.442159] c0 WCN BASE: tx:at+loopcheck=777438,22508
+<6>[  777.442159] c0 
+<6>[  777.442591] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  777.442765] c0 WCN BASE: rx:loopcheck_ack:ap_send=777438,cp2_bootup=22508,cp2_send=777402
+<6>[  777.442765] c0 
+<6>[  777.479508] c0 WCN SLP_MGR: irq_cnt329!!
+<6>[  777.479636] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  777.479652] c0 WCN SLP_MGR: allow sleep
+<3>[  777.482976] c0 generic-adc-thermal thermal-sensor: T_AP=38327
+<4>[  777.708445] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  777.710872] c0 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<36>[  777.739128] c0 type=1400 audit(1793888634.339:1330): avc: denied { write } for comm="ThreadPoolForeg" name="traced_producer" dev="tmpfs" ino=11078 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:traced_producer_socket:s0 tclass=sock_file permissive=0 app=com.google.android.gms
+<6>[  778.209958] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=16, clear=12, mib=3054
+<6>[  778.209967] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  778.618285] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  778.618427] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  778.618638] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  778.619723] c0 WCN SLP_MGR: irq_cnt330!!
+<6>[  778.619785] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  778.619808] c0 WCN SLP_MGR: allow sleep
+<6>[  778.707076] c0 WCN SLP_MGR: irq_cnt331!!
+<6>[  778.707172] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  778.707194] c0 WCN SLP_MGR: allow sleep
+<3>[  779.484104] c0 generic-adc-thermal thermal-sensor: T_AP=38327
+<3>[  781.485551] c0 generic-adc-thermal thermal-sensor: T_AP=38077
+<4>[  782.562749] c0 real time: 2026-11-05 14:23:59.169659 UTC
+<6>[  782.562758] c0 WCN BASE: tx:at+loopcheck=782558,22508
+<6>[  782.562758] c0 
+<6>[  782.563150] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  782.563304] c0 WCN BASE: rx:loopcheck_ack:ap_send=782558,cp2_bootup=22508,cp2_send=782522
+<6>[  782.563304] c0 
+<6>[  782.599572] c0 WCN SLP_MGR: irq_cnt332!!
+<6>[  782.599632] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  782.599654] c0 WCN SLP_MGR: allow sleep
+<6>[  783.189127] c0 sprd-wlan: incoming ARP packet
+<6>[  783.189132] c0 sprd-wlan: sprd_tx_filter_packet special_data_flag: 0
+<4>[  783.191031] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  783.486988] c0 generic-adc-thermal thermal-sensor: T_AP=38077
+<6>[  783.513866] c0 WCN SLP_MGR: irq_cnt333!!
+<6>[  783.514207] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  783.514223] c0 WCN SLP_MGR: allow sleep
+<6>[  787.164635] c0 sc27xx-fgu sc27xx-fgu: track not satisfy power on start condition.
+<6>[  787.164645] c0 sc27xx-fgu sc27xx-fgu: track_sts: 1
+<6>[  787.420613] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223265,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<3>[  787.422115] c0 bq2560x_chg 5-006b: bq25601 [0]=04 [1]=1a [2]=89 [3]=22  [4]=98 [5]=87 [6]=66 [7]=4d
+<3>[  787.422123] c0 bq2560x_chg 5-006b: bq25601 [8]=bc [9]=00 [a]=80 [b]=6c  [c]=75 [d]=01 [e]=80 [f]=80
+<6>[  787.422308] c0 charger-manager charger-manager: cm_manager_get_jeita_status: jeita status:(2) 2 2, temperature:338, jeita_size:4
+<6>[  787.422313] c0 charger-manager charger-manager: current-last jeita status: 2-2, current temperature: 338
+<6>[  787.422407] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223265,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  787.422518] c0 charger-manager charger-manager: EVENT_HANDLE: Battery Fully Charged
+<4>[  787.422653] c0 charger-manager charger-manager: cant not get input_cur.
+<3>[  787.423210] c0 charger-manager charger-manager: chg_check_vbus;5029
+<6>[  787.423227] c0 charger-manager charger-manager: target 4, charging_status 0
+<6>[  787.425351] c0 sc27xx-fgu sc27xx-fgu: init_cap=1000,init_clbcnt=24227555,cur_clbcnt=24223265,normal_cap= 1000,delta_cap=0,Tbat =338,uusoc_vbat=0;4850;693;
+<6>[  787.425468] c0 charger-manager charger-manager: vbat=4417,OCV=4416,ibat=1,ibus=0,vbus=4990,soc=1000,1000,chg_sts=4,frce_full=0,chg_lmt_cur=540,inpt_lmt_cur = 500, chgr_type = 1, Tboard = 338, Tbatt = 338 ,thm_cur=3600,thm_pwr=18W,is_fst_chg=0,fst_chg_en=0,term_vol=4456
+<6>[  787.425473] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap = 1000
+<6>[  787.425476] c0 charger-manager charger-manager: POWER_SUPPLY_STATUS_FULL:fuel_cap_buf:1000
+<6>[  787.425646] c0 charger-manager charger-manager: fuel = 1000, cm->desc->cap = 1000, fuel_cap_buf = 1000
+<6>[  787.682236] c0 WCN BASE: tx:at+loopcheck=787678,22508
+<6>[  787.682236] c0 
+<6>[  787.682656] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  787.682812] c0 WCN BASE: rx:loopcheck_ack:ap_send=787678,cp2_bootup=22508,cp2_send=787642
+<6>[  787.682812] c0 
+<6>[  787.692556] c0 WCN SLP_MGR: irq_cnt334!!
+<6>[  787.692657] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  787.692685] c0 WCN SLP_MGR: allow sleep
+<6>[  788.033418] c0 wlan0: sc2355_scan n_channels 22
+<3>[  788.033440] c0 ieee80211 phy0: random mac feature disabled
+<4>[  788.037148] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  788.039038] c0 sprd-wlan: sc2355_rx_rsp_process ctx_id 0 recv rsp[CMD_RND_MAC] status[SPRD_CMD_STATUS_EXEC_ERROR]
+<4>[  788.039220] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  788.042831] c0 sprd-wlan: ctx_id:0 cmd_id:11 [CMD_SCAN]rsp received
+<6>[  788.091752] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.108181] c0 wlan0:    beacon   , b6:c0:c3:46:75:60 0, channel  3, signal -5600, freq 2422
+<6>[  788.113955] c0 wlan0:    beacon   , b6:c0:c3:56:75:60 0, channel  3, signal -5700, freq 2422
+<6>[  788.156045] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.159657] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.164031] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.175682] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.179569] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.183699] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.194443] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.256298] c0 wlan0:    proberesp, b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.296511] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.399215] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.501924] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.541301] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3054
+<6>[  788.541310] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  788.603963] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  788.706428] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.808761] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  788.911382] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  789.014003] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  789.041852] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3054
+<6>[  789.041856] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  789.055840] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.056570] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5500, freq 5240
+<6>[  789.076533] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.076567] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5500, freq 5240
+<6>[  789.095553] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.096067] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.115715] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  789.133049] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.133566] c0 wlan0:    proberesp, b4:c0:c3:26:75:62 18, channel 48, signal -5400, freq 5240
+<6>[  789.146463] c0 wlan0:    beacon   , b6:c0:c3:46:75:62 0, channel 48, signal -5400, freq 5240
+<6>[  789.150583] c0 wlan0:    beacon   , b6:c0:c3:56:75:62 0, channel 48, signal -5400, freq 5240
+<6>[  789.218690] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5800, freq 2422
+<6>[  789.321088] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<6>[  789.423369] c0 wlan0:    beacon   , b4:c0:c3:26:75:60 15, channel  3, signal -5700, freq 2422
+<4>[  789.432185] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  789.432694] c0 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  789.464423] c0 wlan0: sprd_report_scan_done scan is Done
+<6>[  789.464453] c0 wlan0: cmdevt_report_scan_done_evt got 33 BSSes
+<4>[  789.506631] c0 sprd-wlan: ctx_id:0 cmd_id:56 [CMD_LLSTAT]rsp received
+<6>[  789.506645] c0 sprd-wlan: beacon_rx=373, rssi_mgmt=-58
+<6>[  789.506647] c0 sprd-wlan: on_time=260511, tx_time=1552
+<6>[  789.506650] c0 sprd-wlan: rx_time=31410, on_time_scan=5788,
+<4>[  789.506871] c0 sprd-wlan: ctx_id:0 cmd_id:89 [CMD_EXTENDED_LLSTAT]rsp received
+<6>[  789.506883] c0 ieee80211 phy0: channel num 1
+<6>[  789.506885] c0 sprd-wlan: cca busy time : 5, on time : 100
+<6>[  789.506889] c0 sprd-wlan: center width : 1, center_freq : 2432, center_freq0 : 2432, center_freq1  :2432
+<6>[  789.506891] c0 sprd-wlan: start to put radio data
+<6>[  789.506910] c0 sprd-wlan: start to put iface data
+<6>[  789.510579] c0 sprd-wlan: dns,check:9983,skb->ip_summed:3
+<6>[  789.510585] c0 sprd-wlan: csum:a0a3,check:5f5c
+<6>[  789.510588] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.511461] c0 sprd-wlan: dns,check:9383,skb->ip_summed:3
+<6>[  789.511464] c0 sprd-wlan: csum:650e,check:9af1
+<6>[  789.511467] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.512077] c0 sprd-wlan: dns,check:9c83,skb->ip_summed:3
+<6>[  789.512079] c0 sprd-wlan: csum:39d7,check:c628
+<6>[  789.512082] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.512715] c0 sprd-wlan: dns,check:9083,skb->ip_summed:3
+<6>[  789.512717] c0 sprd-wlan: csum:bfe9,check:4016
+<6>[  789.512719] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.545009] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3055
+<6>[  789.545018] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  789.566691] c0 sprd-wlan: dns,check:9483,skb->ip_summed:3
+<6>[  789.566700] c0 sprd-wlan: csum:afc4,check:503b
+<6>[  789.566703] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  789.567530] c0 sprd-wlan: dns,check:9d83,skb->ip_summed:3
+<6>[  789.567536] c0 sprd-wlan: csum:30fa,check:cf05
+<6>[  789.567538] c0 sprd-wlan: tx_filter_ip_pkt special_data_flag: 0
+<6>[  790.043130] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3057
+<6>[  790.043139] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  790.055189] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  790.055313] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  790.055516] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  790.056639] c0 WCN SLP_MGR: irq_cnt335!!
+<6>[  790.056693] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  790.056715] c0 WCN SLP_MGR: allow sleep
+<4>[  790.364459] c0 sc2355, tx_work_queue, fw_awake = 0
+<4>[  790.366443] c0 sprd-wlan: ctx_id:0 cmd_id:5 [CMD_POWER_SAVE]rsp received
+<6>[  790.866986] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3067
+<6>[  790.866996] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  791.366665] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3083
+<6>[  791.366675] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  791.867330] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3791, frame=18, clear=12, mib=3086
+<6>[  791.867341] c0 sprd-wlan: cmdevt_report_wfd_mib_cnt, 3805, wfd_rate=96
+<6>[  792.174523] c0 sprd-wlan: cmdevt_fw_power_down_ack, value=1, fw_pwr_down=1, fw_awake=0, 0, 0, 1, 1
+<4>[  792.174639] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  792.174840] c0 sprd-wlan: sc2355_sdio_process_credit, 1474, _fc_ reset credit
+<6>[  792.175974] c0 WCN SLP_MGR: irq_cnt336!!
+<6>[  792.176079] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  792.176100] c0 WCN SLP_MGR: allow sleep
+<12>[  792.682649] c0 healthd: battery l=100 v=4417 t=33.8 h=2 st=2 c=0 fc=4850000 chg=u
+<6>[  792.802553] c0 WCN BASE: tx:at+loopcheck=792798,22508
+<6>[  792.802553] c0 
+<6>[  792.802985] c0 WCN BASE: mdbg_tx_cb, chn:0
+<6>[  792.803671] c0 WCN BASE: rx:loopcheck_ack:ap_send=792798,cp2_bootup=22508,cp2_send=792762
+<6>[  792.803671] c0 
+<6>[  792.839585] c0 WCN SLP_MGR: irq_cnt337!!
+<6>[  792.839644] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  792.839666] c0 WCN SLP_MGR: allow sleep
+<6>[  794.786487] c0 SFP:iface_stat: DOWN dev ifindex = 0
+<6>[  794.786569] c0 wlan0: iface_set_multicast multicast address num: 4
+<6>[  794.786575] c0 wlan0: iface_set_multicast set mac: 01:00:5e:00:00:01
+<6>[  794.786578] c0 wlan0: iface_set_multicast set mac: 33:33:00:00:00:01
+<6>[  794.786580] c0 wlan0: iface_set_multicast set mac: 33:33:ff:2d:70:09
+<6>[  794.786583] c0 wlan0: iface_set_multicast set mac: 33:33:00:00:00:fb
+<4>[  794.790313] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.790836] c0 wlan0: iface_set_multicast multicast address num: 3
+<6>[  794.790840] c0 wlan0: iface_set_multicast set mac: 01:00:5e:00:00:01
+<6>[  794.790843] c0 wlan0: iface_set_multicast set mac: 33:33:00:00:00:01
+<6>[  794.790845] c0 wlan0: iface_set_multicast set mac: 33:33:ff:2d:70:09
+<4>[  794.792338] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.792578] c0 wlan0: iface_set_multicast multicast address num: 3
+<6>[  794.792594] c0 wlan0: sprd_cfg80211_disconnect b4:c0:c3:26:75:60 reason: 3
+<4>[  794.794553] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.798368] c0 sprd-wlan: ctx_id:0,action:0,lut:6
+<6>[  794.798375] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 0
+<6>[  794.798390] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 3
+<6>[  794.798402] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 4
+<6>[  794.798412] c0 sprd-wlan: sc2355_peer_entry_delba: del ba lut_index: 6, tid 5
+<3>[  794.798425] c0 sprd-wlan: disconnect, flush qoslist, sc2355_dis_flush_txlist, 1232
+<4>[  794.800345] c0 iface_start_xmit, 721, error! should not send this data
+<4>[  794.800446] c0 iface_start_xmit, 721, error! should not send this data
+<6>[  794.801903] c0 wlan0: sprd_report_disconnection b4:c0:c3:26:75:60, active disconnection, reason_code 0
+<6>[  794.806825] c0 WCN SLP_MGR: irq_cnt338!!
+<6>[  794.806894] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  794.806917] c0 WCN SLP_MGR: allow sleep
+<6>[  794.807181] c0 wlan0: iface_close
+<4>[  794.810607] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.813525] c0 sprd-wlan:  sc2355_close_fw, 1673, _fc_, clear mode1 because closed
+<6>[  794.813534] c0 wlan0: sprd_uninit_fw type 2, mode 1
+<6>[  794.813537] c0 wlan0: Power off WCN (2 time)
+<6>[  794.814069] c0 WCN SLP_MGR: irq_cnt339!!
+<6>[  794.815899] c0 SFP:iface_stat: DOWN dev ifindex = 21
+<6>[  794.816002] c0 wlan0: sprd_cfg80211_del_key key_index=0, pairwise=0
+<3>[  794.816084] c0 wlan0: sprd_cfg80211_del_key key index 0 is empty!
+<6>[  794.816088] c0 wlan0: sprd_cfg80211_del_key key_index=1, pairwise=0
+<6>[  794.825020] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<4>[  794.827151] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  794.827189] c0 sprd-wlan: sc2355_rx_rsp_process ctx_id 0 recv rsp[CMD_KEY] status[SPRD_CMD_STATUS_WIFIMODE_ERROR]
+<6>[  794.831092] c0 WCN SLP_MGR: allow sleep
+<6>[  794.831676] c0 wlan0: sprd_cfg80211_del_key key_index=2, pairwise=0
+<3>[  794.831682] c0 wlan0: sprd_cfg80211_del_key key index 2 is empty!
+<6>[  794.831684] c0 wlan0: sprd_cfg80211_del_key key_index=3, pairwise=0
+<3>[  794.831687] c0 wlan0: sprd_cfg80211_del_key key index 3 is empty!
+<6>[  794.831689] c0 wlan0: sprd_cfg80211_del_key key_index=4, pairwise=0
+<3>[  794.831692] c0 wlan0: sprd_cfg80211_del_key key index 4 is empty!
+<6>[  794.831695] c0 wlan0: sprd_cfg80211_del_key key_index=5, pairwise=0
+<3>[  794.831697] c0 wlan0: sprd_cfg80211_del_key key index 5 is empty!
+<6>[  794.831702] c0 wlan0: sprd_cfg80211_set_qos_map
+<6>[  794.831825] c0 ieee80211 phy0: sc2355_reg_notify 00 initiator 0 hint_type 0
+<4>[  794.835238] c0 sc2355, tx_work_queue, fw_awake = 0
+<3>[  794.837126] c0 sprd-wlan: read prj_name err
+<6>[  794.837154] c0 sprd-wlan: hulkBC_fcc
+<6>[  794.837156] c0 sprd-wlan: not fcc country, need reset fcc power
+<6>[  794.837159] c0 sprd-wlan: current_power_bo is NULL, reset default!
+<4>[  794.837234] c0 sc2355, tx_work_queue, fw_awake = 0
+<6>[  794.839523] c0 WCN SLP_MGR: irq_cnt340!!
+<6>[  794.843041] c0 WCN SLP_MGR: PUB_INT_STS0-0x4
+<6>[  794.843124] c0 WCN SLP_MGR: allow sleep
+<6>[  794.862875] c0 kvm: exiting hardware virtualization
+<6>[  794.862940] c0 sprd-sensor sprd-sensorhub: sensor_status[67]
+<6>[  794.862949] c0 sprd-sensor sprd-sensorhub: sensor_status[170]
+<6>[  794.862953] c0 sprd-sensor sprd-sensorhub: reboot action=1
+<5>[  794.863897] c0 sd 0:0:0:2: [sdc] Synchronizing SCSI cache
+<5>[  794.873451] c0 sd 0:0:0:1: [sdb] Synchronizing SCSI cache
+<5>[  794.876871] c0 sd 0:0:0:0: [sda] Synchronizing SCSI cache
+<6>[  794.881027] c0 sc27xx-typec-pd sc27xx-pd: pd := off
+<3>[  794.881291] c0 [ts-novatek] nvt_ts_shutdown +1944: Shutdown driver...
+<3>[  794.881303] c0 [ts-novatek] nvt_irq_enable +169: enable=0, desc->depth=1
+<3>[  794.881347] c0 [ts-novatek] nvt_mp_proc_deinit +1619: Removed /proc/nvt_selftest
+<3>[  794.881362] c0 [ts-novatek] nvt_extra_proc_deinit +659: Removed /proc/nvt_fw_version
+<3>[  794.881371] c0 [ts-novatek] nvt_extra_proc_deinit +665: Removed /proc/nvt_baseline
+<3>[  794.881383] c0 [ts-novatek] nvt_extra_proc_deinit +671: Removed /proc/nvt_raw
+<3>[  794.881395] c0 [ts-novatek] nvt_extra_proc_deinit +677: Removed /proc/nvt_diff
+<3>[  794.881407] c0 [ts-novatek] nvt_extra_proc_deinit +683: Removed /proc/nvt_update
+<3>[  794.881420] c0 [ts-novatek] nvt_flash_proc_deinit +876: Removed /proc/NVTSPI
+<6>[  794.882336] c0 No poweroff alarm found
+<4>[  794.882715] c0 [drm] dpu has already powered off
+<4>[  794.882719] c0 [drm] dpu has already powered off
+<4>[  794.882722] c0 [drm] dpu has already powered off
+<4>[  794.882726] c0 [drm] dpu has already powered off
+<3>[  794.988337] c0 ufshcd-sprd 20200000.ufs: ufshcd_eh_device_reset_handler: failed with err 5
+<6>[  794.988382] c0 ufshcd-sprd 20200000.ufs: ufs hardware reset!
+<1>[  795.000141] c0 Unable to handle kernel paging request at virtual address ffffffffffffffe8
+<1>[  795.000150] c0 Mem abort info:
+<1>[  795.000157] c0   Exception class = DABT (current EL), IL = 32 bits
+<1>[  795.000162] c0   SET = 0, FnV = 0
+<1>[  795.000166] c0   EA = 0, S1PTW = 0
+<1>[  795.000170] c0 Data abort info:
+<1>[  795.000174] c0   ISV = 0, ISS = 0x00000005
+<1>[  795.000178] c0   CM = 0, WnR = 0
+<1>[  795.000188] c0 swapper pgtable: 4k pages, 39-bit VAs, pgd = 000000009cdcb13a
+<1>[  795.000195] c0 [ffffffffffffffe8] *pgd=0000000000000000, *pud=0000000000000000
+<0>[  795.000212] c0 Internal error: Oops: 96000005 [#1] PREEMPT SMP
+<0>[  795.000243] c0 sprd-sysdump: dump_die_cb save pregs_die_g ok .
+<4>[  795.000255] c0 Modules linked in: flash_ic_ocp8135b(O) sprd_sdio_fm(O) sprdbt_sdio_tty(O) sprdwl_ng mali_kbase(O) aw9610x_sar(O) sprd_fd(O) mmdvfs(O) sprd_cpp(O) sprd_camera(O) sprd_flash_drv(O) sprd_sensor(O) incrementalfs
+<0>[  795.000335] c0 Process scsi_eh_0 (pid: 222, stack limit = 0x00000000ec2652ff)
+<4>[  795.000356] c0 CPU: 0 PID: 222 Comm: scsi_eh_0 Tainted: G S      W  O    4.14.199+-ab612c2 #2
+<4>[  795.000369] c0 Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+<4>[  795.000384] c0 task: 00000000ef7a944f task.stack: 00000000ec2652ff
+<4>[  795.000418] c0 pc : __wake_up_locked+0x40/0x88
+<4>[  795.000435] c0 lr : complete+0x48/0x64
+<4>[  795.000447] c0 sp : ffffff8008003d60 pstate : a04001c5
+<4>[  795.000460] c0 x29: ffffff8008003d60 x28: ffffff8008ef8845 
+<4>[  795.000481] c0 x27: 000000000000001f x26: 0000000000070800 
+<4>[  795.000500] c0 x25: ffffff8008f0ce27 x24: ffffff8008f0ce65 
+<4>[  795.000519] c0 x23: ffffff8008f3b835 x22: ffffff8008f8b0eb 
+<4>[  795.000538] c0 x21: 0000000000000003 x20: ffffff8009f8bbb8 
+<4>[  795.000557] c0 x19: 0000000000000001 x18: 0000000000009115 
+<4>[  795.000576] c0 x17: 0000aec2416d3dcc x16: 0000000000000000 
+<4>[  795.000594] c0 x15: 000000000005d883 x14: ffffff800930e000 
+<4>[  795.000614] c0 x13: 0000000000000004 x12: 00000004d007a892 
+<4>[  795.000633] c0 x11: 0000000000010000 x10: 0000000000000000 
+<4>[  795.000652] c0 x9 : ffffff8009f8bbb0 x8 : 0000000000000000 
+<4>[  795.000670] c0 x7 : 0000000000000000 x6 : 000000000000003f 
+<4>[  795.000690] c0 x5 : 0000000000000040 x4 : 0000000000000000 
+<4>[  795.000709] c0 x3 : ffffff800a3fba00 x2 : 0000000000000001 
+<4>[  795.000728] c0 x1 : 0000000000000003 x0 : 0000000000000000 
+<4>[  795.000757] c0 
+<4>[  795.000757] c0 PC: 0xffffff800813a47c:
+<4>[  795.000773] c0 a47c  394003e8 36100068 aa1603e0 17fffff0 f85f83a8 f0008e89 f947c529 eb08013f
+<4>[  795.000817] c0 a49c  540000e1 a9464ff4 a94557f6 a9445ff8 a9437bfd 9101c3ff d65f03c0 97fe97fc
+<4>[  795.000855] c0 a4bc  a9bc7bfd f9000bf7 a90257f6 a9034ff4 910003fd aa0003f4 f8408e88 eb08029f
+<4>[  795.000893] c0 a4dc  540002a0 2a0203f3 2a0103f5 14000004 aa1603e8 eb16029f 540001e0 aa0803e0
+<4>[  795.000931] c0 a4fc  b85e8c17 f9400116 3717ff57 f85f8108 2a1503e1 2a1f03e2 aa1f03e3 d63f0100
+<4>[  795.000969] c0 a51c  37f800a0 3607fe77 34fffe40 71000673 54fffe01 a9434ff4 a94257f6 f9400bf7
+<4>[  795.001007] c0 a53c  a8c47bfd d65f03c0 a9ba7bfd f9000bfb a90267fa a9035ff8 a90457f6 a9054ff4
+<4>[  795.001045] c0 a55c  910003fd aa0503f4 aa0403f6 2a0303f7 2a0203f3 2a0103f8 aa0003f9 b4000065
+<4>[  795.001086] c0 
+<4>[  795.001086] c0 LR: 0xffffff800813b414:
+<4>[  795.001101] c0 b414  940e976a 36000080 a940a269 f9000528 f9000109 f9000675 f9000a75 aa1403e0
+<4>[  795.001139] c0 b434  aa1603e1 942af1af a9424ff4 a94157f6 a8c37bfd d65f03c0 a9bd7bfd f9000bf5
+<4>[  795.001177] c0 b454  a9024ff4 910003fd aa0003f5 91002013 aa1303e0 942af15a b94002a8 aa0003f4
+<4>[  795.001215] c0 b474  3100051f 54000060 11000508 b90002a8 aa1303e0 52800061 52800022 97fffc0b
+<4>[  795.001253] c0 b494  aa1303e0 aa1403e1 942af196 a9424ff4 f9400bf5 a8c37bfd d65f03c0 a9bd7bfd
+<4>[  795.001291] c0 b4b4  f9000bf5 a9024ff4 910003fd aa0003f3 91002014 aa1403e0 942af141 12800008
+<4>[  795.001331] c0 b4d4  aa0003f5 b9000268 aa1403e0 52800061 2a1f03e2 97fffbf5 aa1403e0 aa1503e1
+<4>[  795.001368] c0 b4f4  942af180 a9424ff4 f9400bf5 a8c37bfd d65f03c0 a9bd7bfd f9000bf5 a9024ff4
+<4>[  795.001411] c0 
+<4>[  795.001411] c0 SP: 0xffffff8008003ce0:
+<4>[  795.001425] c0 3ce0  08003d40 ffffff80 08115a78 ffffff80 ffe78d80 ffffffc0 00000000 00000000
+<4>[  795.001464] c0 3d00  fa8fe580 ffffffc0 00000000 00000000 08003d40 ffffff80 08115a88 ffffff80
+<4>[  795.001502] c0 3d20  08003d50 ffffff80 00000000 00000000 00000004 00000000 81346900 c416bd5d
+<4>[  795.001539] c0 3d40  08003da0 ffffff80 0811756c ffffff80 00000000 00000000 09339868 ffffff80
+<4>[  795.001578] c0 3d60  08003da0 ffffff80 0813b494 ffffff80 08f3b835 ffffff80 09339498 ffffff80
+<4>[  795.001615] c0 3d80  08f8b0eb ffffff80 09f8bba8 ffffff80 000001c0 00000000 09f8bbb0 ffffff80
+<4>[  795.001653] c0 3da0  08003e20 ffffff80 086ab964 ffffff80 00070804 00000000 08168170 ffffff80
+<4>[  795.001691] c0 3dc0  00000440 00000000 f71c0788 ffffffc0 09339480 ffffff80 09339480 ffffff80
+<4>[  795.001739] c0 
+<4>[  795.001739] c0 X3: 0xffffff800a3fb980:
+<4>[  795.001754] c0 b980  001296b6 00000000 08143fac ffffff80 0a3fb9c0 ffffff80 0812ddb8 ffffff80
+<4>[  795.001793] c0 b9a0  62669049 0000003c 08126e38 ffffff80 f7176580 ffffffc0 001296b6 00000000
+<4>[  795.001831] c0 b9c0  0a3fba40 ffffff80 081278c8 ffffff80 00000000 00000000 ffffffff 00000000
+<4>[  795.001870] c0 b9e0  0a3fba70 ffffff80 081295ac ffffff80 094fe000 ffffff80 09306000 ffffff80
+<4>[  795.001907] c0 ba00  00000000 00000000 00000140 00000000 00000001 00000000 f7176580 ffffffc0
+<4>[  795.001945] c0 ba20  00000000 00000000 00000040 00000000 0000003f 00000000 00000000 00000000
+<4>[  795.001982] c0 ba40  086a4174 ffffff80 0bc30024 ffffff80 00000470 00000000 0bc30000 ffffff80
+<4>[  795.002021] c0 ba60  00000470 00000000 00000031 00000000 0930e000 ffffff80 0005d883 00000000
+<4>[  795.002069] c0 
+<4>[  795.002069] c0 X9: 0xffffff8009f8bb30:
+<4>[  795.002085] c0 bb30  09f8ba88 ffffff80 81346900 c416bd5d 09f8bbd0 ffffff80 086ae100 ffffff80
+<4>[  795.002125] c0 bb50  fae0d810 ffffffc0 18bce7a0 000000b9 097af000 ffffff80 090f5018 ffffff80
+<4>[  795.002163] c0 bb70  08ebccd2 ffffff80 00000017 00000000 08ebcce7 ffffff80 f71c0788 ffffffc0
+<4>[  795.002201] c0 bb90  00000017 00000000 00000000 00000000 00000000 00000000 00000001 00000000
+<4>[  795.002238] c0 bbb0  00010000 00000000 00000000 00000000 00000000 00000000 81346900 c416bd5d
+<4>[  795.002277] c0 bbd0  09f8bc30 ffffff80 086acfec ffffff80 f0134880 ffffffc0 08c12000 ffffff80
+<4>[  795.002314] c0 bbf0  fae0d810 ffffffc0 094fa000 ffffff80 097af000 ffffff80 00000000 00000000
+<4>[  795.002353] c0 bc10  00000003 00000000 00000000 00000000 00000002 00000000 f71c0788 ffffffc0
+<4>[  795.002398] c0 
+<4>[  795.002398] c0 X14: 0xffffff800930df80:
+<4>[  795.002414] c0 df80  00000005 00000001 81346900 c416bd5d ffffffff 00000000 00000000 00000000
+<4>[  795.002451] c0 dfa0  00119fff 00000000 0037b0d6 00000001 0000001f 00010000 00000000 00000000
+<4>[  795.002489] c0 dfc0  080b01b0 ffffff80 080b01d4 ffffff80 00000010 00000000 00000000 00000000
+<4>[  795.002526] c0 dfe0  00000001 00000000 000000ff 00000000 000000ff 00000000 00000001 00000000
+<4>[  795.002564] c0 e000  00000000 00000000 00000100 00000000 fa808600 ffffffc0 fa808800 ffffffc0
+<4>[  795.002601] c0 e020  fa808a00 ffffffc0 fa808c00 ffffffc0 fa808e00 ffffffc0 fa809000 ffffffc0
+<4>[  795.002639] c0 e040  fa809200 ffffffc0 01fe573b 00000020 000003e8 00000001 fa804300 ffffffc0
+<4>[  795.002677] c0 e060  00000001 00000001 0007a120 00989680 00000019 00000000 00000000 00000000
+<4>[  795.002721] c0 
+<4>[  795.002721] c0 X20: 0xffffff8009f8bb38:
+<4>[  795.002736] c0 bb38  81346900 c416bd5d 09f8bbd0 ffffff80 086ae100 ffffff80 fae0d810 ffffffc0
+<4>[  795.002775] c0 bb58  18bce7a0 000000b9 097af000 ffffff80 090f5018 ffffff80 08ebccd2 ffffff80
+<4>[  795.002813] c0 bb78  00000017 00000000 08ebcce7 ffffff80 f71c0788 ffffffc0 00000017 00000000
+<4>[  795.002850] c0 bb98  00000000 00000000 00000000 00000000 00000001 00000000 00010000 00000000
+<4>[  795.002887] c0 bbb8  00000000 00000000 00000000 00000000 81346900 c416bd5d 09f8bc30 ffffff80
+<4>[  795.002924] c0 bbd8  086acfec ffffff80 f0134880 ffffffc0 08c12000 ffffff80 fae0d810 ffffffc0
+<4>[  795.002962] c0 bbf8  094fa000 ffffff80 097af000 ffffff80 00000000 00000000 00000003 00000000
+<4>[  795.003000] c0 bc18  00000000 00000000 00000002 00000000 f71c0788 ffffffc0 09f8bc70 ffffff80
+<4>[  795.003042] c0 
+<4>[  795.003042] c0 X22: 0xffffff8008f8b06b:
+<4>[  795.003058] c0 b068  66666f20 656e696c 55504320 3301000a 464f7025 6f43203a 68206572 62207361
+<4>[  795.003097] c0 b088  2068746f 65726874 20736461 20646e61 0a555043 46504200 5352415f 6f6e2048
+<4>[  795.003134] c0 b0a8  75732074 726f7070 20646574 20726f66 62203233 41207469 000a554c 255b4d54
+<4>[  795.003172] c0 b0c8  2d205d64 73615420 614d206b 6567616e 746e656d 71655220 74736575 49505520
+<4>[  795.003209] c0 b0e8  54000a55 64255b4d 202d205d 6b736154 6e614d20 6d656761 20746e65 70736552
+<4>[  795.003248] c0 b108  65736e6f 49505520 01000a55 5f747836 696c6f70 203a7963 75706e69 6f702074
+<4>[  795.003286] c0 b128  7963696c 746f6e20 6c617620 69206469 4f50206e 4f525453 4e495455 6e612047
+<4>[  795.003324] c0 b148  554f2064 54555054 3601000a 615f7478 74726464 3a657079 706e6920 69207475
+<4>[  795.003361] c0 b168  7265746e 65636166 6d696c20 74617469 206e6f69 20746f6e 696c6176 6e692064
+<4>[  795.003403] c0 
+<4>[  795.003403] c0 X23: 0xffffff8008f3b7b5:
+<4>[  795.003419] c0 b7b4  6c626174 72652065 20726f72 68206e69 65646165 20000a72 63202020 6e6e6168
+<4>[  795.003460] c0 b7d4  3a736c65 66655220 74207265 7473206f 6d616572 61656820 0a726564 766e6900
+<4>[  795.003497] c0 b7f4  64696c61 6e6f6320 6c6f7274 61656820 0a726564 4f330100 66203a46 203a7464
+<4>[  795.003536] c0 b814  61766e49 2064696c 69766564 74206563 20656572 626f6c62 61656820 0a726564
+<4>[  795.003573] c0 b834  5b4d5400 205d6425 6154202d 4d206b73 67616e61 6e656d65 65482074 72656461
+<4>[  795.003612] c0 b854  3301000a 203a7325 6c696166 74206465 6567206f 75622074 756e2073 7265626d
+<4>[  795.003649] c0 b874  3401000a 5f646968 63636f72 203a7461 276e6163 65672074 616d2074 20726f6a
+<4>[  795.003686] c0 b894  626d756e 000a7265 69683401 63203a64 74276e61 74656720 6a616d20 6e20726f
+<4>[  795.003723] c0 b8b4  65626d75 01000a72 61727a33 55203a6d 6c62616e 6f742065 74656720 6a616d20
+<4>[  795.003763] c0 
+<4>[  795.003763] c0 X24: 0xffffff8008f0cde5:
+<4>[  795.003778] c0 cde4  49505500 52502055 203a5444 74754f00 20747570 203a5444 706e4900 44207475
+<4>[  795.003817] c0 ce04  00203a54 55495055 51455220 5400203a 4552204d 00203a51 55495055 50535220
+<4>[  795.003855] c0 ce24  5400203a 5352204d 00203a50 4c496301 4b455449 4f00203a 75707475 3a492074
+<4>[  795.003893] c0 ce44  6e490020 20747570 00203a49 4d52412b 3a474f4c 50550020 54205549 203a4452
+<4>[  795.003931] c0 ce64  204d5400 3a445254 44430020 00203a42 20706d74 67617473 3a322065 6d740020
+<4>[  795.003970] c0 ce84  74732070 20656761 00203a31 64727073 6864732d 31317263 30202b20 30303278
+<4>[  795.004008] c0 cea4  7400203a 7320706d 65676174 203a3020 64756100 25287469 2e756c6c 6c333025
+<4>[  795.004046] c0 cec4  75253a75 00203a29 3830255b 5d786c6c 646c2520 3330252e 736d646c 252b2820
+<4>[  795.004084] c0 cee4  252e646c 646c3330 3a29736d 6e490020 69746361 61286576 296e6f6e 4900203a
+<4>[  795.004125] c0 
+<4>[  795.004125] c0 X25: 0xffffff8008f0cda7:
+<4>[  795.004140] c0 cda4  63257375 6400203a 3a617461 654e0020 61522077 6d6f646e 74614420 00203a61
+<4>[  795.004178] c0 cdc4  5b424443 78323025 00203a5d 7074754f 56207475 4900203a 7475706e 203a5620
+<4>[  795.004216] c0 cde4  49505500 52502055 203a5444 74754f00 20747570 203a5444 706e4900 44207475
+<4>[  795.004254] c0 ce04  00203a54 55495055 51455220 5400203a 4552204d 00203a51 55495055 50535220
+<4>[  795.004292] c0 ce24  5400203a 5352204d 00203a50 4c496301 4b455449 4f00203a 75707475 3a492074
+<4>[  795.004329] c0 ce44  6e490020 20747570 00203a49 4d52412b 3a474f4c 50550020 54205549 203a4452
+<4>[  795.004367] c0 ce64  204d5400 3a445254 44430020 00203a42 20706d74 67617473 3a322065 6d740020
+<4>[  795.004404] c0 ce84  74732070 20656761 00203a31 64727073 6864732d 31317263 30202b20 30303278
+<4>[  795.004441] c0 cea4  7400203a 7320706d 65676174 203a3020 64756100 25287469 2e756c6c 6c333025
+<4>[  795.004483] c0 
+<4>[  795.004483] c0 X28: 0xffffff8008ef87c5:
+<4>[  795.004498] c0 87c4  2d434100 72740033 66736e61 625f7265 73657479 7369685f 325f6f74 4f00332d
+<4>[  795.004536] c0 87e4  75707475 00332074 6e6b6e75 206e776f 6f520033 33206d6f 766e4900 64696c61
+<4>[  795.004575] c0 8804  65727020 706d652d 69736168 656c2073 206c6576 202c6425 6e697375 00332067
+<4>[  795.004613] c0 8824  61766e49 2064696c 69777376 6c20676e 6c657665 2c642520 69737520 3320676e
+<4>[  795.004651] c0 8844  00330100 61706163 696c6962 00327974 6964694d 726f7053 78322074 706f0032
+<4>[  795.004689] c0 8864  72206e65 00327761 652d6372 726f636e 6e652d65 3276746c 62616300 69685f63
+<4>[  795.004728] c0 8884  765f7473 61700032 5f657372 69647561 6f665f6f 74616d72 7461725f 765f7365
+<4>[  795.004765] c0 88a4  65740032 645f7473 796d6d75 636e655f 74707972 5f6e6f69 76003276 705f6362
+<4>[  795.004804] c0 88c4  615f7475 69695f67 78655f73 65735f74 32765f6c 5f676100 34736969 7478655f
+<4>[  795.004844] c0 
+<4>[  795.004844] c0 X29: 0xffffff8008003ce0:
+<4>[  795.004859] c0 3ce0  08003d40 ffffff80 08115a78 ffffff80 ffe78d80 ffffffc0 00000000 00000000
+<4>[  795.004897] c0 3d00  fa8fe580 ffffffc0 00000000 00000000 08003d40 ffffff80 08115a88 ffffff80
+<4>[  795.004936] c0 3d20  08003d50 ffffff80 00000000 00000000 00000004 00000000 81346900 c416bd5d
+<4>[  795.004973] c0 3d40  08003da0 ffffff80 0811756c ffffff80 00000000 00000000 09339868 ffffff80
+<4>[  795.005011] c0 3d60  08003da0 ffffff80 0813b494 ffffff80 08f3b835 ffffff80 09339498 ffffff80
+<4>[  795.005049] c0 3d80  08f8b0eb ffffff80 09f8bba8 ffffff80 000001c0 00000000 09f8bbb0 ffffff80
+<4>[  795.005087] c0 3da0  08003e20 ffffff80 086ab964 ffffff80 00070804 00000000 08168170 ffffff80
+<4>[  795.005126] c0 3dc0  00000440 00000000 f71c0788 ffffffc0 09339480 ffffff80 09339480 ffffff80
+<4>[  795.005164] c0 
+<4>[  795.005175] c0 Call trace:
+<4>[  795.005194] c0  __wake_up_locked+0x40/0x88
+<4>[  795.005209] c0  complete+0x48/0x64
+<4>[  795.005232] c0  ufshcd_intr+0x708/0x7d0
+<4>[  795.005253] c0  __handle_irq_event_percpu+0xfc/0x29c
+<4>[  795.005267] c0  handle_irq_event+0x5c/0xd0
+<4>[  795.005283] c0  handle_fasteoi_irq+0x108/0x200
+<4>[  795.005299] c0  __handle_domain_irq+0x7c/0xbc
+<4>[  795.005319] c0  gic_handle_irq+0x14c/0x1bc
+<4>[  795.005333] c0  el1_irq+0xf0/0x198
+<4>[  795.005348] c0  ufshcd_hba_enable+0x1d0/0x20c
+<4>[  795.005366] c0  ufshcd_host_reset_and_restore+0x174/0x1d4
+<4>[  795.005383] c0  ufshcd_reset_and_restore+0x2c/0xc0
+<4>[  795.005402] c0  ufshcd_eh_host_reset_handler+0x90/0x114
+<4>[  795.005423] c0  scsi_try_host_reset+0x2c/0xb8
+<4>[  795.005438] c0  scsi_eh_ready_devs+0x940/0xae8
+<4>[  795.005453] c0  scsi_error_handler+0x18c/0x388
+<4>[  795.005474] c0  kthread+0x17c/0x18c
+<4>[  795.005490] c0  ret_from_fork+0x10/0x18
+<0>[  795.005510] c0 Code: aa1603e8 eb16029f 540001e0 aa0803e0 (b85e8c17) 
+<4>[  795.005536] c0 ---[ end trace eb8b3e7b62b9081d ]---
+<0>[  795.067784] c0 Kernel panic - not syncing: Fatal exception in interrupt
+<0>[  795.067825] c0 sprd-sysdump: (sysdump_panic_event) ------ in (0)
+<0>[  796.068153] c0 sprd-sysdump: 
+<0>[  796.068176] c0 sprd-sysdump: *****************************************************
+<0>[  796.068190] c0 sprd-sysdump: *                                                   *
+<0>[  796.068201] c0 sprd-sysdump: *  Sysdump enter, preparing debug info to dump ...  *
+<0>[  796.068213] c0 sprd-sysdump: *                                                   *
+<0>[  796.068224] c0 sprd-sysdump: *****************************************************
+<0>[  796.068234] c0 sprd-sysdump: 
+<6>[  796.068255] c0 sprd-sysdump: reason: Fatal exception in interrupt, sprd_sysdump_info->crash_key: 0
+<0>[  796.068685] c0 sprd-sysdump: KTXT VERIFY...
+<0>[  796.236601] c0 sprd-sysdump: KTXT [0xffffff8008080800--0xffffff8008c10000]
+<0>[  796.236624] c0 sprd-sysdump: SHA1:
+<0>[  796.236639] c0 sprd-sysdump: 415b3111 6d9f6090 e65d0185 29690f31 805125a8
+<0>[  796.236650] c0 sprd-sysdump: 
+<0>[  796.236662] c0 sprd-sysdump: *****************************************************
+<0>[  796.236674] c0 sprd-sysdump: *                                                   *
+<0>[  796.236686] c0 sprd-sysdump: *  Try to reboot system ...                         *
+<0>[  796.236696] c0 sprd-sysdump: *                                                   *
+<0>[  796.236708] c0 sprd-sysdump: *****************************************************
+<0>[  796.236718] c0 sprd-sysdump: 
+<0>[  797.237030] c0 Kernel Offset: disabled
+<0>[  797.237054] c0 CPU features: 0x0002238
+<0>[  797.237066] c0 Memory Limit: none
+
+===== pmsg-ramoops-0 =====
+l0 �PPt��jQU$TENS	   121035042 ����    l� �hh���j��HTENS   35028827 ����f   account:Account {name=Phone, type=sprd.com.android.account.phone} provider:com.android.contacts user:0lB �hh���j��JTENS   26513719 ����   Malformed authoritylj �hr,��j�TENS	   215003903 �'  :   callingPackage:android does not belong to callingUid:10207lj �h?.��j�d�TENS	   215003903 �'  :   callingPackage:android does not belong to callingUid:10207
+
+===== /proc/cmdline =====
+ console=null loop.max_part=7 loglevel=1 init=/init root=/dev/ram0 rw printk.devkmsg=on swiotlb=1 androidboot.hardware=ums9230_4h10 androidboot.dtbo_idx=0 lcd_id=ID36525 lcd_name=lcd_nt36525c_boe_mipi_fhd lcd_base=9e000000 lcd_size=1600x720 logo_bpix=24 cit_tp=0x00 androidboot.ddrsize=4096M androidboot.ddrsize.range=[4096,5120) androidboot.lwfq.type=1 androidboot.auto.efuse=T606 androidboot.auto.chipid=UMS9230-AB  sysdump_magic=80001000 sysdump_re_flag=1  androidboot.wdten=0  androidboot.usbmux=0x0 modem=shutdown androidboot.mode=panic ltemode=lcsfb rfboard.id=0 rfhw.id=32816 crystal=6 32k.less=1 marlin.clktype=1 androidboot.pmic.chipid=2730  androidboot.verifiedbootstate=orange androidboot.flash.locked=0  androidboot.serialno=ZF523X9NXW  androidboot.carrier=retbr_brmanaus  androidboot.securefuse=true  androidboot.psn=ZF523X9NXW  androidboot.bootloader=ums9230_4h10_Natv_nv-0bc803f-20220927141356-20240220112928  band_id=XT2227-1 buildvariant=user androidboot.vbmeta.device=PARTUUID=1.0 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=45696 androidboot.vbmeta.digest=a9ed5fef1caa295497b7039cc93f0171fd5f471902431175122d5338609ff5d3 androidboot.vbmeta.invalidate_on_error=yes androidboot.veritymode=enforcing androidboot.slot_suffix=_b androidboot.force_normal_boot=1 androidboot.boot_devices=soc/soc:ap-apb/20200000.ufs bootcause="Reboot into panic" sensor_name=ltr569, tspl=602ms tsml=131ms tuboot=7359ms 
+
+===== uptime =====
+59.02 255.60
+
+===== bootloader log summary =====
+file C:\Users\Creitin\AppData\Local\Temp\tmptur3k_af\uboot_log.bin  4194304 bytes  32 blocks
+
+blk  slot  ab_flag  rpmb_blk  a0      avbOK   vboot  last line
+0    _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+2    _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+4    _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+6    _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+8    _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+10   _b    1        65532     0x0     YES     148    bootup init log success on 3070 times
+12   _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+14   _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+16   _b    -22      65532     0x0     YES     148    bootup init log success on 3069 times
+18   _b    1        65532     0x0     YES     148    bootup init log success on 3070 times
+20   _b    1        65532     0x0     YES     148    bootup init log success on 3071 times
+22   _b    1        65532     0x0     YES     148    bootup init log success on 3068 times
+24   _b    1        65532     0x0     YES     148    bootup init log success on 3035 times
+26   _b    -        -         0x0     -       0      bootup init log success on 2986 times
+28   -     -        -         0x0     -       0      bootup init log success on 3060 times
+30   -     -        -         0x0     -       0      bootup init log success on 3064 times
+
+=== every secure-world / AVB verdict line, in order ===
+--- block 0 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 2 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 4 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 6 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 8 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 10 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 12 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 14 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 16 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 18 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 20 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 22 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 24 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 26 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+--- block 28 ---
+   pmic_misc_init:0x3a0=0x0
+--- block 30 ---
+   pmic_misc_init:0x3a0=0x0
+
+===== ANALYSIS (added after the trace was read) =====
+
+Test 14 verdict: NOT a clean handoff - the phone returned via the panic
+knob. The jump crashed the LOADING kernel in kexec device_shutdown():
+
+  794.8  wlan0/WCN teardown, kvm exit (device_shutdown running)
+  794.86 sd 0:0:0:0/1/2: Synchronizing SCSI cache
+  794.98 ufshcd_eh_device_reset_handler: failed with err 5
+  794.98 ufs hardware reset! -> ufshcd_host_reset_and_restore
+  795.00 UFS IRQ mid ufshcd_hba_enable -> ufshcd_intr -> complete()
+         on a half-reinitialized request (paging request at
+         ffffffffffffffe8, data abort) -> oops in IRQ context
+  795.06 panic("Fatal exception in interrupt")
+  797.3  Rebooting in 5 seconds (our panic=5) -> warm ADI/PMIC reset
+
+This is the mechanism of EVERY previous silent hang (tests 9-13):
+oops in interrupt -> panic -> default panic=0 -> forever-hang with
+console=null. The aged-boot correlation is the UFS runtime-idle state
+(auto-hibern8 after ~10 min screen-off): the 96 s self-test jumped
+while the UFS was still active from the kexec -l read.
+
+Fix (test 15): pin UFS runtime PM on + real I/O before the jump -
+scripts/host/kexec_jump_offline.sh. Full analysis:
+docs/22-kexec-hang-research.md section 7.

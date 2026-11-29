@@ -1,0 +1,33 @@
+pstore at collection time (this boot's view of the previous boot):
+
+===== /system/bin/sh: =====
+/system/bin/sh: su: inaccessible or not found
+
+===== su: =====
+/system/bin/sh: su: inaccessible or not found
+
+===== inaccessible =====
+/system/bin/sh: su: inaccessible or not found
+
+===== or =====
+/system/bin/sh: su: inaccessible or not found
+
+===== not =====
+/system/bin/sh: su: inaccessible or not found
+
+===== found =====
+/system/bin/sh: su: inaccessible or not found
+
+
+===== /proc/cmdline =====
+/system/bin/sh: su: inaccessible or not found
+
+===== uptime =====
+26.55 108.30
+
+===== bootloader log summary =====
+file C:\Users\Creitin\AppData\Local\Temp\tmph23krp_n\uboot_log.bin  46 bytes  0 blocks
+
+blk  slot  ab_flag  rpmb_blk  a0      avbOK   vboot  last line
+
+=== every secure-world / AVB verdict line, in order ===

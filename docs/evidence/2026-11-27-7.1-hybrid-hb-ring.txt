@@ -1,0 +1,512 @@
+<6>[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+<6>[    0.000000] diag: kernel: start_kernel
+<5>[    0.000000] Linux version 7.1.0-rc1-sprd+ (creitin@tunnel.creitingameplays.com) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #2 SMP PREEMPT Sat Nov 28 01:24:47 CST 2026
+<4>[    0.000000] KASLR disabled due to lack of seed
+<6>[    0.000000] Machine model: Spreadtrum UMS9230 4H10 Board
+<4>[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+<3>[    0.000000] OF: reserved mem: Reserved memory: failed to reserve memory for node 'btwf@87000000': base 0x0000000087000000, size 2 MiB
+<6>[    0.000000] OF: reserved mem: 0x0000000092400000..0x000000009247ffff (512 KiB) map non-reusable uboot_log-mem
+<6>[    0.000000] OF: reserved mem: 0x00000000fd380000..0x00000000fff7ffff (45056 KiB) map non-reusable framebuffer-mem@fd380000
+<6>[    0.000000] OF: reserved mem: 0x00000000fc8a0000..0x00000000fd37ffff (11136 KiB) map non-reusable writeback-mem@fc8a0000
+<6>[    0.000000] OF: reserved mem: 0x00000000fc3a0000..0x00000000fc89ffff (5120 KiB) map non-reusable faceid-mem@fc3a0000
+<6>[    0.000000] OF: reserved mem: 0x00000000a3800000..0x00000000afffffff (204800 KiB) map non-reusable widevine@a3800000
+<6>[    0.000000] OF: reserved mem: 0x0000000087000000..0x000000008719ffff (1664 KiB) map non-reusable wcn-mem@87000000
+<6>[    0.000000] OF: reserved mem: 0x0000000065014c04..0x0000000065014c63 (0 KiB) nomap non-reusable nvmem@65014c00
+<6>[    0.000000] OF: reserved mem: 0x0000000080000000..0x0000000080001fff (8 KiB) nomap non-reusable reserved@80000000
+<6>[    0.000000] OF: reserved mem: 0x0000000087000000..0x000000008723ffff (2304 KiB) nomap non-reusable btwf@87000000
+<6>[    0.000000] Reserved memory: created DMA memory pool at 0x0000000087240000, size 2 MiB
+<6>[    0.000000] OF: reserved mem: initialized node smem@87240000, compatible id shared-dma-pool
+<6>[    0.000000] OF: reserved mem: 0x0000000087240000..0x000000008747ffff (2304 KiB) nomap non-reusable smem@87240000
+<6>[    0.000000] software IO TLB: Reserved memory: created restricted DMA pool at 0x0000000087500000, size 1 MiB
+<6>[    0.000000] OF: reserved mem: initialized node wifi-dma@87500000, compatible id restricted-dma-pool
+<6>[    0.000000] OF: reserved mem: 0x0000000087500000..0x00000000875fffff (1024 KiB) map non-reusable wifi-dma@87500000
+<6>[    0.000000] OF: reserved mem: 0x0000000087600000..0x00000000877fdbff (2039 KiB) nomap non-reusable gnss@87600000
+<6>[    0.000000] OF: reserved mem: 0x00000000877fdc00..0x00000000877ffbff (8 KiB) nomap non-reusable btwf-sync@877fdc00
+<6>[    0.000000] OF: reserved mem: 0x00000000877ffc00..0x00000000877fffff (1 KiB) nomap non-reusable gnss-sync@877ffc00
+<6>[    0.000000] Reserved memory: created DMA memory pool at 0x0000000088000000, size 0 MiB
+<6>[    0.000000] OF: reserved mem: initialized node smem@88000000, compatible id shared-dma-pool
+<6>[    0.000000] OF: reserved mem: 0x0000000088000000..0x000000008803ffff (256 KiB) nomap non-reusable smem@88000000
+<6>[    0.000000] OF: reserved mem: 0x0000000088040000..0x00000000882fffff (2816 KiB) nomap non-reusable pmsys@88040000
+<6>[    0.000000] OF: reserved mem: 0x0000000089000000..0x00000000895fffff (6144 KiB) nomap non-reusable audiodsp@89000000
+<6>[    0.000000] OF: reserved mem: 0x0000000089600000..0x000000008defffff (74752 KiB) nomap non-reusable modem@89600000
+<6>[    0.000000] Reserved memory: created DMA memory pool at 0x000000008e000000, size 9 MiB
+<6>[    0.000000] OF: reserved mem: initialized node smem@8e000000, compatible id shared-dma-pool
+<6>[    0.000000] OF: reserved mem: 0x000000008e000000..0x000000008e8fffff (9216 KiB) nomap non-reusable smem@8e000000
+<6>[    0.000000] Reserved memory: created DMA memory pool at 0x0000000094100000, size 2 MiB
+<6>[    0.000000] OF: reserved mem: initialized node audio@94100000, compatible id shared-dma-pool
+<6>[    0.000000] OF: reserved mem: 0x0000000094100000..0x00000000942fffff (2048 KiB) nomap non-reusable audio@94100000
+<6>[    0.000000] OF: reserved mem: 0x0000000094380000..0x00000000943fffff (512 KiB) nomap non-reusable audio@94380000
+<6>[    0.000000] OF: reserved mem: 0x00000000b0000000..0x00000000b60fffff (99328 KiB) nomap non-reusable reserved@b0000000
+<6>[    0.000000] OF: reserved mem: 0x000000009e000000..0x000000009eaaffff (10944 KiB) map non-reusable logobuffer@9e000000
+<6>[    0.000000] OF: reserved mem: 0x00000000fff80000..0x00000000fffbffff (256 KiB) map non-reusable ramoops@fff80000
+<3>[    0.000000] OF: reserved mem: OVERLAP DETECTED!
+<3>[    0.000000] wcn-mem@87000000 (0x0000000087000000--0x00000000871a0000) overlaps with btwf@87000000 (0x0000000087000000--0x0000000087240000)
+<6>[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x000000017fffefff]
+<6>[    0.000000] NODE_DATA(0) allocated [mem 0x17f7ec340-0x17f7eeb3f]
+<6>[    0.000000] cma: Reserved 32 MiB at 0x0000000083400000
+<6>[    0.000000] psci: probing for conduit method from DT.
+<6>[    0.000000] psci: PSCIv1.0 detected in firmware.
+<6>[    0.000000] psci: Using standard PSCI v0.2 function IDs
+<6>[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+<6>[    0.000000] psci: SMC Calling Convention v1.0
+<6>[    0.000000] printk: legacy console [diagfb0] enabled
+<6>[    0.000000] diag: kernel: setup_arch done
+<6>[    0.000000] Zone ranges:
+<6>[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000877fffff]
+<6>[    0.000000]   DMA32    [mem 0x0000000087800000-0x00000000ffffffff]
+<6>[    0.000000]   Normal   [mem 0x0000000100000000-0x000000017fffefff]
+<6>[    0.000000] Movable zone start for each node
+<6>[    0.000000] Early memory node ranges
+<6>[    0.000000]   node   0: [mem 0x0000000080000000-0x0000000080001fff]
+<6>[    0.000000]   node   0: [mem 0x0000000080002000-0x000000008723ffff]
+<6>[    0.000000]   node   0: [mem 0x0000000087240000-0x000000008747ffff]
+<6>[    0.000000]   node   0: [mem 0x0000000087480000-0x00000000875fffff]
+<6>[    0.000000]   node   0: [mem 0x0000000087600000-0x00000000877fffff]
+<6>[    0.000000]   node   0: [mem 0x0000000087800000-0x0000000087ffffff]
+<6>[    0.000000]   node   0: [mem 0x0000000088000000-0x00000000882fffff]
+<6>[    0.000000]   node   0: [mem 0x0000000088300000-0x0000000088ffffff]
+<6>[    0.000000]   node   0: [mem 0x0000000089000000-0x000000008defffff]
+<6>[    0.000000]   node   0: [mem 0x000000008df00000-0x000000008dffffff]
+<6>[    0.000000]   node   0: [mem 0x000000008e000000-0x000000008e8fffff]
+<6>[    0.000000]   node   0: [mem 0x000000008e900000-0x00000000940fffff]
+<6>[    0.000000]   node   0: [mem 0x0000000094100000-0x00000000942fffff]
+<6>[    0.000000]   node   0: [mem 0x0000000094300000-0x000000009437ffff]
+<6>[    0.000000]   node   0: [mem 0x0000000094380000-0x00000000943fffff]
+<6>[    0.000000]   node   0: [mem 0x0000000094400000-0x00000000afffffff]
+<6>[    0.000000]   node   0: [mem 0x00000000b0000000-0x00000000b60fffff]
+<6>[    0.000000]   node   0: [mem 0x00000000b6100000-0x000000017fffefff]
+<6>[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000017fffefff]
+<6>[    0.000000] On node 0, zone Normal: 1 pages in unavailable ranges
+<6>[    0.000000] percpu: Embedded 26 pages/cpu s66008 r8192 d32296 u106496
+<7>[    0.000000] pcpu-alloc: s66008 r8192 d32296 u106496 alloc=26*4096
+<7>[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+<6>[    0.000000] Detected VIPT I-cache on CPU0
+<6>[    0.000000] CPU features: detected: GICv3 CPU interface
+<6>[    0.000000] CPU features: detected: Virtualization Host Extensions
+<6>[    0.000000] CPU features: detected: Qualcomm erratum 1009, or ARM erratum 1286807, 2441009
+<6>[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+<6>[    0.000000] alternatives: applying boot alternatives
+<5>[    0.000000] Kernel command line: lcd_id=ID36525 lcd_name=lcd_nt36525c_boe_mipi_fhd lcd_base=9e000000 lcd_size=1600x720 logo_bpix=24 cit_tp=0x00 androidboot.ddrsize=4096M androidboot.ddrsize.range=[4096,5120) androidboot.lwfq.type=1 androidboot.auto.efuse=T606 androidboot.auto.chipid=UMS9230-AB  sysdump_magic=80001000 sysdump_re_flag=1  androidboot.wdten=0  androidboot.usbmux=0x0 modem=shutdown ltemode=lcsfb rfboard.id=0 rfhw.id=32816 crystal=6 32k.less=1 marlin.clktype=1 androidboot.pmic.chipid=2730  androidboot.verifiedbootstate=orange androidboot.flash.locked=0  androidboot.serialno=ZF523X9NXW  androidboot.carrier=retbr_brmanaus  androidboot.securefuse=true  androidboot.psn=ZF523X9NXW  androidboot.bootloader=ums9230_4h10_Natv_nv-0bc803f-20220927141356-20240220112928  band_id=XT2227-1 console=null buildvariant=user androidboot.dtbo_idx=0 androidboot.vbmeta.device=PARTUUID=1.0 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=45696 \
+<5>[    0.000000] Kernel command line: androidboot.vbmeta.digest=5d4d8a5e00a5683b81a8303ea9a615965397c5af6fcfe4427017b7686905f78b androidboot.vbmeta.invalidate_on_error=yes androidboot.veritymode=enforcing androidboot.slot_suffix=_b androidboot.force_normal_boot=1 androidboot.boot_devices=soc/soc:ap-apb/20200000.ufs bootcause="Reboot into normal" sensor_name=ltr569, tspl=628ms tsml=130ms tuboot=4969ms 
+<5>[    0.000000] Unknown kernel command line parameters "lcd_id=ID36525 lcd_name=lcd_nt36525c_boe_mipi_fhd lcd_base=9e000000 lcd_size=1600x720 logo_bpix=24 cit_tp=0x00 sysdump_magic=80001000 sysdump_re_flag=1 modem=shutdown ltemode=lcsfb crystal=6 band_id=XT2227-1 buildvariant=user bootcause=Reboot into normal sensor_name=ltr569, tspl=628ms tsml=130ms tuboot=4969ms", will be passed to user space.
+<6>[    0.000000] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+<6>[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+<6>[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+<6>[    0.000000] software IO TLB: area num 8.
+<4>[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 67108864 bytes tlb structure
+<4>[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 33554432 bytes tlb structure
+<6>[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted 32768 -> 8192 slabs
+<6>[    0.000000] software IO TLB: mapped [mem 0x0000000086000000-0x0000000087000000] (16MB)
+<6>[    0.000000] Fallback order for Node 0: 0 
+<6>[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1048575
+<6>[    0.000000] Policy zone: Normal
+<6>[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+<6>[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+<6>[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+<6>[    0.000000] rcu: 	RCU event tracing is enabled.
+<6>[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+<6>[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+<6>[    0.000000] 	Tracing variant of Tasks RCU enabled.
+<6>[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+<6>[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+<6>[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+<6>[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+<6>[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+<6>[    0.000000] GICv3: 192 SPIs implemented
+<6>[    0.000000] GICv3: 0 Extended SPIs implemented
+<6>[    0.000000] Root IRQ handler: gic_handle_irq
+<6>[    0.000000] GICv3: GICv3 features: 16 PPIs
+<6>[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+<6>[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000010040000
+<6>[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+<6>[    0.000000] arch_timer: cp15 timer running at 26.00MHz (phys).
+<6>[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5ff13d5a9, max_idle_ns: 440795202370 ns
+<6>[    0.000001] sched_clock: 56 bits at 26MHz, resolution 38ns, wraps every 4398046511088ns
+<6>[    0.005878] clocksource: sprd_suspend_timer: mask: 0xffffffffffffffff max_cycles: 0x1ef4687b1, max_idle_ns: 112843571739654 ns
+<6>[    0.037425] HAWAII-BOOTWDT: selfreset=0s, armed at early
+<6>[    0.041417] Console: colour dummy device 80x25
+<6>[    0.052515] Calibrating delay loop (skipped), value calculated using timer frequency.. 52.00 BogoMIPS (lpj=104000)
+<6>[    0.058284] pid_max: default: 32768 minimum: 301
+<6>[    0.062334] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+<6>[    0.067841] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+<6>[    0.073871] VFS: Finished mounting rootfs on nullfs
+<4>[    0.078669] /cpus/cpu-map/cluster1: empty cluster
+<4>[    0.082681] cacheinfo: Unable to detect cache hierarchy for CPU 0
+<6>[    0.087714] rcu: Hierarchical SRCU implementation.
+<6>[    0.091540] rcu: 	Max phase no-delay instances is 1000.
+<6>[    0.095677] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+<6>[    0.102485] smp: Bringing up secondary CPUs ...
+<6>[    0.107328] Detected VIPT I-cache on CPU1
+<6>[    0.110902] GICv3: CPU1: found redistributor 100 region 0:0x0000000010060000
+<6>[    0.114864] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+<6>[    0.119864] Detected VIPT I-cache on CPU2
+<6>[    0.123521] GICv3: CPU2: found redistributor 200 region 0:0x0000000010080000
+<6>[    0.127484] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+<6>[    0.132349] Detected VIPT I-cache on CPU3
+<6>[    0.136080] GICv3: CPU3: found redistributor 300 region 0:0x00000000100a0000
+<6>[    0.140055] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+<6>[    0.144902] Detected VIPT I-cache on CPU4
+<6>[    0.148625] GICv3: CPU4: found redistributor 400 region 0:0x00000000100c0000
+<6>[    0.152568] CPU4: Booted secondary processor 0x0000000400 [0x412fd050]
+<6>[    0.157415] Detected VIPT I-cache on CPU5
+<6>[    0.161125] GICv3: CPU5: found redistributor 500 region 0:0x00000000100e0000
+<6>[    0.164959] CPU5: Booted secondary processor 0x0000000500 [0x412fd050]
+<6>[    0.169860] CPU features: detected: Spectre-v4
+<6>[    0.173902] CPU features: detected: Spectre-BHB
+<6>[    0.177823] Detected VIPT I-cache on CPU6
+<6>[    0.181842] GICv3: CPU6: found redistributor 600 region 0:0x0000000010100000
+<6>[    0.186153] CPU6: Booted secondary processor 0x0000000600 [0x413fd0a1]
+<6>[    0.191349] Detected VIPT I-cache on CPU7
+<6>[    0.195391] GICv3: CPU7: found redistributor 700 region 0:0x0000000010120000
+<6>[    0.199660] CPU7: Booted secondary processor 0x0000000700 [0x413fd0a1]
+<6>[    0.204094] smp: Brought up 1 node, 8 CPUs
+<6>[    0.207803] SMP: Total of 8 processors activated.
+<6>[    0.211330] CPU: All CPU(s) started at EL2
+<6>[    0.214954] CPU features: detected: 32-bit EL0 Support
+<6>[    0.218638] CPU features: detected: 32-bit EL1 Support
+<6>[    0.222276] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+<6>[    0.227927] CPU features: detected: Common not Private translations
+<6>[    0.231588] CPU features: detected: CRC32 instructions
+<6>[    0.235357] CPU features: detected: RCpc load-acquire (LDAPR)
+<6>[    0.239108] CPU features: detected: LSE atomic instructions
+<6>[    0.242728] CPU features: detected: Privileged Access Never
+<6>[    0.246466] CPU features: detected: RAS Extension Support
+<6>[    0.250190] CPU features: detected: XNX
+<6>[    0.253687] alternatives: applying system-wide alternatives
+<6>[    0.261819] CPU features: detected: ICV_DIR_EL1 trapping
+<6>[    0.265473] CPU features: detected: Hardware dirty bit management on CPU6-7
+<6>[    0.269868] Memory: 3521784K/4194300K available (14912K kernel code, 4726K rwdata, 5428K rodata, 1152K init, 1513K bss, 635344K reserved, 32768K cma-reserved)
+<6>[    0.280819] devtmpfs: initialized
+<6>[    0.501023] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+<6>[    0.506861] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+<6>[    0.512414] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+<6>[    0.518423] 25776 pages in range for non-PLT usage
+<6>[    0.518438] 517296 pages in range for PLT usage
+<6>[    0.524932] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+<6>[    0.561354] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+<6>[    0.565497] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+<6>[    0.571401] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+<6>[    0.576948] audit: initializing netlink subsys (disabled)
+<5>[    0.580942] audit: type=2000 audit(0.484:1): state=initialized audit_enabled=0 res=1
+<6>[    0.581368] thermal_sys: Registered thermal governor 'step_wise'
+<6>[    0.586427] thermal_sys: Registered thermal governor 'power_allocator'
+<6>[    0.590385] cpuidle: using governor menu
+<6>[    0.633235] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+<6>[    0.637416] ASID allocator initialised with 65536 entries
+<6>[    0.641311] Serial: AMBA PL011 UART driver
+<6>[    0.645802] pstore: Using crash dump compression: deflate
+<6>[    0.649641] printk: legacy console [ramoops-1] enabled
+<6>[    0.654150] pstore: Registered ramoops as persistent store backend
+<6>[    0.658045] ramoops: using 0x40000@0xfff80000, ecc: 0
+<6>[    0.666843] /soc/interrupt-controller@10000000: Fixed dependency cycle(s) with /soc/interrupt-controller@10000000
+<6>[    0.672997] /soc/dpu@31000000: Fixed dependency cycle(s) with /soc/dsi@31100000
+<6>[    0.678495] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dsi@31100000/panel@0
+<6>[    0.684118] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dpu@31000000
+<6>[    0.689602] /soc/dsi@31100000/panel@0: Fixed dependency cycle(s) with /soc/dsi@31100000
+<6>[    0.698682] /soc/dpu@31000000: Fixed dependency cycle(s) with /soc/dsi@31100000
+<6>[    0.704764] /soc/dpu@31000000: Fixed dependency cycle(s) with /soc/dsi@31100000
+<6>[    0.710370] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dsi@31100000/panel@0
+<6>[    0.716019] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dpu@31000000
+<6>[    0.721601] /soc/dsi@31100000/panel@0: Fixed dependency cycle(s) with /soc/dsi@31100000
+<6>[    0.733037] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl16
+<6>[    0.738859] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl3
+<6>[    0.744444] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl5
+<6>[    0.750108] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl6
+<6>[    0.755683] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl7
+<6>[    0.761347] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/keyin0
+<6>[    0.766880] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/bt_rfctl2
+<6>[    0.772570] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/keyout0
+<6>[    0.906390] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+<6>[    0.910341] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+<6>[    0.914157] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+<6>[    0.917930] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+<6>[    0.921709] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+<6>[    0.925593] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+<6>[    0.929291] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+<6>[    0.933168] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+<6>[    0.939625] iommu: Default domain type: Translated
+<6>[    0.943398] iommu: DMA domain TLB invalidation policy: strict mode
+<5>[    0.948127] SCSI subsystem initialized
+<7>[    0.951951] libata version 3.00 loaded.
+<6>[    0.955907] usbcore: registered new interface driver usbfs
+<6>[    0.959802] usbcore: registered new interface driver hub
+<6>[    0.963501] usbcore: registered new device driver usb
+<6>[    0.967780] pps_core: LinuxPPS API ver. 1 registered
+<6>[    0.971546] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+<6>[    0.977192] PTP clock support registered
+<6>[    0.980960] scmi_core: SCMI protocol bus registered
+<6>[    0.985072] Advanced Linux Sound Architecture Driver Initialized.
+<6>[    1.066601] clocksource: Switched to clocksource arch_sys_counter
+<5>[    1.070894] VFS: Disk quotas dquot_6.6.0
+<6>[    1.074454] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+<6>[    1.085549] NET: Registered PF_INET protocol family
+<6>[    1.089670] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+<6>[    1.097292] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+<6>[    1.103111] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+<6>[    1.108580] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+<6>[    1.114349] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+<6>[    1.120433] TCP: Hash tables configured (established 32768 bind 32768)
+<6>[    1.124637] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+<6>[    1.128775] NET: Registered PF_UNIX/PF_LOCAL protocol family
+<6>[    1.133153] RPC: Registered named UNIX socket transport module.
+<6>[    1.137080] RPC: Registered udp transport module.
+<6>[    1.140653] RPC: Registered tcp transport module.
+<6>[    1.144358] RPC: Registered tcp-with-tls transport module.
+<6>[    1.148143] RPC: Registered tcp NFSv4.1 backchannel transport module.
+<6>[    1.152216] Unpacking initramfs...
+<6>[    1.241471] kvm [1]: nv: 570 coarse grained trap handlers
+<6>[    1.245862] kvm [1]: nv: 710 fine grained trap handlers
+<6>[    1.250235] kvm [1]: IPA Size Limit: 40 bits
+<6>[    1.254067] kvm [1]: GICv3: no GICV resource entry
+<6>[    1.257907] kvm [1]: disabling GICv2 emulation
+<6>[    1.261619] kvm [1]: GIC system register CPU interface enabled
+<6>[    1.265587] kvm [1]: vgic interrupt IRQ9
+<6>[    1.269405] kvm [1]: VHE mode initialized successfully
+<5>[    1.274868] Initialise system trusted keyrings
+<6>[    1.278995] workingset: timestamp_bits=42 (anon: 38) max_order=20 bucket_order=0 (anon: 0)
+<6>[    1.285205] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+<5>[    1.289658] NFS: Registering the id_resolver key type
+<5>[    1.293556] Key type id_resolver registered
+<5>[    1.297208] Key type id_legacy registered
+<6>[    1.300996] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+<6>[    1.304992] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+<6>[    1.310969] fuse: init (API version 7.45)
+<6>[    1.315049] 9p: Installing v9fs 9p2000 file system support
+<5>[    1.345593] Key type asymmetric registered
+<5>[    1.349376] Asymmetric key parser 'x509' registered
+<6>[    1.353289] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+<6>[    1.359045] io scheduler mq-deadline registered
+<6>[    1.362726] io scheduler kyber registered
+<6>[    1.366511] io scheduler bfq registered
+<4>[    1.375442] gpio gpiochip4: (641b0000.gpio): not an immutable chip, please consider fixing it!
+<6>[    1.381772] sprd-gpio 641b0000.gpio: gpio bank registered at hwirq 93
+<6>[    1.387038] ledtrig-cpu: registered to indicate activity on CPUs
+<6>[    1.418214] Freeing initrd memory: 9320K
+<6>[    1.626308] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+<6>[    1.633502] 200a0000.serial: ttyS0 at MMIO 0x200a0000 (irq = 16, base_baud = 1625000) is a SPX
+<4>[    1.639394] sysfs: cannot create duplicate filename '/class/tty/ttyS0'
+<4>[    1.643312] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.1.0-rc1-sprd+ #2 PREEMPT 
+<4>[    1.643325] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+<4>[    1.643331] Call trace:
+<4>[    1.643335]  show_stack+0x18/0x24 (C)
+<4>[    1.643350]  dump_stack_lvl+0x40/0x84
+<4>[    1.643359]  dump_stack+0x18/0x24
+<4>[    1.643366]  sysfs_warn_dup+0x68/0x84
+<4>[    1.643376]  sysfs_do_create_link_sd+0x94/0xd8
+<4>[    1.643384]  sysfs_create_link+0x34/0x48
+<4>[    1.643390]  device_add_class_symlinks+0xb4/0x12c
+<4>[    1.643399]  device_add+0x1b4/0x4b0
+<4>[    1.643406]  device_register+0x20/0x30
+<4>[    1.643413]  tty_register_device_attr+0x15c/0x274
+<4>[    1.643424]  tty_port_register_device_attr_serdev+0x84/0xac
+<4>[    1.643431]  serial_core_register_port+0x348/0x724
+<4>[    1.643442]  serial_ctrl_register_port+0x10/0x1c
+<4>[    1.643449]  uart_add_one_port+0x10/0x1c
+<4>[    1.643455]  sprd_probe+0x280/0x320
+<4>[    1.643465]  platform_probe+0x5c/0x9c
+<4>[    1.643473]  really_probe+0x154/0x450
+<4>[    1.643479]  __driver_probe_device+0xcc/0x1b0
+<4>[    1.643489]  driver_probe_device+0x40/0x238
+<4>[    1.643495]  __driver_attach+0xec/0x288
+<4>[    1.643503]  bus_for_each_dev+0xec/0x144
+<4>[    1.643512]  driver_attach+0x24/0x30
+<4>[    1.643521]  bus_add_driver+0x14c/0x2a4
+<4>[    1.643528]  driver_register+0x68/0x100
+<4>[    1.643534]  __platform_driver_register+0x20/0x2c
+<4>[    1.643541]  sprd_platform_driver_init+0x1c/0x28
+<4>[    1.643549]  do_one_initcall+0xfc/0x27c
+<4>[    1.643556]  do_initcall_level+0xa0/0xd4
+<4>[    1.643563]  do_initcalls+0x54/0x9c
+<4>[    1.643568]  do_basic_setup+0x20/0x2c
+<4>[    1.643573]  kernel_init_freeable+0x144/0x31c
+<4>[    1.643578]  kernel_init+0x20/0x258
+<4>[    1.643590]  ret_from_fork+0x10/0x20
+<3>[    1.643652] sprd_serial 200a0000.serial: Cannot register tty device on line 0
+<6>[    1.767744] 200b0000.serial: ttyS1 at MMIO 0x200b0000 (irq = 17, base_baud = 1625000) is a SPX
+<4>[    1.773625] sysfs: cannot create duplicate filename '/class/tty/ttyS1'
+<4>[    1.777581] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.1.0-rc1-sprd+ #2 PREEMPT 
+<4>[    1.777593] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+<4>[    1.777598] Call trace:
+<4>[    1.777602]  show_stack+0x18/0x24 (C)
+<4>[    1.777618]  dump_stack_lvl+0x40/0x84
+<4>[    1.777627]  dump_stack+0x18/0x24
+<4>[    1.777634]  sysfs_warn_dup+0x68/0x84
+<4>[    1.777643]  sysfs_do_create_link_sd+0x94/0xd8
+<4>[    1.777651]  sysfs_create_link+0x34/0x48
+<4>[    1.777657]  device_add_class_symlinks+0xb4/0x12c
+<4>[    1.777666]  device_add+0x1b4/0x4b0
+<4>[    1.777671]  device_register+0x20/0x30
+<4>[    1.777679]  tty_register_device_attr+0x15c/0x274
+<4>[    1.777689]  tty_port_register_device_attr_serdev+0x84/0xac
+<4>[    1.777697]  serial_core_register_port+0x348/0x724
+<4>[    1.777706]  serial_ctrl_register_port+0x10/0x1c
+<4>[    1.777713]  uart_add_one_port+0x10/0x1c
+<4>[    1.777719]  sprd_probe+0x280/0x320
+<4>[    1.777728]  platform_probe+0x5c/0x9c
+<4>[    1.777737]  really_probe+0x154/0x450
+<4>[    1.777743]  __driver_probe_device+0xcc/0x1b0
+<4>[    1.777752]  driver_probe_device+0x40/0x238
+<4>[    1.777758]  __driver_attach+0xec/0x288
+<4>[    1.777766]  bus_for_each_dev+0xec/0x144
+<4>[    1.777774]  driver_attach+0x24/0x30
+<4>[    1.777783]  bus_add_driver+0x14c/0x2a4
+<4>[    1.777790]  driver_register+0x68/0x100
+<4>[    1.777795]  __platform_driver_register+0x20/0x2c
+<4>[    1.777802]  sprd_platform_driver_init+0x1c/0x28
+<4>[    1.777810]  do_one_initcall+0xfc/0x27c
+<4>[    1.777817]  do_initcall_level+0xa0/0xd4
+<4>[    1.777825]  do_initcalls+0x54/0x9c
+<4>[    1.777830]  do_basic_setup+0x20/0x2c
+<4>[    1.777837]  kernel_init_freeable+0x144/0x31c
+<4>[    1.777843]  kernel_init+0x20/0x258
+<4>[    1.777853]  ret_from_fork+0x10/0x20
+<3>[    1.777911] sprd_serial 200b0000.serial: Cannot register tty device on line 1
+<6>[    1.902007] printk: legacy console [ttynull0] enabled
+<6>[    1.907088] platform 31000000.dpu: Adding to iommu group 0
+<6>[    1.913516] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dsi@31100000/panel@0
+<6>[    1.919310] /soc/dsi@31100000/panel@0: Fixed dependency cycle(s) with /soc/dsi@31100000
+<4>[    1.925880] sprd-generic-panel 31100000.dsi.0: supply power not found, using dummy regulator
+<4>[    1.932539] sprd-dpu-drv 31000000.dpu: no disp_reset syscon, keeping stop handshake
+<6>[    1.938447] sprd-drm-drv display-subsystem: bound 31000000.dpu (ops dpu_component_ops)
+<6>[    1.944298] sprd-drm-drv display-subsystem: bound 31100000.dsi (ops dsi_component_ops)
+<6>[    1.950558] [drm] Initialized sprd 1.0.0 for display-subsystem on minor 0
+<6>[    2.209095] Console: switching to colour frame buffer device 90x100
+<6>[    2.235211] sprd-drm-drv display-subsystem: [drm] fb0: sprddrmfb frame buffer device
+<6>[    2.241017] sprd-generic-panel 31100000.dsi.0: panel lcd_nt36525c_boe_mipi_fhd: 720x1600, 4 lanes, format 0
+<6>[    2.688222] loop: module loaded
+<3>[    2.691745] sprd-spi 20150000.spi: error -ENODEV: request RX DMA channel failed!
+<4>[    2.697284] sprd-spi 20150000.spi: failed to request dma, enter no dma mode, ret = -19
+<6>[    2.704319] sprd-adi 64200000.spi: no hardware spinlock supplied
+<4>[    2.709447] platform sc2730-adc.0.auto: DMA mask not set
+<4>[    2.713943] platform sc2730-bltc.1.auto: DMA mask not set
+<4>[    2.718117] platform sc2730-efuse.2.auto: DMA mask not set
+<4>[    2.722324] platform sc2730-eic.3.auto: DMA mask not set
+<4>[    2.727258] platform sc2730-pd.4.auto: DMA mask not set
+<4>[    2.731800] platform sc2730-rtc.7.auto: DMA mask not set
+<4>[    2.736126] platform sc2730-vibrator.8.auto: DMA mask not set
+<6>[    2.742960] tun: Universal TUN/TAP device driver, 1.6
+<6>[    2.747292] VFIO - User Level meta-driver version: 0.3
+<6>[    2.752095] usbcore: registered new interface driver usb-storage
+<3>[    2.757533] [NVT-ts] nvt_driver_init 2225: start
+<4>[    2.761309] SPI driver NVT-ts has no spi_device_id for novatek,NVT-ts-spi
+<3>[    2.765320] [NVT-ts] nvt_ts_probe 1525: start
+<3>[    2.769077] [NVT-ts] nvt_ts_probe 1574: mode=0, max_speed_hz=9600000
+<3>[    2.772989] [NVT-ts] nvt_parse_dt 1067: novatek,irq-gpio=fffffffffffffffe
+<3>[    2.776831] [NVT-ts] nvt_parse_dt 1074: SWRST_N8_ADDR=0x03F0FE
+<3>[    2.780679] [NVT-ts] nvt_parse_dt 1083: SPI_RD_FAST_ADDR=0x03F310
+<3>[    2.803687] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    2.831705] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    2.859702] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    2.887701] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    2.915704] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    2.938622] [NVT-ts] nvt_ts_probe 1606: try to check from old chip ver trim address
+<3>[    2.949218] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    2.975701] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    3.003696] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    3.031702] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    3.059707] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+<3>[    3.082619] [NVT-ts] nvt_ts_probe 1609: chip is not identified
+<3>[    3.086325] NVT-ts spi0.0: probe with driver NVT-ts failed with error -22
+<3>[    3.090337] [NVT-ts] nvt_driver_init 2234: finished
+<6>[    3.095331] sprd-rtc sc2730-rtc.7.auto: registered as rtc0
+<6>[    3.099282] sprd-rtc sc2730-rtc.7.auto: setting system clock to 2026-11-27T19:47:25 UTC (1795808845)
+<6>[    3.105337] i2c_dev: i2c /dev entries driver
+<6>[    3.118963] device-mapper: uevent: version 1.0.3
+<6>[    3.123120] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+<6>[    3.130905] ufshcd-sprd 20200000.ufs: probe entry (of_id sprd,ums9230-ufs)
+<6>[    3.136086] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+<6>[    3.143742] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vcc-supply regulator, assuming enabled
+<6>[    3.149645] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+<6>[    3.155465] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+<6>[    3.163257] ufshcd-sprd 20200000.ufs: ufs host reset!
+<6>[    3.169973] mmc0: SDHCI controller on 201b0000.mmc [201b0000.mmc] using ADMA 64-bit
+<6>[    3.172923] scsi host0: ufshcd
+<6>[    3.236569] mmc0: new UHS-I speed SDR104 SDIO card at address 8800
+<3>[    3.243901] ufshcd-sprd 20200000.ufs: ufshcd_is_wb_buf_lifetime_available: WB buf lifetime is exhausted 0x0B
+<6>[    3.287740] ufshcd-sprd 20200000.ufs: ufshcd_pltfrm_init() = 0
+<5>[    3.288500] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+<6>[    3.293782] usbcore: registered new interface driver usbhid
+<6>[    3.301191] usbhid: USB HID core driver
+<5>[    3.302234] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+<6>[    3.309717] IPVS: Registered protocols ()
+<5>[    3.313325] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+<6>[    3.314710] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+<5>[    3.322914] scsi 0:0:0:0: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+<6>[    3.326021] IPVS: ipvs loaded.
+<6>[    3.333465] NET: Registered PF_INET6 protocol family
+<5>[    3.333471] sd 0:0:0:0: [sda] 15620096 4096-byte logical blocks: (64.0 GB/59.6 GiB)
+<5>[    3.333554] sd 0:0:0:0: [sda] Write Protect is off
+<5>[    3.333657] scsi 0:0:0:1: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+<5>[    3.335886] scsi 0:0:0:2: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+<5>[    3.337809] sd 0:0:0:1: [sdb] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+<5>[    3.338008] sd 0:0:0:2: [sdc] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+<5>[    3.338096] sd 0:0:0:2: [sdc] Write Protect is off
+<7>[    3.338107] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+<5>[    3.338255] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<6>[    3.338334] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+<6>[    3.338343] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+<6>[    3.339934] Segment Routing with IPv6
+<6>[    3.340001] In-situ OAM (IOAM) with IPv6
+<6>[    3.340148] NET: Registered PF_PACKET protocol family
+<6>[    3.340292] 9pnet: Installing 9P2000 support
+<5>[    3.340450] Key type dns_resolver registered
+<7>[    3.344582] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+<5>[    3.349539] sd 0:0:0:1: [sdb] Write Protect is off
+<5>[    3.356931] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<7>[    3.364234] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+<5>[    3.366252] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<6>[    3.373020] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+<5>[    3.380644] sd 0:0:0:2: [sdc] Attached SCSI disk
+<6>[    3.381158] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+<6>[    3.381172] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+<6>[    3.386337] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+<5>[    3.503795] sd 0:0:0:1: [sdb] Attached SCSI disk
+<6>[    3.519376]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34 sda35 sda36 sda37 sda38 sda39 sda40 sda41 sda42 sda43 sda44 sda45 sda46 sda47 sda48 sda49 sda50 sda51 sda52 sda53 sda54 sda55 sda56 sda57 sda58 sda59 sda60 sda61 sda62 sda63 sda64 sda65 sda66 sda67 sda68
+<5>[    3.567061] sd 0:0:0:0: [sda] Attached SCSI disk
+<6>[    3.841356] registered taskstats version 1
+<5>[    3.845457] Loading compiled-in X.509 certificates
+<6>[    3.858651] Demotion targets for Node 0: null
+<5>[    3.862452] Key type .fscrypt registered
+<5>[    3.866129] Key type fscrypt-provisioning registered
+<6>[    8.190932] platform 3a000000.isp: Adding to iommu group 1
+<6>[    8.197538] sprd-usb2-phy 64570000.phy: usb33: vddusb33 was 0x0
+<6>[    8.201540] sprd-usb2-phy 64570000.phy: usb33: vddusb33 already up
+<6>[    8.205496] sprd-usb2-phy 64570000.phy: usb33: chgr_det was 0x0
+<6>[    8.210501] sprd-usb2-phy 64570000.phy: usb33: chgr_det now 0x1
+<6>[    8.214302] musb-hdrc musb-hdrc.10.auto: peripheral mode: UTMI phy powered + device mode
+<6>[    8.224832] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+<6>[    8.230357] PM: genpd: Disabling unused power domains
+<6>[    8.234405] ALSA device list:
+<6>[    8.236344]   No soundcards found.
+<6>[    8.274092] diag: kernel: drivers initialized
+<6>[    8.278265] Freeing unused kernel memory: 1152K
+<6>[    8.282224] diag: kernel: starting /init
+<6>[    8.285894] Run /init as init process
+<7>[    8.285917]   with arguments:
+<7>[    8.285931]     /init
+<7>[    8.285943]   with environment:
+<7>[    8.285955]     HOME=/
+<7>[    8.285966]     TERM=linux
+<7>[    8.285980]     lcd_id=ID36525
+<7>[    8.285996]     lcd_name=lcd_nt36525c_boe_mipi_fhd
+<7>[    8.286013]     lcd_base=9e000000
+<7>[    8.286028]     lcd_size=1600x720
+<7>[    8.286043]     logo_bpix=24
+<7>[    8.286054]     cit_tp=0x00
+<7>[    8.286065]     sysdump_magic=80001000
+<7>[    8.286081]     sysdump_re_flag=1
+<7>[    8.286095]     modem=shutdown
+<7>[    8.286108]     ltemode=lcsfb
+<7>[    8.286122]     crystal=6
+<7>[    8.286133]     band_id=XT2227-1
+<7>[    8.286145]     buildvariant=user
+<7>[    8.286157]     bootcause=Reboot into normal
+<7>[    8.286173]     sensor_name=ltr569,
+<7>[    8.286187]     tspl=628ms
+<7>[    8.286197]     tsml=130ms
+<7>[    8.286210]     tuboot=4969ms
+<14>[    8.287428] H71-INIT: devtmpfs mounted on /dev
+<14>[    8.291416] H71-INIT: sysfs mounted on /sys
+<14>[    8.295459] H71-INIT: proc mounted on /proc
+<14>[    8.300462] H71-INIT: sysdumpdb is /dev/sda58 (2560 blocks)
+<14>[    8.304769] H71-INIT: hybrid: saver pid 127, handing over to the stock init

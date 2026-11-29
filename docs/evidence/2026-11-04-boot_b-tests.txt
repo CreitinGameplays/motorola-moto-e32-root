@@ -1,0 +1,48 @@
+﻿
+========================================================================
+boot_b test, 2026-11-04 22:22:01
+image : artifacts/kernel-build/boot_kexec_414.img
+        67108864 bytes, sha256 FADE26B8E243CBD2AB7B00315351A91069F928DEC049F8D1D9DE47DFA21645F9
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : fc3ca0efd6414d4f5d24c478b1592ea1ba9386f1476883a0bd8a1b8b1a3844c0
+--- stage one-attempt helper ---
+adb.exe : C:\Users\Creitin\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 2.3 MB/s 
+(1981 bytes in 0.001s)
+At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:149 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Creiti...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : fade26b8e243cbd2ab7b00315351a91069f928dec049f8d1d9de47dfa21645f9
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.909019 s, 70 M/s | fade26b8e243cbd2ab7b00315351a91069f928dec049f8d1d9de47dfa21645f9
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_kexec_414.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 ef 00 |  00 00 00 00 00 00 00 00 00 00 00 00 16 de b9 49 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 22:22:05
+t+   1s  absent
+t+  53s  device
+t+  53s  _b 39.70 260.31
+t+  56s  _b 42.85 276.35
+t+  59s  _b 46.01 292.73
+t+  62s  _b 49.17 304.03
+t+  66s  1 _b 52.32 317.65
+
+VERDICT: RESET  (adb back after 66s)
+  => the device reset and Android returned
+pstore capture  : console-ramoops-0 (2843 bytes) -> C:\Users\Creitin\moto-root-test\artifacts\kernel-build\pstore-20261104-222311\console-ramoops-0
+pstore capture  : dmesg-ramoops-0 (0 bytes) -> C:\Users\Creitin\moto-root-test\artifacts\kernel-build\pstore-20261104-222311\dmesg-ramoops-0
+pstore capture  : pmsg-ramoops-0 (793 bytes) -> C:\Users\Creitin\moto-root-test\artifacts\kernel-build\pstore-20261104-222311\pmsg-ramoops-0
+nonempty pstore record captured: YES
+post-reset state:
+5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 9f 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 53 6d d6 a3

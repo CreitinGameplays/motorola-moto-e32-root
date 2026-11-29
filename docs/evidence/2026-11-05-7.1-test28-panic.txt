@@ -1,0 +1,58 @@
+2026-11-05 - test 28 (panel log console): the first kernel text on the panel,
+and it is a panic dump that solves the "m17 freeze".
+
+Photo: 20261105_160919.jpg (next to this file, user's camera shot, OCR by
+Gemini + human check).  The text area (panel rows 128..1532) held exactly
+one printk: the panic dump below - every line shares the panic timestamp,
+i.e. the whole visible tail is one event; everything printed before it had
+scrolled off through the 39 text rows.
+
+----- extracted text (verbatim) -----
+[    0.002015] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G       M
+7.1.0-rc1-sprd+ #22 PREEMPT
+[    0.002021] Tainted: [M]=MACHINE_CHECK
+[    0.002023] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    0.002027] Call trace:
+[    0.002031]  show_stack+0x18/0x24 (C)
+[    0.002040]  dump_stack_lvl+0x40/0x84
+[    0.002048]  dump_stack+0x18/0x24
+[    0.002054]  vpanic+0x1ec/0x500
+[    0.002060]  vpanic+0x0/0x500
+[    0.002066]  check_panic_on_warn+0x0/0x94
+[    0.002077]  arm64_serror_panic+0x6c/0x78
+[    0.002084]  is_valid_bugaddr+0x0/0xc
+[    0.002091]  el1h_64_error_handler+0x3c/0x5c
+[    0.002097]  el1h_64_error+0x6c/0x70
+[    0.002104]  local_daif_inherit+0x10/0x14 (P)
+[    0.002112]  el1h_64_error_handler+0x59/0xfc
+[    0.002118]  el1h_64_sync+0x6c/0x70
+[    0.002124]  hawaii_wdt_arm+0xb4/0x140 (P)
+[    0.002131]  kernel_init_freeable+0x33/0x310
+[    0.002141]  kernel_init+0x20/0x22c
+[    0.002150]  ret_from_fork+0x10/0x20
+[    0.093500] ---[ end Kernel panic - not syncing: Asynchronous SError Interrupt ]---
+----- end -----
+
+Reading:
+- "17 dashes" = milestones m0..m16 (m16 = console_init) - the count was
+  misread as "milestone 17 done"; the death is the FIRST statement of
+  kernel_init_freeable(): hawaii_wdt_arm(hawaii_wdt_timeout), the only
+  call site of the AON WDT arm.
+- Nested exception visible in the trace: an el1h_64_sync entry frame sits
+  under the el1h_64_error frames - the aborting access took a synchronous
+  external abort and the SError arrived during entry.
+- Disassembly (vmlinux): hawaii_wdt_arm @ ffffffc08001b818; +0xb4 =
+  ffffffc08001b8cc = ldr w9,[x9] with x9 = wdt_base + 0x10 - the RTC-sync
+  poll read inside the inlined hawaii_wdt_load wait loop.  Earlier
+  UNLOCK/LOAD writes succeeded (buffered by the bus bridge).
+- Root cause: the WDT's two aonapb_gate clocks are OFF in early boot
+  (apcpu-wdg-eb @0x64000000+0x8 BIT30, ac-wdg-rtc-eb @+0x18 BIT8; SC set
+  register = reg+0x1000).  The "bootloader leaves the clock running"
+  assumption came from the 4.14 arm_wdt module, loaded from Android with
+  all clocks up - never valid early.
+- Consequence: the 150 s software deadline path (hawaii_hb_fn ->
+  hawaii_wdt_arm(3)) hit the same abort in every test - no 7.1 test ever
+  self-recovered; every freeze needed the manual BROM drill.
+
+Fix: test 29 (hawaii_wdt_clk_on + per-feed gate re-assert + panic notifier
+safety net + status-grid outline removed).  docs/23 section 11.

@@ -403,3 +403,16 @@ directories of that name, and duplicating the plain `tags` rule made
 `tools/testing/selftests/arm64/tags/` appear ignored (verified with
 `git ls-files -i -c --exclude-standard`: back to the single
 pre-existing upstream case, `Documentation/.renames.txt`).
+
+## 2026-11-22: Motorola's own newer trees (a middle option)
+
+Before jumping to the 7.x community fork, note that Motorola kept publishing
+newer SPRD branches in the **same** `kernel-sprd` repo. The Android 13 branch
+`android-13-release-tlb33` is **Linux 5.4.210** for the Moto E13 (`sabahlite`,
+same UMS9230/qogirl6) and still carries our complete SoC/board DTS family plus
+all vendor drivers and the full Mali DDK source. Measured live-DT coverage is
+144/183 strings (vs 183/183 on 4.14 and 139/183 on the 5.15 G04s/GKI branch),
+with every boot-critical binding present. The Moto G04s kernel also exists
+(`android-14-release-ulas34.89-208-3`, 5.15.178 GKI, board `lion`, issue #15)
+but needs a genuine DT/GKI port. Full comparison, numbers and repro commands:
+[docs/27](27-motorola-newer-sprd-kernels.md).

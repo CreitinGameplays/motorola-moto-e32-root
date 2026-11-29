@@ -1,0 +1,195 @@
+﻿
+========================================================================
+boot_b test, 2026-11-07 08:54:04
+image : D:/moto-root-test/artifacts/testimages/boot_71_test61.img
+        67108864 bytes, sha256 EE5B6B148288E5ADF358833305F57A3585FBE8C0BAC909A38B8A1C36561C6773
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : 46519e13b79cf532880f6ee080cc69b3859ea32195c393dda7a9742170c23a87
+--- stage one-attempt helper ---
+adb.exe : D:\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 0.1 MB/s (1981 bytes in 
+0.014s)
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:155 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\moto-root-te...ytes in 0.014s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : ee5b6b148288e5adf358833305f57a3585fbe8c0bac909a38b8a1c36561c6773
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.576466 s, 111 M/s | ee5b6b148288e5adf358833305f57a3585fbe8c0bac909a38b8a1c36561c6773
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test61.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 ef 00 |  00 00 00 00 00 00 00 00 00 00 00 00 16 de b9 49 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 08:54:08
+t+   1s  absent
+
+VERDICT: HANG  (adb back after 900s)
+  => no adb and no reset observed; the watchdog may not have armed or fired
+     recover with a power cycle (slot b's try is spent, the SPL takes slot a
+     and the rescue restores Android), or brom_set_slot.ps1 -Slot a -ConfirmWrite
+post-reset state:
+Magisk root unavailable after reset; rescue may have restored stock boot_b.
+
+========================================================================
+boot_b test, 2026-11-07 10:10:43
+image : artifacts/testimages/boot_71_test62.img
+        67108864 bytes, sha256 747595CE40E559A83C7610389D91622E4770AFA07C2C1FC3389EF32201372749
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : 46519e13b79cf532880f6ee080cc69b3859ea32195c393dda7a9742170c23a87
+--- stage one-attempt helper ---
+adb.exe : D:\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 3.4 MB/s (1981 bytes in 
+0.001s)
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:155 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\moto-root-te...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : 747595ce40e559a83c7610389d91622e4770afa07c2c1fc3389ef32201372749
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.881034 s, 73 M/s | 747595ce40e559a83c7610389d91622e4770afa07c2c1fc3389ef32201372749
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test62.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 ef 00 |  00 00 00 00 00 00 00 00 00 00 00 00 16 de b9 49 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 10:10:47
+t+   3s  absent
+
+VERDICT: HANG  (adb back after 901s)
+  => no adb and no reset observed; the watchdog may not have armed or fired
+     recover with a power cycle (slot b's try is spent, the SPL takes slot a
+     and the rescue restores Android), or brom_set_slot.ps1 -Slot a -ConfirmWrite
+post-reset state:
+Magisk root unavailable after reset; rescue may have restored stock boot_b.
+
+========================================================================
+boot_b test, 2026-11-07 11:57:35
+image : artifacts/testimages/boot_71_test63.img
+        67108864 bytes, sha256 4CB93522FEF78A78552B17A95D1320B7E8B68442C403CCE6470E8CFBF92FEE83
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : 46519e13b79cf532880f6ee080cc69b3859ea32195c393dda7a9742170c23a87
+--- stage one-attempt helper ---
+adb.exe : D:\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 2.9 MB/s (1981 bytes in 
+0.001s)
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:155 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\moto-root-te...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : 4cb93522fef78a78552b17a95d1320b7e8b68442c403cce6470e8cfbf92fee83
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 1.136852 s, 56 M/s | 4cb93522fef78a78552b17a95d1320b7e8b68442c403cce6470e8cfbf92fee83
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test63.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 ef 00 |  00 00 00 00 00 00 00 00 00 00 00 00 16 de b9 49 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 11:57:39
+t+   3s  absent
+
+VERDICT: HANG  (adb back after 901s)
+  => no adb and no reset observed; the watchdog may not have armed or fired
+     recover with a power cycle (slot b's try is spent, the SPL takes slot a
+     and the rescue restores Android), or brom_set_slot.ps1 -Slot a -ConfirmWrite
+post-reset state:
+Magisk root unavailable after reset; rescue may have restored stock boot_b.
+
+========================================================================
+boot_b test, 2026-11-07 13:04:32
+image : artifacts/testimages/boot_71_test64.img
+        67108864 bytes, sha256 F6CDA71EAEA6398A7D323C7073412FB3B7220B5B2FDDC4C1EF2DC3C4B778E6B6
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : 46519e13b79cf532880f6ee080cc69b3859ea32195c393dda7a9742170c23a87
+--- stage one-attempt helper ---
+adb.exe : D:\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 2.2 MB/s (1981 bytes in 
+0.001s)
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:155 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\moto-root-te...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : f6cda71eaea6398a7d323c7073412fb3b7220b5b2fddc4c1ef2dc3c4b778e6b6
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 1.544303 s, 41 M/s | f6cda71eaea6398a7d323c7073412fb3b7220b5b2fddc4c1ef2dc3c4b778e6b6
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test64.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 ef 00 |  00 00 00 00 00 00 00 00 00 00 00 00 16 de b9 49 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 13:04:37
+t+   3s  absent
+
+VERDICT: HANG  (adb back after 901s)
+  => no adb and no reset observed; the watchdog may not have armed or fired
+     recover with a power cycle (slot b's try is spent, the SPL takes slot a
+     and the rescue restores Android), or brom_set_slot.ps1 -Slot a -ConfirmWrite
+post-reset state:
+Magisk root unavailable after reset; rescue may have restored stock boot_b.
+
+========================================================================
+boot_b test, 2026-11-07 13:43:00
+image : artifacts/testimages/boot_71_test64.img
+        67108864 bytes, sha256 F6CDA71EAEA6398A7D323C7073412FB3B7220B5B2FDDC4C1EF2DC3C4B778E6B6
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : 46519e13b79cf532880f6ee080cc69b3859ea32195c393dda7a9742170c23a87
+--- stage one-attempt helper ---
+adb.exe : D:\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 3.4 MB/s (1981 bytes in 
+0.001s)
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:155 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\moto-root-te...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : f6cda71eaea6398a7d323c7073412fb3b7220b5b2fddc4c1ef2dc3c4b778e6b6
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.964242 s, 66 M/s | f6cda71eaea6398a7d323c7073412fb3b7220b5b2fddc4c1ef2dc3c4b778e6b6
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test64.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 ef 00 |  00 00 00 00 00 00 00 00 00 00 00 00 16 de b9 49 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 13:43:04
+t+   4s  absent
+
+VERDICT: HANG  (adb back after 901s)
+  => no adb and no reset observed; the watchdog may not have armed or fired
+     recover with a power cycle (slot b's try is spent, the SPL takes slot a
+     and the rescue restores Android), or brom_set_slot.ps1 -Slot a -ConfirmWrite
+post-reset state:
+Magisk root unavailable after reset; rescue may have restored stock boot_b.

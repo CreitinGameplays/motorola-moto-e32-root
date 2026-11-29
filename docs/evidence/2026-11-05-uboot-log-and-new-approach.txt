@@ -1,0 +1,253 @@
+# 2026-11-05 - the bootloader's own log explains everything, and a new loop
+
+Status: the phone is back on stock/4.14 (`_b`), adb up.  This note records a
+set of findings made *after* test 8 failed (no auto-reset, no adb, BROM
+again), plus the plan change that follows from them.
+
+## 1. There is a fourth evidence channel we never used: `uboot_log`
+
+Partitions on this device (UFS, SCSI disks `sda*`):
+
+    uboot_log    sda11   4 MiB   bootloader log, survives everything
+    sysdumpdb    sda58  10 MiB   Unisoc minidump/full-dump database
+    miscdata     sda2    1 MiB
+    misc         sda4    1 MiB
+
+The bootloader appends its log to `uboot_log` (and it is *not* touched by our
+BROM recoveries).  Read it from a rooted boot:
+
+    adb exec-out "su -c 'cat /dev/block/by-name/uboot_log'" > uboot_log.bin
+    tr -d '\0' < uboot_log.bin | strings -n 4 > uboot_log.txt
+
+`strings` + the per-boot `U-Boot 2015.07-...QOGIRL6` banner separates the
+boots.  Timestamps are `[milliseconds]`.
+
+### What it showed
+
+* `Watch Dog Trace: WDG_TimerStop` is printed at every kernel handoff, i.e.
+  **the bootloader explicitly stops the AP watchdog before jumping to the
+  kernel**.  That is the real reason the AON arm in tests 5 and 7 never
+  fired - the block is not just unclocked, it is deliberately stopped, and
+  the PMIC watchdog is disarmed because stock bootargs carry
+  `androidboot.wdten=0` (see the live DT below).
+
+* The vendor's own reset-on-panic works: several recorded boots have
+  `check_reboot_mode: get raw rst_mode is 80` and
+  `sprd_dump: reset_mode: (c)-(kernel_crash)`.  0x80 is
+  `HWRST_STATUS_PANIC`, written by `sprd_adi_restart_handler()` in
+  `drivers/spi/spi-sprd-adi.c`.  So the ADI/SC2730 PMIC soft reset *does*
+  reset this board - our 7.1 test-8 port of it simply never ran.
+
+* The reason the phone sometimes "went down to BROM by itself":
+
+        Error!do_selcet_ab(): Android boot failed, error -22.
+        Watch Dog Trace: WDG_TimerStop
+        do_download:enter
+
+  `-22` is the RPMB/`ab_slot_flag` read failing
+  (`sprd_get_all_imgversion: ab_slot_flag is -22` appears in the same
+  sessions).  When that happens the bootloader does not try the other slot,
+  it enters download mode.  Nothing is wrong with the kernel image itself.
+
+* `musb-hdrc: peripheral reset irq lost!` in the bootloader's own log when it
+  tries to bring up USB in fastboot mode - the same message the 4.14 kernel
+  logs.  USB on this board is fragile even for the bootloader.
+
+* The "+1 minute auto reboot on a hang" the user remembered from 4.14 is
+  `drivers/soc/sprd/debug/native_hang_monitor/native_hang_monitor.c`
+  (`CONFIG_SPRD_NATIVE_HANG_MONITOR=y`): an **AP-side kthread**
+  (`native_hang_detect`) counts down and calls
+  `panic("Native hang monitor trigger")`; the panic then goes through the
+  ADI restart handler.  It cannot survive `kexec` (it is a kernel thread),
+  and it does not exist in mainline.
+
+## 2. The live (runtime) DT - dumped from the running phone
+
+    adb exec-out "su -c 'cat /sys/firmware/fdt'" > fdt_live.dtb
+    dtc -I dtb -O dts fdt_live.dtb > fdt_live.dts
+
+`/chosen/bootargs` (stock) contains, among others:
+
+    console=null ... lcd_base=9e000000 lcd_size=1600x720
+    androidboot.ddrsize=4096M
+    androidboot.wdten=0
+    androidboot.usbmux=0x0
+    androidboot.boot_devices=soc/soc:ap-apb/20200000.ufs
+    androidboot.verifiedbootstate=orange androidboot.flash.locked=0
+    sysdump_magic=80001000 sysdump_re_flag=1
+
+and `/chosen/stdout-path = "serial1:115200n8"`.
+
+Note `usbmux=0x0`: the USB-C pads are muxed to USB (not UART) in normal
+boots, and `wdten=0` disarms the PMIC watchdog.
+
+### Storage is UFS, and mainline's driver does not match the DT
+
+The DT node is
+
+    ufs@20200000 {
+        compatible = "sprd,ufshc";
+        ...
+
+while `drivers/ufs/host/ufs-sprd.c` in the 7.1 tree matches only
+
+    { .compatible = "sprd,ums9230-ufs", ... }
+    { .compatible = "sprd,ums9620-ufs", ... }
+
+So on our 7.1 boots **the UFS host never probes: there is no block device at
+all**.  Android init cannot mount /system, /data, nothing.  This is a very
+strong candidate for the "hang in init/userspace" (and it means any
+log-to-disk scheme is impossible until UFS is ported).  It also explains why
+`pstore` is the only viable persistent log: it lives in RAM.
+
+### The UART is usable for a console
+
+    serial@0x200a0000 {
+        compatible = "sprd,ums9230-uart", "sprd,sc9836-uart";
+
+Mainline `sprd_serial.c` matches the second compatible and has
+`OF_EARLYCON_DECLARE(sprd_serial, "sprd,sc9836-uart", ...)`, so
+`earlycon` + `console=ttyS0` bind on this DT (nobody can read the pads
+without a UART adapter, but the console registration alone is enough to make
+the *pstore* console backend capture the log - see below).
+
+## 3. pstore is the log channel, and it does not need a UART
+
+`fs/pstore/platform.c: pstore_register_console()` registers its own console
+with
+
+    pstore_console.flags = CON_PRINTBUFFER | CON_ENABLED | CON_ANYTIME;
+
+as soon as a backend probes.  So once `ramoops` (DT node
+`ramoops@fff80000`, 256 KiB at the top of DRAM) probes, **all printk output
+is written into the ramoops console zone** with no UART, no userspace and no
+USB involved.
+
+`ramoops_pstore_read()` serves records from `persistent_ram_old_size()`,
+i.e. from the snapshot `persistent_ram_save_old()` takes at probe time.  So
+on the *next* boot, `/sys/fs/pstore/console-ramoops-0` contains the
+**previous** boot's console log.  The vendor log we found on the phone after
+the last recovery (ending in `reboot: Restarting system with command
+'shell'`) proves the mechanism end to end, and it survived a BROM recovery.
+
+That means: make 7.1's `ramoops` probe, and a hung 7.1 boot leaves its own
+dmesg in DRAM, readable from the next Android boot.  No panel, no BROM.
+
+## 4. Plan change: iterate with `kexec`, not with the boot slot
+
+Every test so far cost a `boot_b` flash, a one-attempt arming, a bootloader
+AVB decision and, on failure, a BROM recovery - and produced no log.
+
+`kexec` removes all of that.  Boot the proven 4.14 (slot `_b`, which stays
+untouched), then from a root shell:
+
+    kexec -l Image71 --dtb=hawaii_live.dtb --command-line="..."
+    kexec -e
+
+* the boot slot and its verification state are never touched, so a failed
+  test cannot brick anything;
+* a hang costs a **power cycle** (hold POWER); the next boot is the same
+  4.14 which then shows the dead 7.1 kernel's console log in
+  `/sys/fs/pstore/console-ramoops-0`;
+* the DT passed to the test kernel comes from userspace, so **DT
+  experiments (USB compatibles, phy nodes, pinmux, ramoops sizes) no longer
+  need a flash either** - edit the .dts, `dtc -I dts -O dtb`, `kexec -l`.
+
+### First measured limitation: a power-off wipes DRAM (so pstore needs a
+### *warm* reset)
+
+pstore/ramoops lives in ordinary DRAM (`0xfff80000`, 256 KiB), so the log
+only exists until power is removed.  Measured on the device (2026-11-05):
+
+    23:58  echo "<0>PSTORE-SURVIVAL-MARKER-1793840542" > /dev/kmsg
+    00:03  hold POWER -> full power-off -> POWER -> boot
+    00:05  /sys/fs/pstore is EMPTY
+
+The backend itself is healthy on the new boot:
+
+    pstore: using zlib compression
+    console [pstore-1] enabled
+    pstore: Registered ramoops as persistent store backend
+    ramoops: attached 0x40000@0xfff80000, ecc: 0/0
+
+so the ramoops probe ran and simply found no valid persistent-RAM
+signature: the DRAM contents were gone.  The vendor log we read earlier
+survived only because the boot after it was a *warm* reboot (`adb reboot
+shell`, which goes SPL -> U-Boot -> kernel without cutting DRAM power).
+
+Consequence for the test loop: a hung 7.1 followed by "hold POWER" loses
+the log.  **The test kernel has to reset itself** (warm) for the log to be
+readable - that is now the critical piece of the kexec plan, and the
+reason for the reset work below.
+
+## 5. Making the 7.1 test kernel warm-reset itself
+
+The vendor kernel resets on panic through
+`drivers/spi/spi-sprd-adi.c: sprd_adi_restart_handler()`, which writes the
+SC2730 PMIC over ADI:
+
+    RST_STATUS   0x1bac  <- (val & ~0xf0) | HWRST_STATUS_NORMAL (0x40)
+    SWRST_CTRL0  0x1bf8  <- | BIT(4)  (REG_RST_EN)
+    SOFT_RST_HW  0x1824  <- | BIT(0)  (REG_SOFT_RST)
+
+and the bootloader log proves it works: boots with `raw rst_mode 0x80`
+show `sprd_dump: reset_mode (c)-(kernel_crash)`, i.e. a *warm* reset.
+
+Test 8 ported exactly that sequence to 7.1 (`sprd_adi_restart_sharkl5`,
+new `sprd,qogirl6-adi`/`sprd,sharkl5-adi` entries in the match table), but
+it never fired.  Why is now visible in the device trees:
+
+* the live mainline `ums9230.dtsi` has `adi_bus: spi@64200000` with
+  `compatible = "sprd,ums9230-adi", "sprd,ums512-adi"`, and `ums512_data`
+  has **no `->restart` callback**;
+* `of_match_device()` walks the *driver's* match table (sc9860, sc9863,
+  ums512, qogirl6, sharkl5), so as long as the node keeps
+  `"sprd,ums512-adi"` the driver binds the variant without the reset.
+
+Fix in our board DTS:
+
+    &adi_bus {
+        compatible = "sprd,qogirl6-adi", "sprd,ums9230-adi";
+    };
+
+The other half is the boot watchdog in `init/main.c` (`HAWAII-BOOTWDT`).
+It was a fixed countdown started at the beginning of
+`kernel_init_freeable()` that fired even on a healthy boot and gave
+userspace no window of its own.  It is now a *deadline* that is bumped
+when `/init` is about to be exec'd:
+
+    hawaii_boot_progress("initcalls");   /* before do_basic_setup() */
+    hawaii_boot_progress("init exec");   /* just before run_init_process */
+
+so a hang in an initcall and a hang in Android init both end in
+`do_kernel_restart(NULL)` -> ADI -> warm reset.  Tunables:
+`hawaii.selfreset=<s>` (0 = off) and `hawaii.wdt=<s>` (AON FIQ watchdog,
+still off by default because it never fired in tests 5/7).
+
+What is needed:
+
+1. `CONFIG_KEXEC=y` in the 4.14 kernel (`build.sh` now enables it; the
+   stock config had `# CONFIG_KEXEC is not set`).  Note: enabling KEXEC
+   selects `CRASH_CORE`, which is a duplicate-symbol conflict with the
+   vendor's copy `drivers/soc/sprd/debug/sysdump/sprd_vmcoreinfo.c`; that
+   file is now skipped when `CONFIG_CRASH_CORE=y`, and `vmcoreinfo_data`/
+   `vmcoreinfo_size` are non-static in `kernel/crash_core.c` because the
+   vendor minidump saves them.
+2. A static aarch64 `kexec` binary.  Built with the cross toolchain from
+   kexec-tools 2.0.28 (`--without-xen --without-lzma --without-zlib
+   LDFLAGS=-static`), stripped 860 KiB, verified to run on the phone
+   (`kexec-tools 2.0.28`).  A static glibc binary works fine on Android.
+3. The live DT (`/sys/firmware/fdt`) with `/chosen/bootargs` replaced and
+   `linux,initrd-*` removed (we pass no ramdisk).
+
+One flash is still required, for the 4.14 image with `CONFIG_KEXEC=y`; after
+that, tests are flash-free.
+
+### Optional: automatic recovery instead of a power cycle
+
+`androidboot.wdten=e551` (the magic the vendor `sprd_pmic_wdt` driver looks
+for in `/chosen/bootargs`) makes the 4.14 kernel send `"watchdog on"` to the
+PM co-processor over SIPC 40 s after boot.  If that PMIC watchdog resets an
+unfed AP, a hung kexec'd kernel would recover by itself with DRAM intact
+(warm reset), giving a fully automatic test loop.  Untested; the same cmdline
+is a cheap experiment in the same flash as the kexec kernel.

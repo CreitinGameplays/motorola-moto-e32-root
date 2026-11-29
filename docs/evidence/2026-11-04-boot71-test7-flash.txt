@@ -1,0 +1,78 @@
+﻿
+========================================================================
+boot_b test, 2026-11-04 20:38:52
+image : artifacts\kernel-build\boot_71_test7.img
+        67108864 bytes, sha256 88DF4832FC992F095D038ABB19BA27BBB91DCD3E78C3168CF0887F59B0FEADEA
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : fc3ca0efd6414d4f5d24c478b1592ea1ba9386f1476883a0bd8a1b8b1a3844c0
+--- stage one-attempt helper ---
+adb.exe : C:\Users\Creitin\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 3.5 MB/s 
+(1981 bytes in 0.001s)
+At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:149 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Creiti...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : 88df4832fc992f095d038abb19ba27bbb91dcd3e78c3168cf0887f59b0feadea
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.895435 s, 71 M/s | 88df4832fc992f095d038abb19ba27bbb91dcd3e78c3168cf0887f59b0feadea
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test7.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 9f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 53 6d d6 a3 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 20:38:56
+
+skip-wait : image written, slot b has one attempt, reboot issued
+            not waiting: this is for images that boot to adb but never
+            reach boot_completed (e.g. a kernel without mali, where
+            surfaceflinger cannot start). Attach as soon as adb answers.
+
+=== TEST 7 RESULT + ROOT CAUSE OF ALL FAILED SELF-RECOVERIES (2026-11-05) ===
+
+Test 7 (4.14-exact AON watchdog register arm, no clocks, IRQ_LOAD=0,
+INT_EN clear): still NO reset after > 3 min at the hang.  BROM again.
+
+Search of past sessions (history_search) and the vendor tree found the
+truth chain:
+* 2026-10-30 session "Full kernel source extraction from device":
+  androidboot.wdten=0 - the watchdog is DISABLED at boot on this device;
+  /sys/class/watchdog is empty on stock, and the stock sprd_pmic_wdt
+  driver sends "watchdog rstoff" (disarm) to the PM co-processor over
+  SIPC unless androidboot.wdten=e551.  The AON wdt registers at
+  0x644e0000 are not the reset primitive here - which is why arms in
+  tests 5 and 7 (exact vendor sequences) never fired.
+* The 4.14 diag branch had already learned this: commit 6902a08
+  "diag: replace AON arm with PSCI SYSTEM_RESET stage probe" - and PSCI
+  does not work either (test 3: timer fired, nothing happened).
+* The VENDOR kernel reboots through drivers/spi/spi-sprd-adi.c:
+  sprd_adi_restart_handler() records the reboot mode in the SC2730 PMIC
+  reset-status register (RST_STATUS 0x1bac, HWRST_STATUS_NORMAL 0x40,
+  ~HWRST_STATUS_WATCHDOG 0xf0), then sets SWRST_CTRL0 (0x1bf8) bit 4
+  (REG_RST_EN) and SOFT_RST_HW (0x1824) bit 0 (REG_SOFT_RST): the PMIC
+  resets the board.  That is what adb reboot does daily.
+* Why our 7.1 kernel never reset: mainline machine_restart() calls
+  do_kernel_restart() (the restart-handler chain) - and the chain was
+  EMPTY, because the fork's sprd-adi driver match table lacks the vendor
+  DTB compatibles ("sprd,qogirl6-adi" / "sprd,sharkl5-adi"; the vendor
+  kernel binds sharkl5_data - 15-bit ADI, SC2730 PMIC).  arm_pm_restart
+  does not exist in mainline, PSCI does not implement SYSTEM_RESET, so
+  emergency_restart() and panic=20 both spun in "Reboot failed".
+
+=== TEST 8 (boot_71_test8.img) ===
+
+drivers/spi/spi-sprd-adi.c: add sharkl5_data (15-bit slave offset like
+ums512) + sprd_adi_restart_sharkl5() (the vendor SC2730 sequence above)
++ match entries for "sprd,qogirl6-adi" and "sprd,sharkl5-adi".
+The boot-watchdog timer now calls do_kernel_restart(NULL) first (the
+handler chain), emergency_restart() as backup.  Expected: a hung boot
+warm-resets at ~153 s via the PMIC, the bootloader slot fallback boots
+the stock image, adb returns by itself, and the 7.1 kernel's log waits
+in /sys/fs/pstore/console-ramoops-0 on the stock boot.  No BROM.

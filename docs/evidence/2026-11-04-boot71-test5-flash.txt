@@ -1,0 +1,56 @@
+﻿
+========================================================================
+boot_b test, 2026-11-04 19:48:17
+image : artifacts\kernel-build\boot_71_test5.img
+        67108864 bytes, sha256 0C335356E33F69A37679A2524CE8CFE60F9CBFA54C1BD2C41A0F4AAF5FA2349B
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : fc3ca0efd6414d4f5d24c478b1592ea1ba9386f1476883a0bd8a1b8b1a3844c0
+--- stage one-attempt helper ---
+adb.exe : C:\Users\Creitin\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 3.2 MB/s 
+(1981 bytes in 0.001s)
+At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:144 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Creiti...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : 0c335356e33f69a37679a2524ce8cfe60f9cbfa54c1bd2c41a0f4aaf5fa2349b
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:80 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.950094 s, 67 M/s | 0c335356e33f69a37679a2524ce8cfe60f9cbfa54c1bd2c41a0f4aaf5fa2349b
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test5.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 9f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 53 6d d6 a3 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 19:48:21
+
+skip-wait : image written, slot b has one attempt, reboot issued
+            not waiting: this is for images that boot to adb but never
+            reach boot_completed (e.g. a kernel without mali, where
+            surfaceflinger cannot start). Attach as soon as adb answers.
+
+=== RESULT OF TEST 5 (user observation, 2026-11-04) ===
+
+Bar still full/white (kernel fully up) but the panel is NOT a usable
+instrument: the lines render with artifacts and the status squares never
+appeared.  The AON-watchdog self-reset did NOT fire (user waited >3 min
+before BROM).  capture_ttygs.py: no 0525:a4a7 within 900 s.
+
+Interpretation: CONFIG_DRM_SPRD=y likely binds the vendor DPU node at
+device-initcall time and fights the bootloader scanout (panel artifacts,
+squares painted after that invisible).  The watchdog failure is
+undiagnosable blind (clk arm? register sequence? both).  See the plan
+change in docs/21: cold-boot test 6 with DRM off.
+
+=== TEST 6 (boot_71_test6.img) ===
+DRM_SPRD=n, SERIAL_SPRD_CONSOLE=y, otherwise test-5 code (status hooks,
+AON watchdog, g_serial + console=ttyGS0, panic=20).  Flashed with the
+new run_boot_b_test.ps1 -ColdBoot (power-off instead of reboot) so the
+test kernel is the first boot after a full power cycle - clearing any
+BROM/FDL USB state (fork issue #20: FDL sessions break USB).

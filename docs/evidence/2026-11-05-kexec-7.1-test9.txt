@@ -1,0 +1,324 @@
+pstore at collection time (this boot's view of the previous boot):
+
+
+===== /proc/cmdline =====
+ console=null loop.max_part=7 loglevel=1 init=/init root=/dev/ram0 rw printk.devkmsg=on swiotlb=1 androidboot.hardware=ums9230_4h10 androidboot.dtbo_idx=0 lcd_id=ID36525 lcd_name=lcd_nt36525c_boe_mipi_fhd lcd_base=9e000000 lcd_size=1600x720 logo_bpix=24 cit_tp=0x00 androidboot.ddrsize=4096M androidboot.ddrsize.range=[4096,5120) androidboot.lwfq.type=1 androidboot.auto.efuse=T606 androidboot.auto.chipid=UMS9230-AB  sysdump_magic=80001000 sysdump_re_flag=1  androidboot.wdten=0  androidboot.usbmux=0x0 modem=shutdown ltemode=lcsfb rfboard.id=0 rfhw.id=32816 crystal=6 32k.less=1 marlin.clktype=1 androidboot.pmic.chipid=2730  androidboot.verifiedbootstate=orange androidboot.flash.locked=0  androidboot.serialno=ZF523X9NXW  androidboot.carrier=retbr_brmanaus  androidboot.securefuse=true  androidboot.psn=ZF523X9NXW  androidboot.bootloader=ums9230_4h10_Natv_nv-0bc803f-20220927141356-20240220112928  band_id=XT2227-1 buildvariant=user androidboot.vbmeta.device=PARTUUID=1.0 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=45696 androidboot.vbmeta.digest=a9ed5fef1caa295497b7039cc93f0171fd5f471902431175122d5338609ff5d3 androidboot.vbmeta.invalidate_on_error=yes androidboot.veritymode=enforcing androidboot.slot_suffix=_b androidboot.force_normal_boot=1 androidboot.boot_devices=soc/soc:ap-apb/20200000.ufs bootcause="7s reset" sensor_name=ltr569, tspl=652ms tsml=131ms tuboot=5680ms 
+
+===== uptime =====
+86.99 479.74
+
+===== bootloader log summary =====
+file C:\Users\Creitin\AppData\Local\Temp\tmpnb2az7vd\uboot_log.bin  4194304 bytes  32 blocks
+
+blk  slot  ab_flag  rpmb_blk  a0      avbOK   vboot  last line
+0    _b    1        65532     0x0     YES     148    bootup init log success on 3013 times
+2    _b    1        65532     0x0     YES     148    bootup init log success on 3013 times
+4    _b    1        65532     0x0     YES     148    bootup init log success on 3013 times
+6    _b    1        65532     0x0     YES     148    bootup init log success on 3013 times
+8    _b    -22      65532     0x0     YES     148    bootup init log success on 3031 times
+10   _b    1        65532     0x0     YES     148    bootup init log success on 3070 times
+12   _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+14   _b    1        65532     0x0     YES     148    bootup init log success on 3072 times
+16   _b    -22      65532     0x0     YES     148    bootup init log success on 3069 times
+18   _b    1        65532     0x0     YES     148    bootup init log success on 3070 times
+20   _b    1        65532     0x0     YES     148    bootup init log success on 3071 times
+22   _b    1        65532     0x0     YES     148    bootup init log success on 3068 times
+24   _b    1        65532     0x0     YES     148    bootup init log success on 3035 times
+26   _b    -        -         0x0     -       0      bootup init log success on 2986 times
+28   -     -        -         0x0     -       0      bootup init log success on 3060 times
+30   -     -        -         0x0     -       0      bootup init log success on 3064 times
+
+=== every secure-world / AVB verdict line, in order ===
+--- block 0 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 2 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 4 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 6 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 8 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 10 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 12 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 14 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 16 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 18 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 20 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 22 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 24 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+   avb_slot_verify.c:1411: DEBUG: avb_slot_verify() out_data is NULL
+   avb_slot_verify.c:1447: DEBUG: avb_slot_verify() alloc slot_data success!
+   avb_slot_verify.c:1471: DEBUG: avb_slot_verify() start load and verify vbmeta image
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   allow_verification_error is 1
+   avb_slot_verify.c:1591: DEBUG: avb_slot_verify() save slot_data to *out_data
+   avb_slot_verify.c:1609: DEBUG: avb_slot_verify() avb slot verify OK!
+--- block 26 ---
+   pmic_misc_init:0x3a0=0x0
+   ANDROID: Booting slot_b
+--- block 28 ---
+   pmic_misc_init:0x3a0=0x0
+--- block 30 ---
+   pmic_misc_init:0x3a0=0x0

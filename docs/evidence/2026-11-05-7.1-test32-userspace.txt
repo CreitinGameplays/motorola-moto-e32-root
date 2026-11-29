@@ -1,0 +1,63 @@
+2026-11-05 - test 32 (clk_disable_unused skipped): **THE 7.1 BOOTED TO
+USERSPACE.**  The full kernel boot completed - every initcall level, all
+driver probes - and the logsave ramfs ran as PID 1.  Photos:
+2026-11-05-7.1-test32-init{,2}.jpg (next to this file).
+
+----- extracted text (tail, photo 2) -----
+[    1.952933] Run /init as init process
+[    1.952938] with arguments:
+[    1.952943]   /init
+[    1.952948] with environment:
+[    1.952952]   HOME=/
+[    1.952955]   TERM=linux
+[    1.952958]   lcd_id=ID363525
+[    1.952962]   lcd_name=lcd_nt36352c
+[    1.952965]   lcd_base=0x9e000000
+[    1.952968]   lcd_size=1600x720
+[    1.952971]   logo_bpix=24
+[    1.952974]   cit_tp=0x00
+[    1.952978]   sysdump_magic=0x8000100
+[    1.952981]   sysdump_re_flag=1
+[    1.952984]   modem=shutdown
+[    1.952987]   ltemode=lcsfb
+[    1.952989]   crystal=6
+[    1.952992]   band_id=XT2227-1
+[    1.952996]   buildvariant=user
+[    1.952999]   bootcause=Reboot
+[    9.543003]   sensor_name=ltr569,
+[    9.542051] H71-INIT: logsave up (pid 1, waiting 8 s)
+[    9.543006]   tspl=626ms
+[    9.543009]   tsm1=130ms
+[    9.543012]   tuboot=5695ms
+[    9.543621] H71-INIT: detecting the kernel ring
+[    9.954400] H71-INIT: sysdumpdb not found
+[    9.954416] H71-INIT: ring not saved to flash
+[    9.954161] H71-INIT: rebooting into the rescue path
+----- end -----
+
+Reading:
+1. "Run /init as init process" at 1.95 s - the 7.1 kernel boots
+   COMPLETELY.  The environment list is the LK's bootargs - note
+   lcd_base=0x9e000000 (our framebuffer guess confirmed by the
+   bootloader itself) and bootcause=Reboot.
+2. H71-INIT (the logsave ramfs) ran, waited 8 s, but "sysdumpdb not
+   found" - the UFS/SCSI stack had not produced the block device in
+   time (or did not probe at all - the next boot's panel log shows
+   which).  "ring not saved to flash" => no H71LOG01.
+3. "rebooting into the rescue path" -> reboot(RB_AUTOBOOT) ->
+   kernel_restart -> the fork's sprd_adi_restart_sharkl5 handler (the
+   SC2730 sequence bound to "sprd,qogirl6-adi") -> the phone POWERED
+   OFF instead of resetting.  The vendor 4.14 binds qogirl6_data with
+   pmic_wdt_support=false - no ADI restart handler at all; the
+   SC2730 sequence was never valid for this PMIC.  The daily driver's
+   working reboot goes through PSCI (from a normal boot, unlike the
+   kexec-era finding).
+
+Fixes (test 33, boot_71_test33.img sha b883bdc8..., kernel sha
+3c5c0ec1...):
+- the fork's ADI restart handler is REMOVED (drivers/spi/spi-sprd-adi.c,
+  commented) - PSCI SYSTEM_RESET takes over;
+- the logsave wait is 8 -> 30 s (scripts/host/logsave.c WAIT_SECONDS).
+Expected: logsave finds sysdumpdb (or the panel log shows why not),
+the ring lands as H71LOG01, and the PSCI reboot warm-resets into the
+SPL -> slot fallback -> rescue -> Android BY ITSELF.

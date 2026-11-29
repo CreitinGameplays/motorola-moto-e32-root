@@ -1,0 +1,42 @@
+[    0.032000] c0 sprd-sysdump: [kaslr_info_init]vmcore info init end!
+[    1.649439] c7 sprd_wdh: func_addr = 0xffffff8008e4b6b8, pgd = 0x81ba5000
+[    1.913439] c0 sprd-sysdump: section_native_hang in. 
+[    1.913451] c0 sprd-sysdump: section_native_hang out.
+[    1.913692] c0 sprd-sysdump: scproc added successfully in minidump section:paddr_start=62010000,paddr_end=6205dfff
+[    1.913700] c0 sprd-sysdump: vmcoreinfo added successfully in minidump section:paddr_start=17af59000,paddr_end=17af595d3
+[    2.070436] c6 run init
+[   18.187059] c3 sprd-sysdump: sp_aon_iram added successfully in minidump section:paddr_start=62010000,paddr_end=62038000
+[   18.187077] c3 sprd-sysdump: sp_aon_dram added successfully in minidump section:paddr_start=62038000,paddr_end=6205e000
+[   22.458222] c5 systemserver cmd , get para: ( 50)
+[   52.459720] c0 systemserver cmd , get para: ( 50)
+[   82.461014] c0 systemserver cmd , get para: ( 50)
+[  112.462323] c0 systemserver cmd , get para: ( 50)
+[  142.463680] c0 systemserver cmd , get para: ( 50)
+[  172.465112] c0 systemserver cmd , get para: ( 50)
+[  202.466499] c0 systemserver cmd , get para: ( 50)
+[  232.467860] c0 systemserver cmd , get para: ( 50)
+[  262.469337] c0 systemserver cmd , get para: ( 50)
+[  292.470722] c0 systemserver cmd , get para: ( 50)
+[  322.472140] c0 systemserver cmd , get para: ( 50)
+[  352.473615] c0 systemserver cmd , get para: ( 50)
+[  382.474965] c0 systemserver cmd , get para: ( 50)
+[  412.476344] c0 systemserver cmd , get para: ( 50)
+[  442.477735] c0 systemserver cmd , get para: ( 50)
+[  472.478743] c0 systemserver cmd , get para: ( 50)
+[  502.480241] c0 systemserver cmd , get para: ( 50)
+[  532.481621] c0 systemserver cmd , get para: ( 50)
+[  562.482939] c0 systemserver cmd , get para: ( 50)
+[  592.484293] c0 systemserver cmd , get para: ( 50)
+[  622.485724] c0 systemserver cmd , get para: ( 50)
+[  652.487085] c0 systemserver cmd , get para: ( 50)
+[  682.488445] c0 systemserver cmd , get para: ( 50)
+[  712.489840] c0 systemserver cmd , get para: ( 50)
+[  742.490903] c0 systemserver cmd , get para: ( 50)
+[  772.492268] c0 systemserver cmd , get para: ( 50)
+[  802.493654] c0 systemserver cmd , get para: ( 50)
+[  832.495027] c0 systemserver cmd , get para: ( 50)
+[  862.496480] c0 systemserver cmd , get para: ( 50)
+[  892.497837] c0 systemserver cmd , get para: ( 50)
+[  922.499205] c0 systemserver cmd , get para: ( 50)
+[  945.405665] c0 sysrq: Kill All Tasks
+[  945.775709] c0 reboot: Restarting system with command 'shell'

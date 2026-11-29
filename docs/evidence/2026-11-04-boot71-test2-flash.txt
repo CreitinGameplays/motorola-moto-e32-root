@@ -1,0 +1,109 @@
+﻿
+========================================================================
+boot_b test, 2026-11-04 18:32:48
+image : artifacts\kernel-build\boot_71_test2.img
+        67108864 bytes, sha256 3BFDDDF7D511F63A0C7AB65204A11A127ACC5B229503AF165FDF30A1750768F7
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : fc3ca0efd6414d4f5d24c478b1592ea1ba9386f1476883a0bd8a1b8b1a3844c0
+--- stage one-attempt helper ---
+adb.exe : C:\Users\Creitin\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 0.1 MB/s 
+(1981 bytes in 0.016s)
+At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:144 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Creiti...ytes in 0.016s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : 3bfdddf7d511f63a0c7ab65204a11a127acc5b229503af165fdf30a1750768f7
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:80 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.925948 s, 69 M/s | 3bfdddf7d511f63a0c7ab65204a11a127acc5b229503af165fdf30a1750768f7
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test2.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 9f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 53 6d d6 a3 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 18:32:52
+
+skip-wait : image written, slot b has one attempt, reboot issued
+            not waiting: this is for images that boot to adb but never
+            reach boot_completed (e.g. a kernel without mali, where
+            surfaceflinger cannot start). Attach as soon as adb answers.
+
+=== ANALYSIS: why boot_71_test.img failed instantly (2026-11-04) ===
+
+Three independent mistakes in the first 7.1 attempt, all fixed in test2:
+
+1. dtb slot lost its Unisoc pre-header. The stock dtb slot is NOT a raw
+   .dtb: it is [64-byte big-endian sprd header (magic 0xd7b7ab1e,
+   total size, dtb size, ...)][raw dtb], and dtb_size counts both.
+   The --dtb override emitted a bare .dtb, so the bootloader's dtb
+   loader saw magic 0xd00dfeed where it expected 0xd7b7ab1e -> it
+   aborted before the kernel ever ran (instant power-off, no ramoops,
+   no bar).  pack_and_sign_boot.py now keeps the base's pre-header
+   and only rewrites the two size fields (wrap_sprd_dtb()).
+
+2. text_offset=0 in the 7.1 Image header. Mainline emits 0; the stock
+   kernel Image (and our 4.14 builds) carry 0x80000, and the vendor
+   DT reserves ddrbist-mem@0x80000000 (first 1 MiB of RAM, DDR
+   training data) - a text_offset=0 load would land the kernel right
+   on top of it.  Fixed post-build via the new --text-offset option
+   (kernel never reads its own header at runtime, only the
+   bootloader and kexec do, so patching the bytes is safe).
+
+3. The minimal mainline ums9230-4h10.dtb replaced a 175 KiB vendor
+   DTB that the bootloader knows.  Runtime check: the bootloader
+   patches the memory node itself (live DT reg = <0x0 0x80000000
+   0x0 0xfffff000>, i.e. ~4 GiB; the static blob ships a placeholder
+   and a "bootloader fills in the reg" comment upstream confirms
+   this), so no memory patch is needed.  Test2 keeps the stock dtb
+   and ramdisk byte-identical: the ONLY payload difference from
+   stock is the kernel Image itself.
+
+Verification of boot_71_test2.img (sha256 3bfdddf7...768f):
+  payload text_offset = 0x80000, magic ARMd intact
+  dtb slot identical to stock: True (175466 bytes incl. pre-header)
+  ramdisk identical to stock: True
+  header diffs vs stock: 53 bytes (kernel_size + cmdline + SHA1 id)
+  cmdline: 'console=ttyS1,115200n8 buildvariant=user ignore_loglevel printk.time=1'
+
+=== RESULT OF TEST 2 (user observation, 2026-11-04) ===
+
+The bar APPEARED AND MOVED - the 7.1 kernel boots and runs on the
+device for the first time.  The phone did not power off; it hung at
+the boot logo ("line bars appeared and moved, boot hung", adb never
+came up - the same terminal state the mali-less 4.14 images had).
+Recovery took a manual long-press power off + BROM session, which is
+a COLD power cycle: the ramoops DRAM was wiped, so no 7.1 kernel log
+survived (verified: raw 0xfff80000..0xfffc0000 scan empty, pstore
+held only the recovery boot's own vendor log).
+
+Findings feeding test 3:
+* "the line renders quite poorly": the stock DT only reserves
+  0xab00 (43 KB) of the logo scanout buffer at 0x9e000000 - the
+  panel is 720x1600x3 = 3.4 MB. The 7.1 kernel's page allocator hands
+  that memory out during boot and corrupts the bar (rows >= ~20).
+  4.14 never showed this because the vendor kernel's allocation
+  pattern never touched it this early.
+* The hang itself is the expected terminal state (stock Android
+  ramdisk without any vendor modules), but without USB/serial there
+  is no way to tell "kernel fully up" from "initcall hang" - and the
+  cold recovery destroyed the only evidence.
+
+=== TEST 3 PLAN (boot_71_test3.img) ===
+
+Kernel-only changes (DTB and ramdisk stay byte-identical to stock):
+1. setup.c: memblock_reserve(0x9e000000, 4 MiB) right after
+   arm64_memblock_init() - the bar stays readable for the whole boot.
+2. init/main.c: hawaii boot watchdog (pattern of the 4.14 commit
+   0dbefb998, PSCI variant): timer armed at the start of
+   kernel_init_freeable(); after hawaii.selfreset seconds
+   (default 150, 0 = off) it pr_emerg's and calls emergency_restart()
+   -> PSCI SYSTEM_RESET -> WARM reset. ramoops survives, the
+   bootloader slot fallback boots the stock rescue, and pstore on the
+   next boot holds the 7.1 kernel's console log. No BROM needed.

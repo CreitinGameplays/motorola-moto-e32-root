@@ -1,0 +1,91 @@
+Test 13 - discriminating experiment: boot-age dependency of the kexec handoff
+Date: 2026-11-05 (jump ~11:15 local)
+Phone: Moto E32 (XT2227-1, hawaii, UMS9230/T606, Android 11, boot_b Magisk 4.14)
+
+PURPOSE
+  Every failed kexec jump so far (tests 9-12) launched from a boot that was
+  5-33 minutes old (secondary cores parked in deep idle). The one success
+  (the 4.14 self-test) launched from a boot that was 96 seconds old.
+  Tests 9/10 were confounded by the PSCI SMC at kernel entry (proven fatal
+  on its own). Tests 11/12 used the 7.1 image, which was never proven to
+  boot at all. This experiment removes BOTH confounders: the exact combo
+  of the successful self-test (known-good 4.14 image + ramdisk.bin + live
+  DTB + stock cmdline) was kexeced from a deliberately aged, idle boot.
+
+CONDITIONS
+  - Loading kernel: stock-ish 4.14 (Magisk daily driver), uptime 761 s
+    (~12.7 min) at jump, device idle the whole time (screen off).
+  - panic_on_oops=1 and panic=5 set on the LOADING kernel before the jump
+    (instrumentation: any oops/BUG_ON in the old kernel's shutdown would
+    panic into the vendor reset path -> warm reset -> trace in pstore).
+  - Target: Image_414_kexec (the image of the successful self-test,
+    unchanged since Nov 4), ramdisk.bin, live DTB (pulled by
+    kexec_test.py), stock_cmdline.txt.
+  - kexec -l: LOAD-OK.
+
+RESULT
+  - kexec -e: adb died immediately; the shell call did not return.
+  - NO panic reboot: the phone stayed hung (black panel, no USB device).
+    -> panic=5 / panic_on_oops=1 never fired.
+  - Recovery required the manual 7 s power hold (next boot's cmdline:
+    bootcause="7s reset"); DRAM wiped, no pstore content from this boot.
+
+INTERPRETATION (corrected after reading the vendor shutdown code)
+  1. The known-good 4.14 image hangs from an aged idle boot. Boot age /
+     idle state of the LOADING system is the dominant variable for kexec
+     handoff success on this device. The 7.1 image is exonerated: its
+     failures in tests 11/12 are explained by launch conditions.
+  2. Vendor code facts (~/kernel-sprd):
+       - machine_shutdown() == disable_nonboot_cpus()  (process.c:111):
+         secondaries are taken offline through the CPU-hotplug callbacks,
+         i.e. PSCI CPU_OFF - NOT the IPI spin-loop park (that is only the
+         panic/crash path in smp_send_stop).
+       - machine_kexec() BUG_ONs if any secondary is still online
+         (num_online_cpus() > 1) after shutdown.
+     No panic fired although panic_on_oops=1/panic=5 were set -> the
+     BUG_ON never triggered -> ALL 7 secondaries went through PSCI
+     CPU_OFF cleanly and the old kernel completed the shutdown, the
+     purgatory checksum and the jump. The known-good target image died
+     in its earliest boot, right after entry.
+  3. Candidate mechanisms (not yet distinguished):
+     a) The new kernel's first PSCI CPU_ON SMC (SMP bring-up) hangs the
+        Unisoc secure monitor when issued from the kexec'd context.
+        Consistent with tests 9/10: a PSCI SYSTEM_RESET SMC at kernel
+        entry is fatal from the kexec'd context, while the same monitor
+        serves SMCs fine in a normal boot. Unknown whether the 96 s
+        self-test brought its secondaries up at all - CPU count after
+        a successful jump was never recorded (check
+        /sys/devices/system/cpu/online after every future success).
+     b) The state the cores were in when CPU_OFF'd (deep cluster idle
+        after ~5 min vs shallow/active at 96 s) leaves the monitor/GIC
+        bookkeeping different, so the same CPU_ON sequence works from a
+        fresh-boot handoff but wedges from an aged-boot handoff.
+     c) CPU0-side early state carried from the loading kernel (GIC
+        distributor programming, EL2/VHE config) that only matters once
+        the loading system has been idle long enough.
+  4. Excluded: the "secondaries spinning in old-kernel text get
+     overwritten" mechanism (LKML's reason for requiring CPU_OFF) -
+     this vendor tree parks cores via proper CPU_OFF, not the spin loop.
+
+NEXT EXPERIMENTS (test 14)
+  Same combo, same aged (~10-15 min) idle boot, but with CPUs 1-7
+  hotplug-offlined from userspace right before kexec -e
+  ("echo 0 > /sys/devices/system/cpu/cpuN/online", CONFIG_HOTPLUG_CPU=y):
+    - the CPU_OFF transitions happen in the standard userspace hotplug
+      path, with time to settle before the jump,
+    - disable_nonboot_cpus() is then a no-op at jump time,
+    - the new kernel onlines the cores through the same PSCI CPU_ON
+      path the 96 s self-test used.
+  Re-set panic_on_oops=1 + panic=5 on the loading kernel first (they
+  reset at every boot and cost nothing).
+  Record /sys/devices/system/cpu/online after a successful jump.
+  Outcomes:
+    - boots -> workaround found; proceed to the 7.1 test (same offlining
+      + kexecback initramfs + ramoops-safe DTB).
+    - hangs -> retry with maxcpus=1 on the target cmdline:
+      boots single-core -> the failure is the new kernel's SMP bring-up
+      via the monitor (mechanism a/b); hangs even single-core -> the
+      problem is CPU0/monitor-level and kexec from anything but a fresh
+      boot is unfixable - move the iteration loop to flash-based booting
+      (the ums9230-mainline / Jolla C2 community method) or the
+      ums9230-mainline U-Boot chain.

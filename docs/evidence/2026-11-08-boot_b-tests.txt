@@ -1,0 +1,75 @@
+﻿
+========================================================================
+boot_b test, 2026-11-08 15:33:06
+image : artifacts\kernel-build\boot_custom_magisk.img
+        67108864 bytes, sha256 024005F4CB4525F96EB10BEE06605F8698AB9BE601A4FF698C5FCB24AA7D7A22
+========================================================================
+--- pre-flight ---
+slot            : adb.exe : * daemon not running; starting now at tcp:5037
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6
++     (& $Adb shell $cmd 2>&1 | Out-String).Trim()
++      ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (* daemon not ru...now at tcp:5037:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+* daemon started successfully
+_b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+ABORT: not on slot _b (running adb.exe : * daemon not running; starting now at tcp:5037
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6
++     (& $Adb shell $cmd 2>&1 | Out-String).Trim()
++      ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (* daemon not ru...now at tcp:5037:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+* daemon started successfully
+_b); the test channel needs _b
+
+========================================================================
+boot_b test, 2026-11-08 15:33:22
+image : artifacts\kernel-build\boot_custom_magisk.img
+        67108864 bytes, sha256 024005F4CB4525F96EB10BEE06605F8698AB9BE601A4FF698C5FCB24AA7D7A22
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : 46519e13b79cf532880f6ee080cc69b3859ea32195c393dda7a9742170c23a87
+--- stage one-attempt helper ---
+adb.exe : D:\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 0.1 MB/s (1981 bytes in 
+0.015s)
+At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:155 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\moto-root-te...ytes in 0.015s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : 024005f4cb4525f96eb10bee06605f8698ab9be601a4ff698c5fcb24aa7d7a22
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At D:\moto-root-test\scripts\host\run_boot_b_test.ps1:85 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 0.596463 s, 107 M/s | 024005f4cb4525f96eb10bee06605f8698ab9be601a4ff698c5fcb24aa7d7a22
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_custom_magisk.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 ef 00 |  00 00 00 00 00 00 00 00 00 00 00 00 16 de b9 49 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 15:33:26
+t+   1s  absent
+t+  63s  device
+t+  63s  _b 48.83 324.94
+t+  66s  _b 52.09 341.03
+t+  69s  _b 55.25 357.72
+t+  72s  _b 58.41 378.11
+t+  75s  _b 61.55 390.53
+t+  79s  1 _b 64.73 397.40
+
+VERDICT: RESET  (adb back after 79s)
+  => the device reset and Android returned
+pstore capture  : console-ramoops-0 (30986 bytes) -> D:\moto-root-test\artifacts\kernel-build\pstore-20261108-153445\console-ramoops-0
+pstore capture  : dmesg-ramoops-0 (0 bytes) -> D:\moto-root-test\artifacts\kernel-build\pstore-20261108-153445\dmesg-ramoops-0
+pstore capture  : pmsg-ramoops-0 (3913 bytes) -> D:\moto-root-test\artifacts\kernel-build\pstore-20261108-153445\pmsg-ramoops-0
+nonempty pstore record captured: YES
+post-reset state:
+5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 9f 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 53 6d d6 a3

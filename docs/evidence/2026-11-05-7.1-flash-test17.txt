@@ -1,0 +1,120 @@
+Test 17 - first 7.1 flash-boot attempt (2026-11-05 12:12)
+Phone: Moto E32 (XT2227-1), boot_b = AVB-signed 7.1 test image
+
+RESULT: THE KERNEL WAS NEVER STARTED - U-Boot entered fastboot mode.
+
+What happened
+-------------
+- Image: boot_71_test.img (Image_71_t11 + logsave initramfs +
+  hawaii71.dtb, AVB sha256 551af84460764fd7c1baf73149158aa78e48f20185c3d
+  08b3262da12b24c9264), dd'd to boot_b (read-back YES), slot b armed
+  with one attempt (AB_TRIES1_OK).
+- Reboot: the script's plain `adb reboot` (Android framework path).
+- The user saw the phone "try to boot and die instantly".
+
+uboot_log session (offset 0x30020d) - the 7.1 attempt
+-----------------------------------------------------
+    ANDROID: Booting slot_b
+    check_reboot_mode: get raw rst_mode is 30 ... reset_mode: (4)-(fastboot)
+    ... panel init ...
+    avb: "boot_b: Public key used to sign data does not match key in
+          chain partition descriptor"  (our self-signed key - tolerated)
+    avb_slot_verify() avb slot verify OK!
+    set_root_of_trust succeeded.
+    merge_dtbo : offset = 0x20 size=0xc9d9
+    fdt_fixup_cit_tp ... sensor info ... rpmb ...
+    uboot postload
+    Error!fdt_fixup_bootcause(): bootcause_cmdline is not assigned
+    enter mode fastboot, consume time: 91104ms, boot_reason: Bootcause
+    hasn't been set yet
+    -> fastboot reset -> the same again -> manual BROM recovery by the
+       user (the automatic slot-a fallback had ALSO completed once:
+       Android returned on the restored stock boot_b at 12:15:53).
+
+Diagnosis
+---------
+U-Boot never entered normal mode: the boot session's reset-reason
+register (raw rst_mode = 0x30) is classified by this bootloader as
+"(4)-(fastboot)", so after finishing the boot prep (vboot OK, merge_dtbo
+run, postload) U-Boot sat in fastboot for 91 s and reset.
+
+Reference values (all from the same 4 MB uboot_log ring):
+    raw rst_mode 0x00 -> "(2)-(normal)", boot_reason "7s reset" / "Pbint
+                          triggered"   (cold boots, power holds)
+    raw rst_mode 0x40 -> "(2)-(normal)", "Reboot into normal"
+                          (warm reboots via `su -c 'reboot'`)
+    raw rst_mode 0x80 -> "(c)-(kernel_crash)", "enter mode panic"
+                          (kernel panic resets)
+    raw rst_mode 0x30 -> "(4)-(fastboot)"    <-- today's adb reboot
+The 2026-10-30 uboot_log artifact (era when test kernels RAN from the
+same script) contains ONLY 0x00 and 0x40 sessions - the framework
+`adb reboot` path on the current kernel/Magisk state produced 0x30.
+
+Consequences
+------------
+1. NOTHING is proven wrong with the 7.1 image, the AVB container, the
+   DTB or the dtbo merge: vboot passed, set_root_of_trust succeeded,
+   merge_dtbo ran with no error line - the kernel was simply never
+   started.
+2. scripts/host/run_boot_b_test.ps1 is FIXED: it now reboots with
+   `su -c 'reboot'` (root is required for the flash anyway), which
+   today provably yields raw rst_mode 0x40 -> "(2)-(normal)".
+3. Test 17b = the same boot_71_test.img with the fixed reboot method.
+   The panel bar/grid reading guide (docs/23 section 4) applies.
+
+TEST 17B RESULT (2026-11-05 12:24): reboot fix worked; the KERNEL jumped
+and died instantly (pre-paint).
+- The 17b uboot_log session: ANDROID: Booting slot_b, raw rst_mode is
+  0x40 -> "(2)-(normal)", avb slot verify OK (our self-signed key,
+  tolerated), set_root_of_trust succeeded, merge_dtbo ran, uboot
+  postload, "enter mode normal, consume time: 5775ms" -> the LK jumped
+  into the kernel.
+- The kernel died instantly WITHOUT painting the boot bar (the pre-MMU
+  paint IS in this Image: arch/arm64/kernel/head.S DIAG block, head.S
+  mtime 12:42 < Image build 13:14). The phone reset (the following
+  session starts with a software-class reset), the SPL took slot a,
+  the rescue restored Android (~3 min total). User recovered manually.
+- Suspects cleared this round: boot mode (normal now), AVB (passed),
+  merge_dtbo (ran, no error line), boot-image load overlap (kernel
+  0x80008000 + 22.3 MB ends far below ramdisk_addr 0x85400000).
+- arm64 Image header comparison (the remaining delta):
+      stock-4.14: code0 = B (old-style entry at image base),
+                  code1 = 0,          text_offset = 0x80000, flags 0xa
+      7.1-t11:    code0 = NOP, code1 = B primary_entry (modern style),
+                  text_offset = 0x0,  flags 0xa
+- TEST 17C RESULT (12:33, text_offset=0x80000): identical instant death.
+ROOT CAUSE OF THE WHOLE 17-SERIES (from the 2026-11-04 session's test-1
+analysis + this reconciliation): hawaii71.dtb in the boot image's DTB
+SLOT. The bootloader requires (a) the Unisoc 64-byte dtb pre-header
+(magic 0xd7b7ab1e - our packer handled that) AND (b) a DTB its dtbo
+overlay merge can apply - the overlay targets vendor __symbols__, so
+on the mainline hawaii71.dtb the merge fails (fdtoverlay sim:
+FDT_ERR_BADOFFSET) and the LK aborts before the kernel runs. This
+matches yesterday's boot71 test 1 (bare dtb: instant power-off, "no
+bar") and the whole 2026-11-04 series:
+
+  test 1: hawaii71.dtb, no pre-header  -> instant death
+  test 2: STOCK dtb + stock ramdisk    -> THE 7.1 KERNEL BOOTED (bar moved)
+  test 4: same                         -> bar FULL-WHITE: all initcalls run
+  test 5/6: grid/watchdog arms        -> panel artifacts (DRM), no USB
+           gadget (musb broken on this board), AON wdt never resets
+  test 7: 4.14-exact wdt arm          -> confirmed: AON WDT @0x644e0000 is
+           NOT the reset primitive; PSCI SYSTEM_RESET not implemented;
+           the real reset = sprd_adi PMIC restart (SC2730 sequence)
+  test 8: ADI sharkl5 restart fix      -> BUILT, NEVER RUN (session ended)
+
+TEST 18 = the synthesis: Image_71_t11 (contains test-8's ADI restart
+handler - verified in the tree and vmlinux - plus the bar/grid,
+memblock_reserve for the panel, boot watchdog; DRM_SPRD off) + STOCK
+dtb slot + logsave initramfs (scripts/host/logsave.c: dumps the whole
+kernel ring to sysdumpdb+1MiB/+2MiB with magic H71LOG01, then reboots)
++ panic=20. Expected: bar paints and fills -> logsave dumps the FIRST
+REAL 7.1 BOOT LOG to a partition -> reboot(RB_AUTOBOOT) -> ADI PMIC
+reset (warm) -> slot fallback -> rescue -> Android returns BY ITSELF
+-> read the log via scripts/host/read_h71_log.py.
+Long term for the mainline DTB over the flash path: header-v4 boot
+image (no dtb slot -> no merge; the pmOS/Jolla C2 method for their
+U-Boot payload) + CONFIG_ARM64_APPENDED_DTB, or the U-Boot chainload.
+
+(For the record, boot_71_test_to80000.img was AVB sha256 a9a99461...)
+

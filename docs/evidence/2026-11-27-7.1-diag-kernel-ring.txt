@@ -1,0 +1,1033 @@
+dmesg
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] diag: kernel: start_kernel
+[    0.000000] Linux version 7.1.0-rc1-sprd+ (creitin@tunnel.creitingameplays.com) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #2 SMP PREEMPT Sat Nov 28 01:24:47 CST 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Spreadtrum UMS9230 4H10 Board
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] OF: reserved mem: Reserved memory: failed to reserve memory for node 'btwf@87000000': base 0x0000000087000000, size 2 MiB
+[    0.000000] OF: reserved mem: 0x0000000092400000..0x000000009247ffff (512 KiB) map non-reusable uboot_log-mem
+[    0.000000] OF: reserved mem: 0x00000000fd380000..0x00000000fff7ffff (45056 KiB) map non-reusable framebuffer-mem@fd380000
+[    0.000000] OF: reserved mem: 0x00000000fc8a0000..0x00000000fd37ffff (11136 KiB) map non-reusable writeback-mem@fc8a0000
+[    0.000000] OF: reserved mem: 0x00000000fc3a0000..0x00000000fc89ffff (5120 KiB) map non-reusable faceid-mem@fc3a0000
+[    0.000000] OF: reserved mem: 0x00000000a3800000..0x00000000afffffff (204800 KiB) map non-reusable widevine@a3800000
+[    0.000000] OF: reserved mem: 0x0000000087000000..0x000000008719ffff (1664 KiB) map non-reusable wcn-mem@87000000
+[    0.000000] OF: reserved mem: 0x0000000065014c04..0x0000000065014c63 (0 KiB) nomap non-reusable nvmem@65014c00
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x0000000080001fff (8 KiB) nomap non-reusable reserved@80000000
+[    0.000000] OF: reserved mem: 0x0000000087000000..0x000000008723ffff (2304 KiB) nomap non-reusable btwf@87000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000087240000, size 2 MiB
+[    0.000000] OF: reserved mem: initialized node smem@87240000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000087240000..0x000000008747ffff (2304 KiB) nomap non-reusable smem@87240000
+[    0.000000] software IO TLB: Reserved memory: created restricted DMA pool at 0x0000000087500000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node wifi-dma@87500000, compatible id restricted-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000087500000..0x00000000875fffff (1024 KiB) map non-reusable wifi-dma@87500000
+[    0.000000] OF: reserved mem: 0x0000000087600000..0x00000000877fdbff (2039 KiB) nomap non-reusable gnss@87600000
+[    0.000000] OF: reserved mem: 0x00000000877fdc00..0x00000000877ffbff (8 KiB) nomap non-reusable btwf-sync@877fdc00
+[    0.000000] OF: reserved mem: 0x00000000877ffc00..0x00000000877fffff (1 KiB) nomap non-reusable gnss-sync@877ffc00
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000088000000, size 0 MiB
+[    0.000000] OF: reserved mem: initialized node smem@88000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000088000000..0x000000008803ffff (256 KiB) nomap non-reusable smem@88000000
+[    0.000000] OF: reserved mem: 0x0000000088040000..0x00000000882fffff (2816 KiB) nomap non-reusable pmsys@88040000
+[    0.000000] OF: reserved mem: 0x0000000089000000..0x00000000895fffff (6144 KiB) nomap non-reusable audiodsp@89000000
+[    0.000000] OF: reserved mem: 0x0000000089600000..0x000000008defffff (74752 KiB) nomap non-reusable modem@89600000
+[    0.000000] Reserved memory: created DMA memory pool at 0x000000008e000000, size 9 MiB
+[    0.000000] OF: reserved mem: initialized node smem@8e000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x000000008e000000..0x000000008e8fffff (9216 KiB) nomap non-reusable smem@8e000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000094100000, size 2 MiB
+[    0.000000] OF: reserved mem: initialized node audio@94100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000094100000..0x00000000942fffff (2048 KiB) nomap non-reusable audio@94100000
+[    0.000000] OF: reserved mem: 0x0000000094380000..0x00000000943fffff (512 KiB) nomap non-reusable audio@94380000
+[    0.000000] OF: reserved mem: 0x00000000b0000000..0x00000000b60fffff (99328 KiB) nomap non-reusable reserved@b0000000
+[    0.000000] OF: reserved mem: 0x000000009e000000..0x000000009eaaffff (10944 KiB) map non-reusable logobuffer@9e000000
+[    0.000000] OF: reserved mem: 0x00000000fff80000..0x00000000fffbffff (256 KiB) map non-reusable ramoops@fff80000
+[    0.000000] OF: reserved mem: OVERLAP DETECTED!
+[    0.000000] wcn-mem@87000000 (0x0000000087000000--0x00000000871a0000) overlaps with btwf@87000000 (0x0000000087000000--0x0000000087240000)
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x000000017fffefff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x17f7ec8c0-0x17f7ef0bf]
+[    0.000000] cma: Reserved 32 MiB at 0x0000000083400000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] printk: legacy console [diagfb0] enabled
+[    0.000000] diag: kernel: setup_arch done
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000877fffff]
+[    0.000000]   DMA32    [mem 0x0000000087800000-0x00000000ffffffff]
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000017fffefff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x0000000080001fff]
+[    0.000000]   node   0: [mem 0x0000000080002000-0x000000008723ffff]
+[    0.000000]   node   0: [mem 0x0000000087240000-0x000000008747ffff]
+[    0.000000]   node   0: [mem 0x0000000087480000-0x00000000875fffff]
+[    0.000000]   node   0: [mem 0x0000000087600000-0x00000000877fffff]
+[    0.000000]   node   0: [mem 0x0000000087800000-0x0000000087ffffff]
+[    0.000000]   node   0: [mem 0x0000000088000000-0x00000000882fffff]
+[    0.000000]   node   0: [mem 0x0000000088300000-0x0000000088ffffff]
+[    0.000000]   node   0: [mem 0x0000000089000000-0x000000008defffff]
+[    0.000000]   node   0: [mem 0x000000008df00000-0x000000008dffffff]
+[    0.000000]   node   0: [mem 0x000000008e000000-0x000000008e8fffff]
+[    0.000000]   node   0: [mem 0x000000008e900000-0x00000000940fffff]
+[    0.000000]   node   0: [mem 0x0000000094100000-0x00000000942fffff]
+[    0.000000]   node   0: [mem 0x0000000094300000-0x000000009437ffff]
+[    0.000000]   node   0: [mem 0x0000000094380000-0x00000000943fffff]
+[    0.000000]   node   0: [mem 0x0000000094400000-0x00000000afffffff]
+[    0.000000]   node   0: [mem 0x00000000b0000000-0x00000000b60fffff]
+[    0.000000]   node   0: [mem 0x00000000b6100000-0x000000017fffefff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000017fffefff]
+[    0.000000] On node 0, zone Normal: 1 pages in unavailable ranges
+[    0.000000] percpu: Embedded 26 pages/cpu s66008 r8192 d32296 u106496
+[    0.000000] pcpu-alloc: s66008 r8192 d32296 u106496 alloc=26*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: detected: Qualcomm erratum 1009, or ARM erratum 1286807, 2441009
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: lcd_id=ID36525 lcd_name=lcd_nt36525c_boe_mipi_fhd lcd_base=9e000000 lcd_size=1600x720 logo_bpix=24 cit_tp=0x00 androidboot.ddrsize=4096M androidboot.ddrsize.range=[4096,5120) androidboot.lwfq.type=1 androidboot.auto.efuse=T606 androidboot.auto.chipid=UMS9230-AB  sysdump_magic=80001000 sysdump_re_flag=1  androidboot.wdten=0  androidboot.usbmux=0x0 modem=shutdown ltemode=lcsfb rfboard.id=0 rfhw.id=32816 crystal=6 32k.less=1 marlin.clktype=1 androidboot.pmic.chipid=2730  androidboot.verifiedbootstate=orange androidboot.flash.locked=0  androidboot.serialno=ZF523X9NXW  androidboot.carrier=retbr_brmanaus  androidboot.securefuse=true  androidboot.psn=ZF523X9NXW  androidboot.bootloader=ums9230_4h10_Natv_nv-0bc803f-20220927141356-20240220112928  band_id=XT2227-1 console=null buildvariant=user androidboot.dtbo_idx=0 androidboot.vbmeta.device=PARTUUID=1.0 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=45696 \
+[    0.000000] Kernel command line: androidboot.vbmeta.digest=efb0e5efdfe43e086b2cc7fa2c60e05e483cfe5963cc6f66ab410821ba4cda7c androidboot.vbmeta.invalidate_on_error=yes androidboot.veritymode=enforcing androidboot.slot_suffix=_b androidboot.force_normal_boot=1 androidboot.boot_devices=soc/soc:ap-apb/20200000.ufs bootcause="Reboot into normal" sensor_name=ltr569, tspl=538ms tsml=130ms tuboot=4869ms 
+[    0.000000] Unknown kernel command line parameters "lcd_id=ID36525 lcd_name=lcd_nt36525c_boe_mipi_fhd lcd_base=9e000000 lcd_size=1600x720 logo_bpix=24 cit_tp=0x00 sysdump_magic=80001000 sysdump_re_flag=1 modem=shutdown ltemode=lcsfb crystal=6 band_id=XT2227-1 buildvariant=user bootcause=Reboot into normal sensor_name=ltr569, tspl=538ms tsml=130ms tuboot=4869ms", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 67108864 bytes tlb structure
+[    0.000000] software IO TLB: swiotlb_memblock_alloc: Failed to allocate 33554432 bytes tlb structure
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted 32768 -> 8192 slabs
+[    0.000000] software IO TLB: mapped [mem 0x0000000086000000-0x0000000087000000] (16MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1048575
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 192 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000010040000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 26.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5ff13d5a9, max_idle_ns: 440795202370 ns
+[    0.000001] sched_clock: 56 bits at 26MHz, resolution 38ns, wraps every 4398046511088ns
+[    0.005804] clocksource: sprd_suspend_timer: mask: 0xffffffffffffffff max_cycles: 0x1ef4687b1, max_idle_ns: 112843571739654 ns
+[    0.037325] HAWAII-BOOTWDT: selfreset=0s, armed at early
+[    0.041213] Console: colour dummy device 80x25
+[    0.052286] Calibrating delay loop (skipped), value calculated using timer frequency.. 52.00 BogoMIPS (lpj=104000)
+[    0.058180] pid_max: default: 32768 minimum: 301
+[    0.062083] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.067719] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.073599] VFS: Finished mounting rootfs on nullfs
+[    0.078536] /cpus/cpu-map/cluster1: empty cluster
+[    0.082542] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.087543] rcu: Hierarchical SRCU implementation.
+[    0.091372] rcu: 	Max phase no-delay instances is 1000.
+[    0.095355] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.102258] smp: Bringing up secondary CPUs ...
+[    0.106996] Detected VIPT I-cache on CPU1
+[    0.110680] GICv3: CPU1: found redistributor 100 region 0:0x0000000010060000
+[    0.114642] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.119498] Detected VIPT I-cache on CPU2
+[    0.123211] GICv3: CPU2: found redistributor 200 region 0:0x0000000010080000
+[    0.127119] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.132018] Detected VIPT I-cache on CPU3
+[    0.135736] GICv3: CPU3: found redistributor 300 region 0:0x00000000100a0000
+[    0.139583] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.144596] Detected VIPT I-cache on CPU4
+[    0.148320] GICv3: CPU4: found redistributor 400 region 0:0x00000000100c0000
+[    0.152179] CPU4: Booted secondary processor 0x0000000400 [0x412fd050]
+[    0.157174] Detected VIPT I-cache on CPU5
+[    0.160829] GICv3: CPU5: found redistributor 500 region 0:0x00000000100e0000
+[    0.164759] CPU5: Booted secondary processor 0x0000000500 [0x412fd050]
+[    0.169599] CPU features: detected: Spectre-v4
+[    0.173512] CPU features: detected: Spectre-BHB
+[    0.177594] Detected VIPT I-cache on CPU6
+[    0.181616] GICv3: CPU6: found redistributor 600 region 0:0x0000000010100000
+[    0.185854] CPU6: Booted secondary processor 0x0000000600 [0x413fd0a1]
+[    0.191140] Detected VIPT I-cache on CPU7
+[    0.195027] GICv3: CPU7: found redistributor 700 region 0:0x0000000010120000
+[    0.199431] CPU7: Booted secondary processor 0x0000000700 [0x413fd0a1]
+[    0.203866] smp: Brought up 1 node, 8 CPUs
+[    0.207478] SMP: Total of 8 processors activated.
+[    0.211126] CPU: All CPU(s) started at EL2
+[    0.214731] CPU features: detected: 32-bit EL0 Support
+[    0.218277] CPU features: detected: 32-bit EL1 Support
+[    0.222028] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.227583] CPU features: detected: Common not Private translations
+[    0.231353] CPU features: detected: CRC32 instructions
+[    0.235107] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.238733] CPU features: detected: LSE atomic instructions
+[    0.242472] CPU features: detected: Privileged Access Never
+[    0.246206] CPU features: detected: RAS Extension Support
+[    0.249804] CPU features: detected: XNX
+[    0.253422] alternatives: applying system-wide alternatives
+[    0.261475] CPU features: detected: ICV_DIR_EL1 trapping
+[    0.265253] CPU features: detected: Hardware dirty bit management on CPU6-7
+[    0.269668] Memory: 3530192K/4194300K available (14912K kernel code, 4726K rwdata, 5428K rodata, 1152K init, 1513K bss, 626936K reserved, 32768K cma-reserved)
+[    0.280701] devtmpfs: initialized
+[    0.501129] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.506897] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.512514] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.518439] 25776 pages in range for non-PLT usage
+[    0.518453] 517296 pages in range for PLT usage
+[    0.524968] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.561352] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.565601] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.571422] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.577144] audit: initializing netlink subsys (disabled)
+[    0.581115] audit: type=2000 audit(0.476:1): state=initialized audit_enabled=0 res=1
+[    0.581531] thermal_sys: Registered thermal governor 'step_wise'
+[    0.586615] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.590526] cpuidle: using governor menu
+[    0.633324] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.637416] ASID allocator initialised with 65536 entries
+[    0.641428] Serial: AMBA PL011 UART driver
+[    0.645868] pstore: Using crash dump compression: deflate
+[    0.649560] printk: legacy console [ramoops-1] enabled
+[    0.654181] pstore: Registered ramoops as persistent store backend
+[    0.658021] ramoops: using 0x40000@0xfff80000, ecc: 0
+[    0.666609] /soc/interrupt-controller@10000000: Fixed dependency cycle(s) with /soc/interrupt-controller@10000000
+[    0.672664] /soc/dpu@31000000: Fixed dependency cycle(s) with /soc/dsi@31100000
+[    0.678258] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dsi@31100000/panel@0
+[    0.683780] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dpu@31000000
+[    0.689347] /soc/dsi@31100000/panel@0: Fixed dependency cycle(s) with /soc/dsi@31100000
+[    0.698329] /soc/dpu@31000000: Fixed dependency cycle(s) with /soc/dsi@31100000
+[    0.704277] /soc/dpu@31000000: Fixed dependency cycle(s) with /soc/dsi@31100000
+[    0.709993] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dsi@31100000/panel@0
+[    0.715526] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dpu@31000000
+[    0.721257] /soc/dsi@31100000/panel@0: Fixed dependency cycle(s) with /soc/dsi@31100000
+[    0.732526] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl16
+[    0.738189] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl3
+[    0.743874] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl5
+[    0.749415] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl6
+[    0.755091] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/rfctl7
+[    0.760638] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/keyin0
+[    0.766323] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/bt_rfctl2
+[    0.771912] /soc/pinctrl@64710000: Fixed dependency cycle(s) with /soc/pinctrl@64710000/keyout0
+[    0.905542] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.909532] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.913312] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.917101] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.920882] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.924719] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.928458] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.932349] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.938752] iommu: Default domain type: Translated
+[    0.942568] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.947266] SCSI subsystem initialized
+[    0.951166] libata version 3.00 loaded.
+[    0.955128] usbcore: registered new interface driver usbfs
+[    0.958853] usbcore: registered new interface driver hub
+[    0.962721] usbcore: registered new device driver usb
+[    0.966996] pps_core: LinuxPPS API ver. 1 registered
+[    0.970585] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.976343] PTP clock support registered
+[    0.980071] scmi_core: SCMI protocol bus registered
+[    0.984223] Advanced Linux Sound Architecture Driver Initialized.
+[    1.065739] clocksource: Switched to clocksource arch_sys_counter
+[    1.069923] VFS: Disk quotas dquot_6.6.0
+[    1.073608] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.084733] NET: Registered PF_INET protocol family
+[    1.088860] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    1.096469] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    1.102218] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.107801] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.113492] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    1.119667] TCP: Hash tables configured (established 32768 bind 32768)
+[    1.123826] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    1.128011] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.132412] RPC: Registered named UNIX socket transport module.
+[    1.136227] RPC: Registered udp transport module.
+[    1.139927] RPC: Registered tcp transport module.
+[    1.143610] RPC: Registered tcp-with-tls transport module.
+[    1.147284] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    1.151463] Unpacking initramfs...
+[    1.182438] Freeing initrd memory: 912K
+[    1.242534] kvm [1]: nv: 570 coarse grained trap handlers
+[    1.246727] kvm [1]: nv: 710 fine grained trap handlers
+[    1.251012] kvm [1]: IPA Size Limit: 40 bits
+[    1.254731] kvm [1]: GICv3: no GICV resource entry
+[    1.258306] kvm [1]: disabling GICv2 emulation
+[    1.261981] kvm [1]: GIC system register CPU interface enabled
+[    1.265804] kvm [1]: vgic interrupt IRQ9
+[    1.269345] kvm [1]: VHE mode initialized successfully
+[    1.274831] Initialise system trusted keyrings
+[    1.278860] workingset: timestamp_bits=42 (anon: 38) max_order=20 bucket_order=0 (anon: 0)
+[    1.284959] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    1.289295] NFS: Registering the id_resolver key type
+[    1.293001] Key type id_resolver registered
+[    1.296638] Key type id_legacy registered
+[    1.300332] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    1.304154] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    1.310017] fuse: init (API version 7.45)
+[    1.313814] 9p: Installing v9fs 9p2000 file system support
+[    1.344538] Key type asymmetric registered
+[    1.348138] Asymmetric key parser 'x509' registered
+[    1.351986] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[    1.357460] io scheduler mq-deadline registered
+[    1.361118] io scheduler kyber registered
+[    1.364837] io scheduler bfq registered
+[    1.373597] gpio gpiochip4: (641b0000.gpio): not an immutable chip, please consider fixing it!
+[    1.379710] sprd-gpio 641b0000.gpio: gpio bank registered at hwirq 93
+[    1.384909] ledtrig-cpu: registered to indicate activity on CPUs
+[    1.621152] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.628312] 200a0000.serial: ttyS0 at MMIO 0x200a0000 (irq = 16, base_baud = 1625000) is a SPX
+[    1.634265] sysfs: cannot create duplicate filename '/class/tty/ttyS0'
+[    1.638198] CPU: 4 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.1.0-rc1-sprd+ #2 PREEMPT 
+[    1.638212] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    1.638217] Call trace:
+[    1.638220]  show_stack+0x18/0x24 (C)
+[    1.638235]  dump_stack_lvl+0x40/0x84
+[    1.638245]  dump_stack+0x18/0x24
+[    1.638252]  sysfs_warn_dup+0x68/0x84
+[    1.638261]  sysfs_do_create_link_sd+0x94/0xd8
+[    1.638269]  sysfs_create_link+0x34/0x48
+[    1.638275]  device_add_class_symlinks+0xb4/0x12c
+[    1.638284]  device_add+0x1b4/0x4b0
+[    1.638290]  device_register+0x20/0x30
+[    1.638297]  tty_register_device_attr+0x15c/0x274
+[    1.638306]  tty_port_register_device_attr_serdev+0x84/0xac
+[    1.638314]  serial_core_register_port+0x348/0x724
+[    1.638324]  serial_ctrl_register_port+0x10/0x1c
+[    1.638331]  uart_add_one_port+0x10/0x1c
+[    1.638336]  sprd_probe+0x280/0x320
+[    1.638345]  platform_probe+0x5c/0x9c
+[    1.638354]  really_probe+0x154/0x450
+[    1.638359]  __driver_probe_device+0xcc/0x1b0
+[    1.638368]  driver_probe_device+0x40/0x238
+[    1.638374]  __driver_attach+0xec/0x288
+[    1.638382]  bus_for_each_dev+0xec/0x144
+[    1.638390]  driver_attach+0x24/0x30
+[    1.638398]  bus_add_driver+0x14c/0x2a4
+[    1.638404]  driver_register+0x68/0x100
+[    1.638410]  __platform_driver_register+0x20/0x2c
+[    1.638416]  sprd_platform_driver_init+0x1c/0x28
+[    1.638424]  do_one_initcall+0xfc/0x27c
+[    1.638431]  do_initcall_level+0xa0/0xd4
+[    1.638437]  do_initcalls+0x54/0x9c
+[    1.638443]  do_basic_setup+0x20/0x2c
+[    1.638447]  kernel_init_freeable+0x144/0x31c
+[    1.638452]  kernel_init+0x20/0x258
+[    1.638464]  ret_from_fork+0x10/0x20
+[    1.638524] sprd_serial 200a0000.serial: Cannot register tty device on line 0
+[    1.762515] 200b0000.serial: ttyS1 at MMIO 0x200b0000 (irq = 17, base_baud = 1625000) is a SPX
+[    1.768400] sysfs: cannot create duplicate filename '/class/tty/ttyS1'
+[    1.772340] CPU: 4 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.1.0-rc1-sprd+ #2 PREEMPT 
+[    1.772353] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    1.772360] Call trace:
+[    1.772362]  show_stack+0x18/0x24 (C)
+[    1.772380]  dump_stack_lvl+0x40/0x84
+[    1.772389]  dump_stack+0x18/0x24
+[    1.772396]  sysfs_warn_dup+0x68/0x84
+[    1.772405]  sysfs_do_create_link_sd+0x94/0xd8
+[    1.772412]  sysfs_create_link+0x34/0x48
+[    1.772419]  device_add_class_symlinks+0xb4/0x12c
+[    1.772428]  device_add+0x1b4/0x4b0
+[    1.772433]  device_register+0x20/0x30
+[    1.772441]  tty_register_device_attr+0x15c/0x274
+[    1.772451]  tty_port_register_device_attr_serdev+0x84/0xac
+[    1.772458]  serial_core_register_port+0x348/0x724
+[    1.772468]  serial_ctrl_register_port+0x10/0x1c
+[    1.772475]  uart_add_one_port+0x10/0x1c
+[    1.772480]  sprd_probe+0x280/0x320
+[    1.772490]  platform_probe+0x5c/0x9c
+[    1.772498]  really_probe+0x154/0x450
+[    1.772505]  __driver_probe_device+0xcc/0x1b0
+[    1.772514]  driver_probe_device+0x40/0x238
+[    1.772519]  __driver_attach+0xec/0x288
+[    1.772527]  bus_for_each_dev+0xec/0x144
+[    1.772535]  driver_attach+0x24/0x30
+[    1.772543]  bus_add_driver+0x14c/0x2a4
+[    1.772550]  driver_register+0x68/0x100
+[    1.772555]  __platform_driver_register+0x20/0x2c
+[    1.772562]  sprd_platform_driver_init+0x1c/0x28
+[    1.772572]  do_one_initcall+0xfc/0x27c
+[    1.772579]  do_initcall_level+0xa0/0xd4
+[    1.772587]  do_initcalls+0x54/0x9c
+[    1.772593]  do_basic_setup+0x20/0x2c
+[    1.772599]  kernel_init_freeable+0x144/0x31c
+[    1.772605]  kernel_init+0x20/0x258
+[    1.772615]  ret_from_fork+0x10/0x20
+[    1.772677] sprd_serial 200b0000.serial: Cannot register tty device on line 1
+[    1.897132] printk: legacy console [ttynull0] enabled
+[    1.902220] platform 31000000.dpu: Adding to iommu group 0
+[    1.908576] /soc/dsi@31100000: Fixed dependency cycle(s) with /soc/dsi@31100000/panel@0
+[    1.914338] /soc/dsi@31100000/panel@0: Fixed dependency cycle(s) with /soc/dsi@31100000
+[    1.920916] sprd-generic-panel 31100000.dsi.0: supply power not found, using dummy regulator
+[    1.927499] sprd-dpu-drv 31000000.dpu: no disp_reset syscon, keeping stop handshake
+[    1.933448] sprd-drm-drv display-subsystem: bound 31000000.dpu (ops dpu_component_ops)
+[    1.939335] sprd-drm-drv display-subsystem: bound 31100000.dsi (ops dsi_component_ops)
+[    1.945590] [drm] Initialized sprd 1.0.0 for display-subsystem on minor 0
+[    2.205538] Console: switching to colour frame buffer device 90x100
+[    2.231655] sprd-drm-drv display-subsystem: [drm] fb0: sprddrmfb frame buffer device
+[    2.237481] sprd-generic-panel 31100000.dsi.0: panel lcd_nt36525c_boe_mipi_fhd: 720x1600, 4 lanes, format 0
+[    2.249652] loop: module loaded
+[    2.253151] sprd-spi 20150000.spi: error -ENODEV: request RX DMA channel failed!
+[    2.698665] sprd-spi 20150000.spi: failed to request dma, enter no dma mode, ret = -19
+[    2.705709] sprd-adi 64200000.spi: no hardware spinlock supplied
+[    2.710777] platform sc2730-adc.0.auto: DMA mask not set
+[    2.715230] platform sc2730-bltc.1.auto: DMA mask not set
+[    2.719439] platform sc2730-efuse.2.auto: DMA mask not set
+[    2.723670] platform sc2730-eic.3.auto: DMA mask not set
+[    2.728389] platform sc2730-pd.4.auto: DMA mask not set
+[    2.732990] platform sc2730-rtc.7.auto: DMA mask not set
+[    2.737301] platform sc2730-vibrator.8.auto: DMA mask not set
+[    2.744131] tun: Universal TUN/TAP device driver, 1.6
+[    2.748357] VFIO - User Level meta-driver version: 0.3
+[    2.753148] usbcore: registered new interface driver usb-storage
+[    2.758574] [NVT-ts] nvt_driver_init 2225: start
+[    2.762304] SPI driver NVT-ts has no spi_device_id for novatek,NVT-ts-spi
+[    2.766419] [NVT-ts] nvt_ts_probe 1525: start
+[    2.770080] [NVT-ts] nvt_ts_probe 1574: mode=0, max_speed_hz=9600000
+[    2.773944] [NVT-ts] nvt_parse_dt 1067: novatek,irq-gpio=fffffffffffffffe
+[    2.777873] [NVT-ts] nvt_parse_dt 1074: SWRST_N8_ADDR=0x03F0FE
+[    2.781529] [NVT-ts] nvt_parse_dt 1083: SPI_RD_FAST_ADDR=0x03F310
+[    2.806817] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    2.834841] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    2.862842] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    2.890846] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    2.918845] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    2.941758] [NVT-ts] nvt_ts_probe 1606: try to check from old chip ver trim address
+[    2.952363] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    2.978842] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    3.006833] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    3.034839] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    3.062836] [NVT-ts] nvt_ts_check_chip_ver_trim 1472: buf[1]=0x00, buf[2]=0x00, buf[3]=0x00, buf[4]=0x00, buf[5]=0x00, buf[6]=0x00
+[    3.085761] [NVT-ts] nvt_ts_probe 1609: chip is not identified
+[    3.089594] NVT-ts spi0.0: probe with driver NVT-ts failed with error -22
+[    3.093496] [NVT-ts] nvt_driver_init 2234: finished
+[    3.098543] sprd-rtc sc2730-rtc.7.auto: registered as rtc0
+[    3.102425] sprd-rtc sc2730-rtc.7.auto: setting system clock to 2026-11-27T18:56:56 UTC (1795805816)
+[    3.108361] i2c_dev: i2c /dev entries driver
+[    3.112826] ------------[ cut here ]------------
+[    3.116457] WARNING: lib/idr.c:86 at idr_alloc+0x5c/0x124, CPU#2: swapper/0/1
+[    3.121945] Modules linked in:
+[    3.123836] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.1.0-rc1-sprd+ #2 PREEMPT 
+[    3.129273] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    3.133014] pstate: 80400009 (Nzcv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.136766] pc : idr_alloc+0x5c/0x124
+[    3.140307] lr : i2c_add_numbered_adapter+0x50/0xa8
+[    3.143971] sp : ffffffc08006b7e0
+[    3.145859] x29: ffffffc08006b810 x28: 0000000000000000 x27: 0000000000000000
+[    3.151222] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    3.156657] x23: ffffffc081b7f000 x22: ffffff80810aade0 x21: ffffffc081ba6a60
+[    3.162003] x20: ffffff8080933410 x19: ffffff8081908080 x18: ffffffc080f497f8
+[    3.167439] x17: ffffffc080f497f8 x16: 0000000000000018 x15: 000000000000000f
+[    3.172785] x14: 000000000000000b x13: 0000008000000000 x12: 0000000000000000
+[    3.178230] x11: ffffff80810b6501 x10: ffffff80810db480 x9 : 0000000000000000
+[    3.183588] x8 : 610d7fc7f113e300 x7 : 006332692e303030 x6 : 3030303064303032
+[    3.189025] x5 : 736d705f61666669 x4 : 0000000000000cc0 x3 : 00000000ffffffee
+[    3.194355] x2 : 00000000ffffffed x1 : ffffff8081908080 x0 : ffffffc0819cb1d0
+[    3.199817] Call trace:
+[    3.201612]  idr_alloc+0x5c/0x124 (P)
+[    3.205066]  i2c_add_numbered_adapter+0x50/0xa8
+[    3.208717]  sprd_i2c_probe+0x2c0/0x3d8
+[    3.212260]  platform_probe+0x5c/0x9c
+[    3.215692]  really_probe+0x154/0x450
+[    3.219232]  __driver_probe_device+0xcc/0x1b0
+[    3.222858]  driver_probe_device+0x40/0x238
+[    3.226325]  __driver_attach+0xec/0x288
+[    3.229902]  bus_for_each_dev+0xec/0x144
+[    3.233461]  driver_attach+0x24/0x30
+[    3.235349]  bus_add_driver+0x14c/0x2a4
+[    3.238864]  driver_register+0x68/0x100
+[    3.242445]  __platform_driver_register+0x20/0x2c
+[    3.246030]  sprd_i2c_driver_init+0x1c/0x28
+[    3.249558]  do_one_initcall+0xfc/0x27c
+[    3.253109]  do_initcall_level+0xa0/0xd4
+[    3.256624]  do_initcalls+0x54/0x9c
+[    3.258478]  do_basic_setup+0x20/0x2c
+[    3.262019]  kernel_init_freeable+0x144/0x31c
+[    3.265607]  kernel_init+0x20/0x258
+[    3.267563]  ret_from_fork+0x10/0x20
+[    3.269416] ---[ end trace 0000000000000000 ]---
+[    3.273113] ------------[ cut here ]------------
+[    3.276820] couldn't get idr
+[    3.276878] WARNING: drivers/i2c/i2c-core-base.c:1633 at i2c_add_numbered_adapter+0x9c/0xa8, CPU#2: swapper/0/1
+[    3.284394] Modules linked in:
+[    3.286296] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.1.0-rc1-sprd+ #2 PREEMPT 
+[    3.291890] Tainted: [W]=WARN
+[    3.293771] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    3.297513] pstate: 20400009 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.301346] pc : i2c_add_numbered_adapter+0x9c/0xa8
+[    3.304951] lr : i2c_add_numbered_adapter+0x94/0xa8
+[    3.308623] sp : ffffffc08006b840
+[    3.310553] x29: ffffffc08006b840 x28: 0000000000000000 x27: 0000000000000000
+[    3.315881] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    3.321328] x23: ffffffc081b7f000 x22: ffffff80810aade0 x21: ffffffc081ba6a60
+[    3.326657] x20: 00000000ffffffea x19: ffffff8081908080 x18: 0000000000000000
+[    3.332097] x17: 000000000000000f x16: ffffffc080f497f8 x15: 0000000000000029
+[    3.337438] x14: 000000000000001b x13: ffffff80801a3080 x12: ffffffc07e1c4000
+[    3.342902] x11: ffffffc08157a0b8 x10: fffffffffffffff0 x9 : 610d7fc7f113e300
+[    3.348201] x8 : 00000000fffffff0 x7 : 7264692074656720 x6 : 74276e646c756f63
+[    3.353644] x5 : ffffffc081a55f60 x4 : ffffffc0812d10d9 x3 : 0000000000000000
+[    3.358990] x2 : 0000000000000f7a x1 : ffffff80801a3000 x0 : ffffff80ff748788
+[    3.364437] Call trace:
+[    3.366252]  i2c_add_numbered_adapter+0x9c/0xa8 (P)
+[    3.369780]  sprd_i2c_probe+0x2c0/0x3d8
+[    3.373358]  platform_probe+0x5c/0x9c
+[    3.376887]  really_probe+0x154/0x450
+[    3.380287]  __driver_probe_device+0xcc/0x1b0
+[    3.383916]  driver_probe_device+0x40/0x238
+[    3.387492]  __driver_attach+0xec/0x288
+[    3.390929]  bus_for_each_dev+0xec/0x144
+[    3.394481]  driver_attach+0x24/0x30
+[    3.396455]  bus_add_driver+0x14c/0x2a4
+[    3.399990]  driver_register+0x68/0x100
+[    3.403403]  __platform_driver_register+0x20/0x2c
+[    3.407044]  sprd_i2c_driver_init+0x1c/0x28
+[    3.410651]  do_one_initcall+0xfc/0x27c
+[    3.414066]  do_initcall_level+0xa0/0xd4
+[    3.417630]  do_initcalls+0x54/0x9c
+[    3.419579]  do_basic_setup+0x20/0x2c
+[    3.423083]  kernel_init_freeable+0x144/0x31c
+[    3.426610]  kernel_init+0x20/0x258
+[    3.428566]  ret_from_fork+0x10/0x20
+[    3.430515] ---[ end trace 0000000000000000 ]---
+[    3.434198] sprd-i2c 200d0000.i2c: add adapter failed
+[    3.437919] sprd-i2c 200d0000.i2c: probe with driver sprd-i2c failed with error -22
+[    3.444187] ------------[ cut here ]------------
+[    3.447804] couldn't get idr
+[    3.447857] WARNING: drivers/i2c/i2c-core-base.c:1633 at i2c_add_numbered_adapter+0x9c/0xa8, CPU#2: swapper/0/1
+[    3.455505] Modules linked in:
+[    3.457314] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.1.0-rc1-sprd+ #2 PREEMPT 
+[    3.463014] Tainted: [W]=WARN
+[    3.464916] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    3.468555] pstate: 20400009 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.472421] pc : i2c_add_numbered_adapter+0x9c/0xa8
+[    3.476080] lr : i2c_add_numbered_adapter+0x94/0xa8
+[    3.479635] sp : ffffffc08006b840
+[    3.481551] x29: ffffffc08006b840 x28: 0000000000000000 x27: 0000000000000000
+[    3.487004] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    3.492338] x23: ffffffc081b7f000 x22: ffffff80810aade0 x21: ffffffc081ba6a60
+[    3.497811] x20: 00000000ffffffea x19: ffffff8081908080 x18: ffffffc080f497f8
+[    3.503127] x17: 0000000000000001 x16: 0000000000000019 x15: 0000000000000004
+[    3.508582] x14: ffffffc081687c70 x13: 0000000000007fff x12: 0000000000000003
+[    3.513911] x11: 0000000000000003 x10: 0000000000000002 x9 : 610d7fc7f113e300
+[    3.519382] x8 : 00000000fffffff0 x7 : 7264692074656720 x6 : 74276e646c756f63
+[    3.524687] x5 : ffffffc081a56938 x4 : ffffffc0812d10d9 x3 : 0000000000000000
+[    3.530141] x2 : 0000000000000000 x1 : ffffffc08006b600 x0 : 0000000000000010
+[    3.535481] Call trace:
+[    3.537320]  i2c_add_numbered_adapter+0x9c/0xa8 (P)
+[    3.540984]  sprd_i2c_probe+0x2c0/0x3d8
+[    3.544521]  platform_probe+0x5c/0x9c
+[    3.547947]  really_probe+0x154/0x450
+[    3.551482]  __driver_probe_device+0xcc/0x1b0
+[    3.555079]  driver_probe_device+0x40/0x238
+[    3.558552]  __driver_attach+0xec/0x288
+[    3.562103]  bus_for_each_dev+0xec/0x144
+[    3.565691]  driver_attach+0x24/0x30
+[    3.567581]  bus_add_driver+0x14c/0x2a4
+[    3.571108]  driver_register+0x68/0x100
+[    3.574649]  __platform_driver_register+0x20/0x2c
+[    3.578267]  sprd_i2c_driver_init+0x1c/0x28
+[    3.581803]  do_one_initcall+0xfc/0x27c
+[    3.585355]  do_initcall_level+0xa0/0xd4
+[    3.588893]  do_initcalls+0x54/0x9c
+[    3.590745]  do_basic_setup+0x20/0x2c
+[    3.594278]  kernel_init_freeable+0x144/0x31c
+[    3.597892]  kernel_init+0x20/0x258
+[    3.599844]  ret_from_fork+0x10/0x20
+[    3.601695] ---[ end trace 0000000000000000 ]---
+[    3.605405] sprd-i2c 200e0000.i2c: add adapter failed
+[    3.609173] sprd-i2c 200e0000.i2c: probe with driver sprd-i2c failed with error -22
+[    3.615263] ------------[ cut here ]------------
+[    3.619037] couldn't get idr
+[    3.619093] WARNING: drivers/i2c/i2c-core-base.c:1633 at i2c_add_numbered_adapter+0x9c/0xa8, CPU#2: swapper/0/1
+[    3.626612] Modules linked in:
+[    3.628535] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.1.0-rc1-sprd+ #2 PREEMPT 
+[    3.634171] Tainted: [W]=WARN
+[    3.636019] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    3.639780] pstate: 20400009 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.643644] pc : i2c_add_numbered_adapter+0x9c/0xa8
+[    3.647188] lr : i2c_add_numbered_adapter+0x94/0xa8
+[    3.650855] sp : ffffffc08006b840
+[    3.652763] x29: ffffffc08006b840 x28: 0000000000000000 x27: 0000000000000000
+[    3.658093] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    3.663555] x23: ffffffc081b7f000 x22: ffffff80810aade0 x21: ffffffc081ba6a60
+[    3.668861] x20: 00000000ffffffea x19: ffffff8081908080 x18: ffffffc080f497f8
+[    3.674323] x17: 0000000000000001 x16: 000000000000001a x15: 0000000000000004
+[    3.679642] x14: ffffffc081687c70 x13: 0000000000007fff x12: 0000000000000003
+[    3.685091] x11: 0000000000000003 x10: 0000000000000002 x9 : 610d7fc7f113e300
+[    3.690414] x8 : 00000000fffffff0 x7 : 7264692074656720 x6 : 74276e646c756f63
+[    3.695866] x5 : ffffffc081a57310 x4 : ffffffc0812d10d9 x3 : 0000000000000000
+[    3.701168] x2 : 0000000000000000 x1 : ffffffc08006b600 x0 : 0000000000000010
+[    3.706629] Call trace:
+[    3.708468]  i2c_add_numbered_adapter+0x9c/0xa8 (P)
+[    3.712021]  sprd_i2c_probe+0x2c0/0x3d8
+[    3.715562]  platform_probe+0x5c/0x9c
+[    3.719105]  really_probe+0x154/0x450
+[    3.722562]  __driver_probe_device+0xcc/0x1b0
+[    3.726103]  driver_probe_device+0x40/0x238
+[    3.729701]  __driver_attach+0xec/0x288
+[    3.733233]  bus_for_each_dev+0xec/0x144
+[    3.736725]  driver_attach+0x24/0x30
+[    3.738691]  bus_add_driver+0x14c/0x2a4
+[    3.742256]  driver_register+0x68/0x100
+[    3.745033]  __platform_driver_register+0x20/0x2c
+[    3.749376]  sprd_i2c_driver_init+0x1c/0x28
+[    3.751791]  do_one_initcall+0xfc/0x27c
+[    3.754053]  do_initcall_level+0xa0/0xd4
+[    3.756700]  do_initcalls+0x54/0x9c
+[    3.761231]  do_basic_setup+0x20/0x2c
+[    3.765167]  kernel_init_freeable+0x144/0x31c
+[    3.767412]  kernel_init+0x20/0x258
+[    3.771341]  ret_from_fork+0x10/0x20
+[    3.773470] ---[ end trace 0000000000000000 ]---
+[    3.777803] sprd-i2c 200f0000.i2c: add adapter failed
+[    3.781911] sprd-i2c 200f0000.i2c: probe with driver sprd-i2c failed with error -22
+[    4.600762] ------------[ cut here ]------------
+[    4.604521] couldn't get idr
+[    4.604576] WARNING: drivers/i2c/i2c-core-base.c:1633 at i2c_add_numbered_adapter+0x9c/0xa8, CPU#2: swapper/0/1
+[    4.612101] Modules linked in:
+[    4.614020] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.1.0-rc1-sprd+ #2 PREEMPT 
+[    4.619674] Tainted: [W]=WARN
+[    4.621492] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    4.625254] pstate: 20400009 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.629117] pc : i2c_add_numbered_adapter+0x9c/0xa8
+[    4.632653] lr : i2c_add_numbered_adapter+0x94/0xa8
+[    4.636318] sp : ffffffc08006b840
+[    4.638227] x29: ffffffc08006b840 x28: 0000000000000000 x27: 0000000000000000
+[    4.643559] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    4.648988] x23: ffffffc081b7f000 x22: ffffff80810aade0 x21: ffffffc081ba6a60
+[    4.654300] x20: 00000000ffffffea x19: ffffff8081908080 x18: 0000000000000001
+[    4.659760] x17: 0000000000000001 x16: 000000000000001b x15: 0000000000000004
+[    4.665078] x14: ffffffc081687c70 x13: 0000000000007fff x12: 0000000000000003
+[    4.670526] x11: 0000000000000003 x10: 0000000000000002 x9 : 610d7fc7f113e300
+[    4.675862] x8 : 00000000fffffff0 x7 : 7264692074656720 x6 : 74276e646c756f63
+[    4.681300] x5 : ffffffc081a57ce8 x4 : ffffffc0812d10d9 x3 : 0000000000000000
+[    4.686654] x2 : 0000000000000000 x1 : ffffffc08006b600 x0 : 0000000000000010
+[    4.692105] Call trace:
+[    4.693943]  i2c_add_numbered_adapter+0x9c/0xa8 (P)
+[    4.697539]  sprd_i2c_probe+0x2c0/0x3d8
+[    4.701064]  platform_probe+0x5c/0x9c
+[    4.704614]  really_probe+0x154/0x450
+[    4.708101]  __driver_probe_device+0xcc/0x1b0
+[    4.711647]  driver_probe_device+0x40/0x238
+[    4.715213]  __driver_attach+0xec/0x288
+[    4.718739]  bus_for_each_dev+0xec/0x144
+[    4.722212]  driver_attach+0x24/0x30
+[    4.724180]  bus_add_driver+0x14c/0x2a4
+[    4.727726]  driver_register+0x68/0x100
+[    4.731172]  __platform_driver_register+0x20/0x2c
+[    4.734804]  sprd_i2c_driver_init+0x1c/0x28
+[    4.738411]  do_one_initcall+0xfc/0x27c
+[    4.741877]  do_initcall_level+0xa0/0xd4
+[    4.745414]  do_initcalls+0x54/0x9c
+[    4.747353]  do_basic_setup+0x20/0x2c
+[    4.750886]  kernel_init_freeable+0x144/0x31c
+[    4.754360]  kernel_init+0x20/0x258
+[    4.756310]  ret_from_fork+0x10/0x20
+[    4.758254] ---[ end trace 0000000000000000 ]---
+[    4.761968] sprd-i2c 20100000.i2c: add adapter failed
+[    4.765549] sprd-i2c 20100000.i2c: probe with driver sprd-i2c failed with error -22
+[    4.771808] ------------[ cut here ]------------
+[    4.775462] couldn't get idr
+[    4.775518] WARNING: drivers/i2c/i2c-core-base.c:1633 at i2c_add_numbered_adapter+0x9c/0xa8, CPU#2: swapper/0/1
+[    4.783160] Modules linked in:
+[    4.785075] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.1.0-rc1-sprd+ #2 PREEMPT 
+[    4.790709] Tainted: [W]=WARN
+[    4.792592] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    4.796296] pstate: 20400009 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.800072] pc : i2c_add_numbered_adapter+0x9c/0xa8
+[    4.803728] lr : i2c_add_numbered_adapter+0x94/0xa8
+[    4.807355] sp : ffffffc08006b840
+[    4.809177] x29: ffffffc08006b840 x28: 0000000000000000 x27: 0000000000000000
+[    4.814640] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    4.819941] x23: ffffffc081b7f000 x22: ffffff80810aade0 x21: ffffffc081ba6a60
+[    4.825402] x20: 00000000ffffffea x19: ffffff8081908080 x18: 000000000000000d
+[    4.830769] x17: 000000000000001c x16: 000000000000001c x15: 0000000000000004
+[    4.836202] x14: ffffffc081687c70 x13: 0000000000007fff x12: 0000000000000003
+[    4.841567] x11: 0000000000000003 x10: 0000000000000002 x9 : 610d7fc7f113e300
+[    4.846993] x8 : 00000000fffffff0 x7 : 7264692074656720 x6 : 74276e646c756f63
+[    4.852383] x5 : ffffffc081a586c0 x4 : ffffffc0812d10d9 x3 : 0000000000000000
+[    4.857774] x2 : 0000000000000000 x1 : ffffffc08006b600 x0 : 0000000000000010
+[    4.863177] Call trace:
+[    4.864929]  i2c_add_numbered_adapter+0x9c/0xa8 (P)
+[    4.868612]  sprd_i2c_probe+0x2c0/0x3d8
+[    4.872169]  platform_probe+0x5c/0x9c
+[    4.875577]  really_probe+0x154/0x450
+[    4.879120]  __driver_probe_device+0xcc/0x1b0
+[    4.882752]  driver_probe_device+0x40/0x238
+[    4.886233]  __driver_attach+0xec/0x288
+[    4.889787]  bus_for_each_dev+0xec/0x144
+[    4.893349]  driver_attach+0x24/0x30
+[    4.895324]  bus_add_driver+0x14c/0x2a4
+[    4.898742]  driver_register+0x68/0x100
+[    4.902294]  __platform_driver_register+0x20/0x2c
+[    4.905920]  sprd_i2c_driver_init+0x1c/0x28
+[    4.909386]  do_one_initcall+0xfc/0x27c
+[    4.912940]  do_initcall_level+0xa0/0xd4
+[    4.916526]  do_initcalls+0x54/0x9c
+[    4.918442]  do_basic_setup+0x20/0x2c
+[    4.921889]  kernel_init_freeable+0x144/0x31c
+[    4.925485]  kernel_init+0x20/0x258
+[    4.927447]  ret_from_fork+0x10/0x20
+[    4.929390] ---[ end trace 0000000000000000 ]---
+[    4.932998] sprd-i2c 20210000.i2c: add adapter failed
+[    4.936790] sprd-i2c 20210000.i2c: probe with driver sprd-i2c failed with error -22
+[    4.942903] ------------[ cut here ]------------
+[    4.946673] couldn't get idr
+[    4.946728] WARNING: drivers/i2c/i2c-core-base.c:1633 at i2c_add_numbered_adapter+0x9c/0xa8, CPU#2: swapper/0/1
+[    4.954295] Modules linked in:
+[    4.956192] CPU: 2 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.1.0-rc1-sprd+ #2 PREEMPT 
+[    4.961928] Tainted: [W]=WARN
+[    4.963715] Hardware name: Spreadtrum UMS9230 4H10 Board (DT)
+[    4.967428] pstate: 20400009 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    4.971297] pc : i2c_add_numbered_adapter+0x9c/0xa8
+[    4.974866] lr : i2c_add_numbered_adapter+0x94/0xa8
+[    4.978515] sp : ffffffc08006b840
+[    4.980450] x29: ffffffc08006b840 x28: 0000000000000000 x27: 0000000000000000
+[    4.985811] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+[    4.991252] x23: ffffffc081b7f000 x22: ffffff80810aade0 x21: ffffffc081ba6a60
+[    4.996634] x20: 00000000ffffffea x19: ffffff8081908080 x18: 0000000000000001
+[    5.002061] x17: 0000000000000001 x16: 000000000000001d x15: 0000000000000004
+[    5.007452] x14: ffffffc081687c70 x13: 0000000000007fff x12: 0000000000000003
+[    5.012852] x11: 0000000000000003 x10: 0000000000000002 x9 : 610d7fc7f113e300
+[    5.018257] x8 : 00000000fffffff0 x7 : 7264692074656720 x6 : 74276e646c756f63
+[    5.023646] x5 : ffffffc081a59098 x4 : ffffffc0812d10d9 x3 : 0000000000000000
+[    5.029073] x2 : 0000000000000000 x1 : ffffffc08006b600 x0 : 0000000000000010
+[    5.034417] Call trace:
+[    5.036249]  i2c_add_numbered_adapter+0x9c/0xa8 (P)
+[    5.039907]  sprd_i2c_probe+0x2c0/0x3d8
+[    5.043359]  platform_probe+0x5c/0x9c
+[    5.046903]  really_probe+0x154/0x450
+[    5.050428]  __driver_probe_device+0xcc/0x1b0
+[    5.053903]  driver_probe_device+0x40/0x238
+[    5.057486]  __driver_attach+0xec/0x288
+[    5.061061]  bus_for_each_dev+0xec/0x144
+[    5.064499]  driver_attach+0x24/0x30
+[    5.066467]  bus_add_driver+0x14c/0x2a4
+[    5.070017]  driver_register+0x68/0x100
+[    5.073541]  __platform_driver_register+0x20/0x2c
+[    5.077100]  sprd_i2c_driver_init+0x1c/0x28
+[    5.080704]  do_one_initcall+0xfc/0x27c
+[    5.084249]  do_initcall_level+0xa0/0xd4
+[    5.087720]  do_initcalls+0x54/0x9c
+[    5.089665]  do_basic_setup+0x20/0x2c
+[    5.093225]  kernel_init_freeable+0x144/0x31c
+[    5.096732]  kernel_init+0x20/0x258
+[    5.098683]  ret_from_fork+0x10/0x20
+[    5.100652] ---[ end trace 0000000000000000 ]---
+[    5.104403] sprd-i2c 20220000.i2c: add adapter failed
+[    5.108091] sprd-i2c 20220000.i2c: probe with driver sprd-i2c failed with error -22
+[    5.116029] device-mapper: uevent: version 1.0.3
+[    5.120061] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    5.127922] ufshcd-sprd 20200000.ufs: probe entry (of_id sprd,ums9230-ufs)
+[    5.133335] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    5.140873] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vcc-supply regulator, assuming enabled
+[    5.146741] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+[    5.152500] ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    5.160089] ufshcd-sprd 20200000.ufs: ufs host reset!
+[    5.165776] mmc0: SDHCI controller on 201b0000.mmc [201b0000.mmc] using ADMA 64-bit
+[    5.169548] scsi host0: ufshcd
+[    5.262878] ufshcd-sprd 20200000.ufs: ufshcd_is_wb_buf_lifetime_available: WB buf lifetime is exhausted 0x0B
+[    5.270132] mmc0: new UHS-I speed SDR104 SDIO card at address 8800
+[    5.307852] ufshcd-sprd 20200000.ufs: ufshcd_pltfrm_init() = 0
+[    5.308591] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[    5.314101] usbcore: registered new interface driver usbhid
+[    5.321336] usbhid: USB HID core driver
+[    5.322061] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[    5.330109] IPVS: Registered protocols ()
+[    5.333479] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[    5.334827] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    5.342959] scsi 0:0:0:0: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[    5.346086] IPVS: ipvs loaded.
+[    5.353543] sd 0:0:0:0: [sda] 15620096 4096-byte logical blocks: (64.0 GB/59.6 GiB)
+[    5.353560] NET: Registered PF_INET6 protocol family
+[    5.353664] scsi 0:0:0:1: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[    5.355869] scsi 0:0:0:2: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[    5.356365] sd 0:0:0:1: [sdb] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[    5.356681] sd 0:0:0:1: [sdb] Write Protect is off
+[    5.356691] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    5.357261] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.357470] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    5.357476] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    5.358391] sd 0:0:0:2: [sdc] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[    5.358513] sd 0:0:0:2: [sdc] Write Protect is off
+[    5.358524] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    5.358731] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.358834] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    5.358843] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    5.359969] sd 0:0:0:0: [sda] Write Protect is off
+[    5.365913] Segment Routing with IPv6
+[    5.369631] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    5.375183] In-situ OAM (IOAM) with IPv6
+[    5.380809] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.384367] NET: Registered PF_PACKET protocol family
+[    5.388287] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    5.393741] 9pnet: Installing 9P2000 support
+[    5.397317] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    5.399077] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    5.401347] Key type dns_resolver registered
+[    5.414468] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    5.493141]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34 sda35 sda36 sda37 sda38 sda39 sda40 sda41 sda42 sda43 sda44 sda45 sda46 sda47 sda48 sda49 sda50 sda51 sda52 sda53 sda54 sda55 sda56 sda57 sda58 sda59 sda60 sda61 sda62 sda63 sda64 sda65 sda66 sda67 sda68
+[    5.538828] sd 0:0:0:0: [sda] Attached SCSI disk
+[    5.729788] random: crng init done
+[    6.218096] registered taskstats version 1
+[    6.222292] Loading compiled-in X.509 certificates
+[    6.232125] Demotion targets for Node 0: null
+[    6.236516] Key type .fscrypt registered
+[    6.240432] Key type fscrypt-provisioning registered
+[   10.562100] platform 3a000000.isp: Adding to iommu group 1
+[   10.569331] sprd-usb2-phy 64570000.phy: usb33: vddusb33 was 0x0
+[   10.573387] sprd-usb2-phy 64570000.phy: usb33: vddusb33 already up
+[   10.577365] sprd-usb2-phy 64570000.phy: usb33: chgr_det was 0x0
+[   10.582262] sprd-usb2-phy 64570000.phy: usb33: chgr_det now 0x1
+[   10.586200] musb-hdrc musb-hdrc.10.auto: peripheral mode: UTMI phy powered + device mode
+[   10.593871] sprd-mailbox 641c0000.mailbox: spurious inbox interrupt
+[   10.596936] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[   10.603288] PM: genpd: Disabling unused power domains
+[   10.607532] ALSA device list:
+[   10.609755]   No soundcards found.
+[   10.655989] diag: kernel: drivers initialized
+[   10.660360] Freeing unused kernel memory: 1152K
+[   10.664536] diag: kernel: starting /init
+[   10.668428] Run /init as init process
+[   10.668442]   with arguments:
+[   10.668454]     /init
+[   10.668463]   with environment:
+[   10.668471]     HOME=/
+[   10.668480]     TERM=linux
+[   10.668489]     lcd_id=ID36525
+[   10.668498]     lcd_name=lcd_nt36525c_boe_mipi_fhd
+[   10.668509]     lcd_base=9e000000
+[   10.668518]     lcd_size=1600x720
+[   10.668527]     logo_bpix=24
+[   10.668534]     cit_tp=0x00
+[   10.668542]     sysdump_magic=80001000
+[   10.668551]     sysdump_re_flag=1
+[   10.668559]     modem=shutdown
+[   10.668568]     ltemode=lcsfb
+[   10.668576]     crystal=6
+[   10.668584]     band_id=XT2227-1
+[   10.668592]     buildvariant=user
+[   10.668600]     bootcause=Reboot into normal
+[   10.668610]     sensor_name=ltr569,
+[   10.668617]     tspl=538ms
+[   10.668624]     tsml=130ms
+[   10.668633]     tuboot=4869ms
+[   10.669311] H71-INIT: logsave up (pid 1, waiting 30 s, ring monitor on)
+[   10.673779] H71-INIT: devtmpfs mounted on /dev
+[   10.678026] H71-INIT: sysfs mounted on /sys
+[   10.682136] H71-INIT: proc mounted on /proc
+[   10.686327] H71-INIT: wdt ctrl=0xe load=0x5a0000 cnt=0x59ccc4 raw=0
+[   10.691115] H71-INIT: write /sys/kernel/config/usb_gadget/h71/configs/c.1/maxpower failed (2)
+[   10.697853] H71-INIT: gadget bound to UDC musb-hdrc.10.auto - CDC-ACM live
+[   10.702237] H71-INIT: musb+00 00 f0 00 00 00 00 ff ff fe ff 00 f7 00 00 0f 00 
+[   10.708462] H71-INIT: musb+10 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00 33 
+[   10.714570] H71-INIT: musb+20 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   10.720771] H71-INIT: musb+30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   10.726887] H71-INIT: musb+40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   10.733065] H71-INIT: musb+50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   10.739192] H71-INIT: musb+60 98 00 10 10 50 0f 52 0f 00 00 00 00 00 02 00 00 
+[   10.745327] H71-INIT: musb+70 00 00 00 00 00 00 00 00 ff 8d 5c 3c 80 77 72 00 
+[   10.751615] H71-INIT: anlg+00 00 00 00 00 00 00 01 1c 00 00 00 00 00 00 00 00 
+[   10.757684] H71-INIT: anlg+10 c0 d1 f3 04 00 04 00 00 00 00 00 00 00 00 00 00 
+[   10.763918] H71-INIT: anlg+20 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   10.770103] H71-INIT: aonapb+130 00 00 00 00 e1 58 01 10 ab ff a3 00 ff 07 04 04 
+[   10.776412] H71-INIT: aonapb+200 33 31 07 00 00 00 00 01 0a 00 00 40 00 00 00 00 
+[   10.782755] H71-INIT: irqs:  32:        242          0          0          0          0          0          0          0    GICv3 179 Level     ufshcd
+[   10.791310] H71-INIT: irqs:  36:          2          0          0          0          0          0          0          0    GICv3 101 Level     musb-hdrc.10.auto
+[   10.802726] H71-INIT: sysdumpdb is /dev/sda58 (2560 blocks)
+[   11.007410] H71-UFS[1]: 5,88,0,-;Kernel command line: androidboot.vbmeta.digest=efb0e5efdfe43e086b2cc7fa2c60e05e483cfe5963cc6f66ab410821ba4cda7c androidboot.vbmeta.invalidate_on_error=yes androidboot.veritymode=enforcing androidboot.slot_suffix=_b androidboot.force_normal_boot=1 androidboot.boot_devices=soc/soc:ap-apb/20200000.ufs bootcause="Reboot into normal" sensor_name=ltr569, tspl=538ms tsml=130ms tuboot=4869ms 
+[   11.007410] 
+[   11.031407] H71-UFS[2]: 5,227,947266,-;SCSI subsystem initialized
+[   11.031407] 
+[   11.035763] H71-UFS[3]: 6,276,1351986,-;Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[   11.035763] 
+[   11.042542] H71-UFS[4]: 4,366,1920916,-;sprd-generic-panel 31100000.dsi.0: supply power not found, using dummy regulator
+[   11.042542]  SUBSYSTEM=mipi-dsi
+[   11.042542]  DEVICE=+mipi-dsi:31100000.dsi.0
+[   11.042542] 
+[   11.051903] H71-UFS[5]: 6,726,5127922,-;ufshcd-sprd 20200000.ufs: probe entry (of_id sprd,ums9230-ufs)
+[   11.051903]  SUBSYSTEM=platform
+[   11.051903]  DEVICE=+platform:20200000.ufs
+[   11.051903] 
+[   11.058244] H71-UFS[6]: 6,727,5133335,-;ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[   11.058244]  SUBSYSTEM=platform
+[   11.058244]  DEVICE=+platform:20200000.ufs
+[   11.058244] 
+[   11.066880] H71-UFS[7]: 6,728,5140873,-;ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vcc-supply regulator, assuming enabled
+[   11.066880]  SUBSYSTEM=platform
+[   11.066880]  DEVICE=+platform:20200000.ufs
+[   11.066880] 
+[   11.075522] H71-UFS[8]: 6,729,5146741,-;ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+[   11.075522]  SUBSYSTEM=platform
+[   11.075522]  DEVICE=+platform:20200000.ufs
+[   11.075522] 
+[   11.084120] H71-UFS[9]: 6,730,5152500,-;ufshcd-sprd 20200000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[   11.084120]  SUBSYSTEM=platform
+[   11.084120]  DEVICE=+platform:20200000.ufs
+[   11.084120] 
+[   11.092708] H71-UFS[10]: 6,731,5160089,-;ufshcd-sprd 20200000.ufs: ufs host reset!
+[   11.092708]  SUBSYSTEM=platform
+[   11.092708]  DEVICE=+platform:20200000.ufs
+[   11.092708] 
+[   11.099060] H71-UFS[11]: 6,733,5169548,-;scsi host0: ufshcd
+[   11.099060]  SUBSYSTEM=scsi
+[   11.099060]  DEVICE=+scsi:host0
+[   11.099060] 
+scsi
+[   11.135003]  DEVICE=+scsi:0:0:0:49456
+[   11.135003] 
+[   11.143498] H71-UFS[17]: 5,744,5342959,-;scsi 0:0:0:0: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[   11.143498]  SUBSYSTEM=scsi
+[   11.143498]  DEVICE=+scsi:0:0:0:0
+[   11.143498] 
+[   11.151833] H71-UFS[18]: 5,746,5353543,-;sd 0:0:0:0: [sda] 15620096 4096-byte logical blocks: (64.0 GB/59.6 GiB)
+[   11.151833]  SUBSYSTEM=scsi
+[   11.151833]  DEVICE=+scsi:0:0:0:0
+[   11.151833] 
+[   11.158334] H71-UFS[19]: 5,748,5353664,-;scsi 0:0:0:1: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[   11.158334]  SUBSYSTEM=scsi
+[   11.158334]  DEVICE=+scsi:0:0:0:1
+[   11.158334] 
+[   11.166691] H71-UFS[20]: 5,749,5355869,-;scsi 0:0:0:2: Direct-Access     SAMSUNG  KM5P9001DM-B424  0300 PQ: 0 ANSI: 6
+[   11.166691]  SUBSYSTEM=scsi
+[   11.166691]  DEVICE=+scsi:0:0:0:2
+[   11.166691] 
+[   11.175131] H71-UFS[21]: 5,750,5356365,-;sd 0:0:0:1: [sdb] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[   11.175131]  SUBSYSTEM=scsi
+[   11.175131]  DEVICE=+scsi:0:0:0:1
+[   11.175131] 
+[   11.181602] H71-UFS[22]: 5,751,5356681,-;sd 0:0:0:1: [sdb] Write Protect is off
+[   11.181602]  SUBSYSTEM=scsi
+[   11.181602]  DEVICE=+scsi:0:0:0:1
+[   11.181602] 
+[   11.187853] H71-UFS[23]: 7,752,5356691,-;sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[   11.187853]  SUBSYSTEM=scsi
+[   11.187853]  DEVICE=+scsi:0:0:0:1
+[   11.187853] 
+[   11.194087] H71-UFS[24]: 5,753,5357261,-;sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   11.194087]  SUBSYSTEM=scsi
+[   11.194087]  DEVICE=+scsi:0:0:0:1
+[   11.194087] 
+[   11.202476] H71-UFS[25]: 6,754,5357470,-;sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[   11.202476]  SUBSYSTEM=scsi
+[   11.202476]  DEVICE=+scsi:0:0:0:1
+[   11.202476] 
+[   11.208983] H71-UFS[26]: 6,755,5357476,-;sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[   11.208983]  SUBSYSTEM=scsi
+[   11.208983]  DEVICE=+scsi:0:0:0:1
+[   11.208983] 
+[   11.215322] H71-UFS[27]: 5,756,5358391,-;sd 0:0:0:2: [sdc] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[   11.215322]  SUBSYSTEM=scsi
+[   11.215322]  DEVICE=+scsi:0:0:0:2
+[   11.215322] 
+[   11.221838] H71-UFS[28]: 5,757,5358513,-;sd 0:0:0:2: [sdc] Write Protect is off
+[   11.221838]  SUBSYSTEM=scsi
+[   11.221838]  DEVICE=+scsi:0:0:0:2
+[   11.221838] 
+[   11.228118] H71-UFS[29]: 7,758,5358524,-;sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[   11.228118]  SUBSYSTEM=scsi
+[   11.228118]  DEVICE=+scsi:0:0:0:2
+[   11.228118] 
+[   11.234348] H71-UFS[30]: 5,759,5358731,-;sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   11.234348]  SUBSYSTEM=scsi
+[   11.234348]  DEVICE=+scsi:0:0:0:2
+[   11.234348] 
+[   11.242851] H71-UFS[31]: 6,760,5358834,-;sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[   11.242851]  SUBSYSTEM=scsi
+[   11.242851]  DEVICE=+scsi:0:0:0:2
+[   11.242851] 
+[   11.249226] H71-UFS[32]: 6,761,5358843,-;sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[   11.249226]  SUBSYSTEM=scsi
+[   11.249226]  DEVICE=+scsi:0:0:0:2
+[   11.249226] 
+[   11.255561] H71-UFS[33]: 5,762,5359969,-;sd 0:0:0:0: [sda] Write Protect is off
+[   11.255561]  SUBSYSTEM=scsi
+[   11.255561]  DEVICE=+scsi:0:0:0:0
+[   11.255561] 
+[   11.261860] H71-UFS[34]: 7,764,5369631,-;sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[   11.261860]  SUBSYSTEM=scsi
+[   11.261860]  DEVICE=+scsi:0:0:0:0
+[   11.261860] 
+[   11.268101] H71-UFS[35]: 5,766,5380809,-;sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   11.268101]  SUBSYSTEM=scsi
+[   11.268101]  DEVICE=+scsi:0:0:0:0
+[   11.268101] 
+[   11.276578] H71-UFS[36]: 6,768,5388287,-;sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[   11.276578]  SUBSYSTEM=scsi
+[   11.276578]  DEVICE=+scsi:0:0:0:0
+[   11.276578] 
+[   11.282995] H71-UFS[37]: 6,770,5397317,-;sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[   11.282995]  SUBSYSTEM=scsi
+[   11.282995]  DEVICE=+scsi:0:0:0:0
+[   11.282995] 
+[   11.289325] H71-UFS[38]: 5,771,5399077,-;sd 0:0:0:1: [sdb] Attached SCSI disk
+[   11.289325]  SUBSYSTEM=scsi
+[   11.289325]  DEVICE=+scsi:0:0:0:1
+[   11.289325] 
+[   11.295625] H71-UFS[39]: 5,773,5414468,-;sd 0:0:0:2: [sdc] Attached SCSI disk
+[   11.295625]  SUBSYSTEM=scsi
+[   11.295625]  DEVICE=+scsi:0:0:0:2
+[   11.295625] 
+[   11.301823] H71-UFS[40]: 5,775,5538828,-;sd 0:0:0:0: [sda] Attached SCSI disk
+[   11.301823]  SUBSYSTEM=scsi
+[   11.301823]  DEVICE=+scsi:0:0:0:0
+[   11.301823] 
+[   20.878469] sprd-agdsp audio-dsp: sync_state() pending due to 56750000.audio-codec
+[   20.878507] sprd-power-controller 64020000.syscon:power-controller: sync_state() pending due to 23100000.gpu
+[   20.878537] sprd-power-controller 64020000.syscon:power-controller: sync_state() pending due to wcn
+[   41.359081] H71-UFS: 40 matching lines during the wait
+[   41.363164] H71-INIT: wait done, collecting the kernel ring
+[   41.368860] H71-INIT: ring is 68361 bytes
+[   41.381375] H71-INIT: saved 68361 bytes to sysdumpdb +0x100000 and +0x200000
+[   41.386151] H71-INIT: merged dtb 191334 bytes to sysdumpdb +0x800000
+[   41.390692] H71-XRAY: platform 20200000.ufs EXISTS
+[   41.394922] H71-XRAY: driver bound YES
+[   41.398909] H71-XRAY: ufshcd-sprd driver dir EXISTS
+[   41.403127] H71-XRAY: /dev/sda EXISTS, /dev/block absent
+[   41.407287] H71-XRAY: scsi_host EXISTS, block class EXISTS
+[   41.411652] H71-INIT: musb+00 0a f0 00 00 00 00 ff ff fe ff 08 f7 a0 06 00 00 
+[   41.417781] H71-INIT: musb+10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 df 
+[   41.424483] H71-INIT: musb+20 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   41.431638] H71-INIT: musb+30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   41.439266] H71-INIT: musb+40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   41.449224] H71-INIT: musb+50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   41.454776] H71-INIT: musb+60 99 00 00 00 00 00 00 00 00 00 00 00 00 02 00 00 
+[   41.460330] H71-INIT: musb+70 00 00 00 00 00 00 00 00 ff 8d 5c 3c 80 77 72 00 
+[   41.465902] H71-INIT: anlg+00 00 00 00 00 00 00 01 1c 00 00 00 00 00 00 00 00 
+[   41.471387] H71-INIT: anlg+10 c0 d1 f3 04 00 04 00 00 00 00 00 00 00 00 00 00 
+[   41.479022] H71-INIT: anlg+20 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   41.484450] H71-INIT: aonapb+130 00 00 00 00 e1 58 01 10 ab ff a3 00 ff 07 04 04 
+[   41.492660] H71-INIT: aonapb+200 33 31 07 00 00 00 00 01 0a 00 00 40 00 00 00 00 
+[   41.498757] H71-INIT: irqs:  32:        248          0          0          0          0          0          0          0    GICv3 179 Level     ufshcd
+[   41.509786] H71-INIT: irqs:  36:         51          0          0          0          0          0          0          0    GICv3 101 Level     musb-hdrc.10.auto
+[   41.520626] H71-INIT: PARKED - power-hold to recover
+[   41.527641] H71-INIT: ttyGS0 open - USB serial live
+[   41.533213] H71-INIT: serial shell spawned (pid 132)
+[   41.539000] H71-INIT: saver pid 133 (1 s ring saves)
+[   41.596851] H71-INIT: saver ok (70553 B/s)
+[   42.125964] vddldo2: disabling
+[   51.549529] H71-INIT: parked, wdt 29 s left
+[   61.557342] H71-INIT: parked, wdt 29 s left
+[   71.565099] H71-INIT: parked, wdt 29 s left
+[   81.573153] H71-INIT: parked, wdt 29 s left
+[   91.581152] H71-INIT: parked, wdt 29 s left
+[  101.588830] H71-INIT: parked, wdt 29 s left
+[  111.596424] H71-INIT: parked, wdt 29 s left
+[  121.603829] H71-INIT: parked, wdt 29 s left
+[  131.611634] H71-INIT: parked, wdt 29 s left
+[  141.619066] H71-INIT: parked, wdt 29 s left
+[  151.626479] H71-INIT: parked, wdt 29 s left
+[  161.633961] H71-INIT: parked, wdt 29 s left
+[  171.641187] H71-INIT: parked, wdt 29 s left
+[  181.648667] H71-INIT: parked, wdt 29 s left
+[  191.656244] H71-INIT: parked, wdt 29 s left
+[  201.663772] H71-INIT: parked, wdt 29 s left
+~ # [6n

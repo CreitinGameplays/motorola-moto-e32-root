@@ -1,0 +1,52 @@
+2026-11-05 - test 31 (kmsg painter + CON_ANYTIME + status overlay, panic
+net removed): the panel log works from early boot, and the trace caught the
+device-level killer red-handed.
+
+Photo: 20261105_173131.jpg (next to this file; OCR by Gemini, user-checked).
+The panic stayed on screen (no power-off, no BROM drill needed - the t29
+panic net removal worked; the armed AON watchdog closes the loop with a
+hardware reset ~180 s after the last feed).
+
+----- extracted text (verbatim tail) -----
+[    1.936137] sprd_gate_is_enabled+0x51/0xa8
+[    1.936146] clk_core_is_enabled+0x7c/0xf0
+[    1.936153] clk_disable_unused_subtree+0xe0/0x198
+[    1.936162] clk_disable_unused_subtree+0x30/0x198
+[    1.936168] clk_disable_unused_subtree+0x30/0x198
+[    1.936174] clk_disable_unused_subtree+0x30/0x198
+[    1.936180] clk_disable_unused_subtree+0x30/0x198
+[    1.936185] clk_disable_unused+0xbc/0x1f0
+[    1.936191] do_one_initcall+0xfc/0x27c
+[    1.936196] do_initcall_level+0xa0/0xd4
+[    1.936204] do_initcalls+0x54/0x9c
+[    1.936209] do_basic_setup+0x20/0x2c
+[    1.936214] kernel_init_freeable+0x114/0x310
+[    1.936219] kernel_init+0x20/0x22c
+[    1.936226] ret_from_fork+0x10/0x20
+[    1.936234] SMP: stopping secondary CPUs
+[    1.936516] Kernel Offset: 0x80000 from 0xffffffc080000000
+[    1.936518] PHYS_OFFSET: 0x8000000
+[    1.936520] CPU features: 0x06000000,000c000a,80420521,0400721b
+[    1.936524] Memory Limit: none
+[    2.172337] ---[ end Kernel panic - not syncing: Asynchronous SError Interrupt ]---
+----- end -----
+
+Reading:
+- clk_disable_unused (late_initcall_sync - the LAST thing do_initcalls
+  does) walks the clock tree calling clk_core_is_enabled ->
+  sprd_gate_is_enabled, which does a plain regmap_read of a gate
+  register.  One of those gate registers lives in a bus domain that is
+  still POWERED DOWN in this bring-up - the read aborts (same failure
+  shape as the t28 WDT read: write buffered, read = slave error ->
+  synchronous external abort + nested SError).
+- The vendor 4.14 survives the same call because its full driver set
+  powers every domain before it; the 7.1 boot is missing the domain
+  bring-up (not yet identified which clock/domain).
+- Boot reached 1.936 s: every initcall level ran, and the timestamps
+  are now real (the t28 [0.002] panic dump timestamps remain odd).
+
+Fix (test 32): clk_disable_unused() returns 0 immediately - gating
+unused clocks is a power optimization only.  Image sha 1f69b75b...,
+boot_71_test32.img sha ff5af55f...  Expected: do_initcalls completes,
+kernel_init execs the logsave /init, H71LOG01 lands on sysdumpdb, the
+phone reboots itself back to Android - the full boot log captured.

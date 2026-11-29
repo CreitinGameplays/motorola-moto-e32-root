@@ -1,0 +1,80 @@
+﻿
+========================================================================
+boot_b test, 2026-11-04 19:18:13
+image : artifacts\kernel-build\boot_71_test4.img
+        67108864 bytes, sha256 7A431AFDB89F2AF19652CF8B3C0D7DD8BDC2867685EB4F708B50ED8D80B7537E
+========================================================================
+--- pre-flight ---
+slot            : _b
+running kernel  : Linux version 4.14.199+-ab612c2 (xscm@ontimbjlx020) (Android (6443078 based on r383902) clang version 11.0.1 (https://android.googlesource.com/toolchain/llvm-project b397f81060ce6d701042b782172ed13bee898b79), LLD 11.0.1 (/buildbot/tmp/tmp6_m7QH b397f81060ce6d701042b782172ed13bee898b79)) #1 SMP PREEMPT Tue Feb 20 11:32:22 CST 2024
+root uid        : 0
+SELinux         : Enforcing
+boot_a rescue   : fc3ca0efd6414d4f5d24c478b1592ea1ba9386f1476883a0bd8a1b8b1a3844c0
+--- stage one-attempt helper ---
+adb.exe : C:\Users\Creitin\moto-root-test\scripts\device\set_slot_b_tries1.sh: 1 file pushed, 0 skipped. 3.0 MB/s 
+(1981 bytes in 0.001s)
+At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:144 char:16
++ ... lperPush = (& $Adb push $helperPath '/data/local/tmp/set_slot_b_tries ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Creiti...ytes in 0.001s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+helper sha256   : 547d157a7f4641c68b76fe093c13a2c2c25a5a6d199bc742f82a947c438a5450
+--- push ---
+pushed sha256   : 7a431afdb89f2af19652cf8b3c0d7dd8bdc2867685eb4f708b50ed8d80b7537e
+--- flash boot_b (root) ---
+attempt 1 : adb.exe : 64+0 records in | At C:\Users\Creitin\moto-root-test\scripts\host\run_boot_b_test.ps1:80 char:6 | +     (& $Adb shell $cmd 2>&1 | Out-String).Trim() | +      ~~~~~~~~~~~~~~~~~~~~~~ |     + CategoryInfo          : NotSpecified: (64+0 records in:String) [], RemoteException |     + FullyQualifiedErrorId : NativeCommandError |   | 64+0 records out | 67108864 bytes (64 M) copied, 1.167947 s, 55 M/s | 7a431afdb89f2af19652cf8b3c0d7dd8bdc2867685eb4f708b50ed8d80b7537e
+read-back match : YES
+cleaned staging : /data/local/tmp/boot_71_test4.img removed
+--- one-attempt slot b ---
+attempt 1 : uid=0 | before: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 9f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 53 6d d6 a3 | block 32 bytes | after: |  5f 62 00 00 42 43 41 42 01 02 00 00 8e 00 1f 00 |  00 00 00 00 00 00 00 00 00 00 00 00 b1 82 a5 20 | AB_TRIES1_OK
+--- reboot ---
+reboot issued at 19:18:17
+
+skip-wait : image written, slot b has one attempt, reboot issued
+            not waiting: this is for images that boot to adb but never
+            reach boot_completed (e.g. a kernel without mali, where
+            surfaceflinger cannot start). Attach as soon as adb answers.
+
+=== RESULT OF TEST 4 (user observation, 2026-11-04) ===
+
+Hung at the boot logo with the bar lit in the FULL-WHITE shade (0xe8 is
+only painted by DIAG_BOOTBAR_FULL): the 7.1 kernel completes
+do_basic_setup - ALL initcalls run.  No USB gadget ever enumerated on
+the host (capture_ttygs.py waited 900 s for 0525:a4a7: nothing), so the
+MUSB/PHY/gadget chain fails silently somewhere (probe error or deferral
+loop - invisible without a console).  The 150 s PSCI boot-watchdog timer
+was armed (kernel_init_freeable starts before do_basic_setup) and did
+NOT reset the board: this firmware ignores PSCI SYSTEM_RESET - matching
+the 4.14 diag framework's "explicit smc/hvc conduit choice" doubt
+(kernel-sprd commit dc3378230).  Recovery needed BROM again (cold power
+cycle -> ramoops wiped).
+
+Static findings gathered for test 5:
+* The fork's ums9230 clock driver matches the vendor DTB compatibles
+  ("sprd,ums9230-aon-gate" via the sprd,syscon phandle, "sprd,ums9230-
+  ap-clk", ...); CLK_OTG_UTMI_EB = 24 = 0x18 matches the vendor usb
+  node's clock index; wdt clocks 0x38=CLK_APCPU_WDG_EB,
+  0x42=CLK_AC_WDG_RTC_EB all exist.  Nothing statically wrong.
+* The vendor AON FIQ watchdog ("sprd,wdt-r2p0-fiq" @0x644e0000) is the
+  REAL reset primitive: full register sequence extracted from the 4.14
+  driver drivers/watchdog/sprd_wdt_fiq.c (unlock 0xe551@0x20, LOAD
+  0x0/0x4, IRQ_LOAD 0x2c/0x30, CTRL 0x8 bits INT|CNT|RST = 0xb,
+  CNT_STEP 32768, LD_BUSY poll @0x10 bit 4).
+
+=== TEST 5 (boot_71_test5.img): panel status grid + real reset ===
+
+diag_stage.h now also paints 8 status slots in two rows under the bar
+(top row = step ok, bottom row = step failed; dim outlines from
+DIAG_BANNER_INIT, lit as steps complete):
+  slot 0 init exec reached        slot 4 UDC registered
+  slot 1 hsphy probed             slot 5 g_serial bound
+  slot 2 hsphy powered on         slot 6 gadget connected
+  slot 3 musb glue probed         slot 7 heartbeat (blinks 1 Hz)
+The heartbeat doubles as the hardware-watchdog feeder: hawaii.wdt=<sec>
+(default 180) arms the AON FIQ watchdog directly, the 1 Hz heartbeat
+reloads it while the kernel lives; hawaii.selfreset=<sec> (default 150)
+stops feeding and arms a 3 s reset when userspace made no progress -
+so a hung boot self-recovers (warm reset: ramoops survives, bootloader
+slot fallback restores the stock image, no BROM).  cmdline also gains
+panic=20 so any panic self-resets.  Reading the panel after a hang now
+names the failing USB step exactly.
