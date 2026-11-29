@@ -1,0 +1,306 @@
+diff --git a/arch/arm64/boot/dts/sprd/lcd_nt36525c_boe_mipi_fhd.dtsi b/arch/arm64/boot/dts/sprd/lcd_nt36525c_boe_mipi_fhd.dtsi
+new file mode 100644
+index 000000000..47b669608
+--- /dev/null
++++ b/arch/arm64/boot/dts/sprd/lcd_nt36525c_boe_mipi_fhd.dtsi
+@@ -0,0 +1,69 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Panel parameters for the BOE NT36525C 720x1600 MIPI-DSI panel on the
++ * Motorola Moto E32 (XT2227-1, hawaii, 4h10).
++ *
++ * Ported verbatim from the vendor 4.14 DTB (/lcds/lcd_nt36525c_boe_mipi_fhd)
++ * for the Linux 7.1 sprd_panel driver, which selects this node at runtime via
++ * the bootloader cmdline "lcd_name=lcd_nt36525c_boe_mipi_fhd".
++ */
++/ {
++	lcds {
++		lcd_nt36525c_boe_mipi_fhd {
++			sprd,sleep-out-command = [13 78 00 01 11 13 14 00 01 29];
++			sprd,sleep-in-command = [13 14 00 01 28 13 78 00 01 10];
++			sprd,initial-command = [23 00 00 02 ff 23 23 00 00 02 fb 01 23 00 00 02 00 98 23 00 00 02 07 00 23 00 00 02 08 01 23 00 00 02 09 00 23 00 00 02 ff 10 23 00 00 02 fb 01 23 00 00 02 35 00 39 00 00 03 51 00 00 39 00 00 03 68 02 01 23 00 00 02 53 2c 23 00 00 02 55 00 13 78 00 01 11 13 14 00 01 29];
++			sprd,reset-off-sequence = <0x01 0x05>;
++			sprd,reset-on-sequence = <0x01 0x05 0x00 0x05 0x01 0x05 0x00 0x05 0x01 0x14>;
++			sprd,hporch-lp-disable = <0x01>;
++			sprd,video-lp-cmd-enable = <0x01>;
++			sprd,dpi-clk-div = <0x06>;
++			sprd,esd-return-code = <0x9c>;
++			sprd,esd-check-regs = <0x0a>;
++			sprd,esd-check-period = <0x7d0>;
++			sprd,esd-check-mode = <0x00>;
++			sprd,esd-check-enable = <0x00>;
++			sprd,height-mm = <0x79>;
++			sprd,width-mm = <0x44>;
++			sprd,phy-escape-clock = <0x4e20>;
++			sprd,phy-bit-clock = <0xce0e0>;
++			sprd,dsi-color-format = "rgb888";
++			sprd,dsi-lane-number = <0x04>;
++			sprd,dsi-work-mode = <0x01>;
++
++			display-timings {
++				native-mode = <&timing0>;
++
++				timing1 {
++					vsync-len = <0x02>;
++					hsync-len = <0x04>;
++					vfront-porch = <0x3da>;
++					vback-porch = <0x146>;
++					hfront-porch = <0x28>;
++					hback-porch = <0x28>;
++					vactive = <0x640>;
++					hactive = <0x2d0>;
++					clock-frequency = <0x8626490>;
++				};
++
++				timing0: timing0 {
++					vsync-len = <0x02>;
++					hsync-len = <0x04>;
++					vfront-porch = <0x0a>;
++					vback-porch = <0x146>;
++					hfront-porch = <0x28>;
++					hback-porch = <0x28>;
++					vactive = <0x640>;
++					hactive = <0x2d0>;
++					clock-frequency = <0x8626490>;
++				};
++			};
++
++			oled-backlight {
++				brightness-levels = [23 00 00 02 51 ff];
++				sprd,max-level = <0xff>;
++				default-brightness-level = <0x21>;
++			};
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+index 6f5128d69..8d3c67f80 100644
+--- a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
++++ b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+@@ -1,17 +1,22 @@
+ // SPDX-License-Identifier: (GPL-2.0 OR MIT)
+ /*
+- * Motorola Moto E32 (XT2227-1, "hawaii") - Unisoc UMS9230 / T606
++ * Motorola Moto E32 (XT2227-1, "hawaii", board 4h10) - Unisoc UMS9230 / T606
+  *
+- * Milestone-1 board: CPU/PSCI/GIC/timers/UFS plus the framebuffer log
+- * buffer and ramoops, so the on-panel indicator and pstore work.
+- * Display (DPU/DSI + NT36525C panel), touch, PMIC (SC2730) regulators,
+- * cameras, audio and modem come later; the corresponding SoC nodes
+- * stay disabled by default.
++ * Self-contained 7.1 board description.  The board-level DT nodes the
++ * vendor-derived 7.1 drivers need are ported from the stock 4.14 DTB so the
++ * kernel can boot from its own DTB instead of relying on the bootloader's
++ * vendor DTB + dtbo merge.  The drivers keep their vendor-path fallbacks
++ * (harmless no-ops on this tree).
+  */
+-
+ /dts-v1/;
+ 
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++
+ #include "ums9230.dtsi"
++#include "sc2730.dtsi"
++#include "lcd_nt36525c_boe_mipi_fhd.dtsi"
+ 
+ / {
+ 	model = "Motorola Moto E32 (XT2227-1)";
+@@ -23,8 +28,6 @@ aliases {
+ 	};
+ 
+ 	chosen {
+-		/* the bootloader passes console=null and the UART is unwired;
+-		 * the pstore ram console records everything */
+ 		stdout-path = "serial1:115200n8";
+ 	};
+ 
+@@ -50,21 +53,78 @@ ramoops@fff80000 {
+ 			pmsg-size = <0x8000>;
+ 		};
+ 	};
++
++	battery: battery {
++		compatible = "simple-battery";
++		charge-full-design-microamp-hours = <4850000>;
++		charge-term-current-microamp = <130000>;
++		constant-charge-voltage-max-microvolt = <4400000>;
++		voltage-min-design-microvolt = <3500000>;
++		voltage-max-design-microvolt = <4370000>;
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		key-power {
++			wakeup-source;
++			debounce-interval = <2>;
++			gpios = <&pmic_eic 1 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_POWER>;
++			label = "Power Key";
++		};
++
++		key-volumeup {
++			wakeup-source;
++			debounce-interval = <2>;
++			gpios = <&pmic_eic 4 GPIO_ACTIVE_HIGH>;
++			linux,code = <KEY_VOLUMEUP>;
++			label = "Volume Up Key";
++		};
++
++		key-volumedown {
++			wakeup-source;
++			debounce-interval = <2>;
++			gpios = <&ap_gpio 124 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEDOWN>;
++			label = "Volume Down Key";
++		};
++
++		key-google {
++			wakeup-source;
++			debounce-interval = <2>;
++			gpios = <&ap_gpio 126 GPIO_ACTIVE_LOW>;
++			linux,code = <249>;
++			label = "Google Key";
++		};
++	};
++
++	usb_cable {
++		compatible = "sprd,usb_cable_eint";
++		usbcable-gpio = <&ap_gpio 121 GPIO_ACTIVE_LOW>;
++		debounce = <250000>;
++		status = "okay";
++	};
+ };
+ 
+ &uart0 { status = "okay"; };
+ &uart1 { status = "okay"; };
+ 
++/*
++ * The PMIC soft reset lives in the sprd-adi driver's qogirl6 variant; the
++ * "sprd,ums512-adi" fallback has no ->restart callback and would win the
++ * of_match table walk, so drop it here.
++ */
++&adi_bus {
++	compatible = "sprd,qogirl6-adi", "sprd,ums9230-adi";
++};
++
++/* Storage */
+ &ufs {
+ 	status = "okay";
+ };
+ 
+-/*
+- * USB: peripheral-only, so the kernel can bring up the musb gadget and
+- * expose ttyGS0 (CDC-ACM) as a console channel.  Fork issue #20: the Realme
+- * C35 needed exactly this - &hsphy and &usb status okay - and the mainline
+- * glue; the vendor DTB path never worked for us.
+- */
++/* USB gadget (CDC-ACM serial console on ttyGS0) */
+ &usb {
+ 	status = "okay";
+ 	dr_mode = "peripheral";
+@@ -72,17 +132,73 @@ &usb {
+ 
+ &hsphy {
+ 	status = "okay";
++	phy-supply = <&vddusb33>;
+ };
+ 
+-/*
+- * Reset: the SC2730 PMIC soft reset lives in the sprd-adi driver's
+- * qogirl6/sharkl5 variant (drivers/spi/spi-sprd-adi.c), which carries the
+- * vendor's register sequence (RST_STATUS=0x1bac, SWRST_CTRL0=0x1bf8,
+- * SOFT_RST_HW=0x1824).  The dtsi default ("sprd,ums9230-adi",
+- * "sprd,ums512-adi") binds ums512_data, which has no ->restart callback,
+- * and of_match_device() walks the *driver's* table in order, so
+- * "sprd,ums512-adi" has to go: otherwise it wins over qogirl6.
+- */
+-&adi_bus {
+-	compatible = "sprd,qogirl6-adi", "sprd,ums9230-adi";
++/* Display: DPU -> DSI -> BOE NT36525C panel (DCS table in the /lcds node) */
++&disp {
++	status = "okay";
++};
++
++&dpu {
++	status = "okay";
++};
++
++&dsi {
++	status = "okay";
++	#address-cells = <1>;
++	#size-cells = <0>;
++
++	panel@0 {
++		compatible = "sprd,generic-mipi-panel";
++		reg = <0>;
++		reset-gpios = <&ap_gpio 50 GPIO_ACTIVE_LOW>;
++		avdd-gpios = <&ap_gpio 154 GPIO_ACTIVE_LOW>;
++		avee-gpios = <&ap_gpio 155 GPIO_ACTIVE_LOW>;
++
++		port {
++			panel_in: endpoint {
++				remote-endpoint = <&dsi_out>;
++			};
++		};
++	};
++};
++
++&dsi_out {
++	remote-endpoint = <&panel_in>;
++};
++
++/* GPU */
++&gpu {
++	status = "okay";
++	mali-supply = <&vddgpu>;
+ };
++
++/* Novatek NT36xxx touch controller on SPI3 (irq/reset on the AP GPIO bank) */
++&spi3 {
++	status = "okay";
++	#address-cells = <1>;
++	#size-cells = <0>;
++
++	novatek@0 {
++		compatible = "novatek,NVT-ts-spi";
++		reg = <0>;
++		spi-max-frequency = <9600000>;
++		novatek,reset-gpio = <&ap_gpio 145 GPIO_ACTIVE_LOW>;
++		novatek,irq-gpio = <&ap_gpio 144 GPIO_ACTIVE_HIGH>;
++		novatek,swrst-n8-addr = <0x03f0fe>;
++		novatek,spi-rd-fast-addr = <0x03f310>;
++	};
++};
++
++/* WCN (SC2355 WiFi + BT over SDIO/UART) */
++&wcn {
++	status = "okay";
++	vdd-supply = <&vddwcn>;
++	vddwifipa-supply = <&vddwifipa>;
++	dcxo1v8-supply = <&vddsim2>;
++};
++
++/* Regulators needed by the enabled blocks */
++&vddusb33 { regulator-always-on; };
++&vddemmccore { regulator-always-on; };
+diff --git a/arch/arm64/configs/hawaii71.config b/arch/arm64/configs/hawaii71.config
+index 866c07fb7..7f3476019 100644
+--- a/arch/arm64/configs/hawaii71.config
++++ b/arch/arm64/configs/hawaii71.config
+@@ -7741,3 +7741,4 @@ CONFIG_MEMTEST=y
+ 
+ CONFIG_IO_URING_ZCRX=y
+ CONFIG_IO_URING_BPF=y
++CONFIG_TOUCHSCREEN_NOVATEK_NVT_SPI=y
+diff --git a/arch/arm64/configs/hawaii71_defconfig b/arch/arm64/configs/hawaii71_defconfig
+index fd1637cb3..fe56c1006 100644
+--- a/arch/arm64/configs/hawaii71_defconfig
++++ b/arch/arm64/configs/hawaii71_defconfig
+@@ -842,3 +842,4 @@ CONFIG_CORESIGHT_STM=m
+ CONFIG_CORESIGHT_CPU_DEBUG=m
+ CONFIG_CORESIGHT_CTI=m
+ CONFIG_MEMTEST=y
++CONFIG_TOUCHSCREEN_NOVATEK_NVT_SPI=y

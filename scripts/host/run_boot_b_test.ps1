@@ -47,6 +47,11 @@ param(
     [switch]$RequireReset,
     [switch]$RequireCheckpointBreadcrumb,
     [switch]$SkipWait,
+    # power the phone OFF after flashing instead of rebooting: the next
+    # boot is a cold boot from the power button. Use this when the test
+    # kernel must not inherit warm-boot state (e.g. USB/PHY state left by
+    # a BROM/FDL session, which the fork's maintainer says breaks USB).
+    [switch]$ColdBoot,
     # no Magisk su available: elevate each adb session with the mali_kroot
     # CVE-2021-28663 exploit instead (stock-kernel recovery path)
     [switch]$RuntimeRoot
@@ -125,7 +130,13 @@ if ($enforce -ne 'Enforcing' -and -not $RuntimeRoot) {
 }
 $bootAInfo = Sh "su -c 'sha256sum /dev/block/by-name/boot_a'"
 $bootAHash = (($bootAInfo -split '\s+')[0]).ToLower()
-$expectedRescue = 'fc3ca0efd6414d4f5d24c478b1592ea1ba9386f1476883a0bd8a1b8b1a3844c0'
+# The verified boot_a rescue image. v3 (2026-11-05): rescue_init.c gained
+# save_pstore_ring() - it copies the PREVIOUS kernel's pstore console ring
+# to sysdumpdb+4 MiB (magic H71RING1) before restoring boot_b, closing the
+# last gap in the hung-boot evidence chain (the rescue kernel was the only
+# reader of the ring and its own console used to flood it). Proven by the
+# dry-run cycle of 2026-11-05 (markers + H71RING1 + boot_b unchanged).
+$expectedRescue = '46519e13b79cf532880f6ee080cc69b3859ea32195c393dda7a9742170c23a87'
 Log "root uid        : $rootUid"
 Log "SELinux         : $enforce"
 Log "boot_a rescue   : $bootAHash"
@@ -212,7 +223,25 @@ Sh "rm -f /data/local/tmp/set_slot_b_tries1.sh" | Out-Null
 
 Log "--- reboot ---"
 $t0 = Get-Date
-(& $Adb reboot 2>&1 | Out-Null)
+if ($ColdBoot) {
+    # `adb reboot -p` is not a thing: adb treats -p as its own option.
+    # Power off on-device as root instead; the user then presses POWER.
+    Sh "su -c 'reboot -p'" | Out-Null
+    Log ("power-off issued at " + $t0.ToString('HH:mm:ss'))
+    Log "cold-boot : boot_b has one attempt; PRESS POWER to start the test boot."
+    Log "            recovery: power cycle -> slot b try spent -> slot a rescue."
+    $lines | Out-File -Append -Encoding utf8 $Out
+    Write-Host "appended to $Out"
+    exit 0
+}
+# Reboot via the on-device root shell, NOT `adb reboot`: the framework
+# reboot path leaves raw rst_mode = 0x30, which this bootloader classifies
+# as "(4)-(fastboot)", so U-Boot enters fastboot and the test kernel is
+# never started (measured 2026-11-05, test 17: avb + merge_dtbo ran, then
+# 91 s in fastboot, kernel never booted). `su -c 'reboot'` yields raw
+# rst_mode 0x40 -> "(2)-(normal)" (measured the same day). Root is
+# available here anyway - the flash itself required it.
+Sh "su -c 'reboot'" | Out-Null
 Log ("reboot issued at " + $t0.ToString('HH:mm:ss'))
 
 if ($SkipWait) {

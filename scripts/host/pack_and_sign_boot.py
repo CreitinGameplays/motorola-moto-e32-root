@@ -41,7 +41,40 @@ def sha256(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def build(base, kernel, cmdline_extra=None, ramdisk=None):
+# Unisoc boot images carry a 64-byte big-endian DT_TABLE in front of the
+# raw .dtb inside the dtb slot, and dtb_size counts it too.  The table is
+# (32-byte header + one 32-byte entry), verified against the dtbo partition:
+#   header: [0] magic 0xd7b7ab1e  [1] total size  [2] header_size = 0x20
+#           [3] entry_size = 0x20 [4] entry_count = 1
+#           [5] entries_offset = 0x20 [6] page_size = 0x800 [7] version = 0
+#   entry:  [8] dt_size          [9] dt_offset = 0x40
+# A --dtb override must keep this table AND update entry dt_size ([8], byte
+# offset 32) - patching byte 28 ([7], the version field) instead leaves the
+# stock size (175402 on this device), so the bootloader reads a 60 KiB DTB as
+# 175 KiB and fails with "No matching DTB could be found".
+SPRD_DTB_MAGIC = bytes.fromhex("d7b7ab1e")
+SPRD_DTB_PREHDR = 64
+
+
+def wrap_sprd_dtb(buf, h, dtb):
+    """Prepend the base's sprd dtb pre-header to an overriding .dtb."""
+    if dtb[:4] == SPRD_DTB_MAGIC:
+        return dtb  # already carries a pre-header
+    off = bootimg.offsets(h)["dtb"][0]
+    size = h.get("dtb_size") or 0
+    if size < SPRD_DTB_PREHDR or buf[off:off + 4] != SPRD_DTB_MAGIC:
+        return dtb  # base has no pre-header; emit the raw dtb
+    pre = bytearray(buf[off:off + SPRD_DTB_PREHDR])
+    import struct as _s
+    _s.pack_into(">I", pre, 4, SPRD_DTB_PREHDR + len(dtb))   # table total size
+    _s.pack_into(">I", pre, 28, 0)                           # [7] version
+    _s.pack_into(">I", pre, 32, len(dtb))                    # [8] entry dt_size
+    print("  sprd dtb table kept (entry dt_size = %d, total = %d + %d)"
+          % (len(dtb), SPRD_DTB_PREHDR, len(dtb)))
+    return bytes(pre) + dtb
+
+
+def build(base, kernel, cmdline_extra=None, ramdisk=None, dtb=None):
     buf = base.read_bytes()
     h = bootimg.parse(buf)
     ps = h["page_size"]
@@ -64,6 +97,12 @@ def build(base, kernel, cmdline_extra=None, ramdisk=None):
             hashed.append(ramdisk)
             print("  %-14s %10d bytes (override)" % (name, len(ramdisk)))
             continue
+        if name == "dtb" and dtb is not None:
+            dtb = wrap_sprd_dtb(buf, h, dtb)
+            emit(dtb)
+            hashed.append(dtb)
+            print("  %-14s %10d bytes (override)" % (name, len(dtb)))
+            continue
         size = h.get(f"{name}_size")
         if not size:
             continue
@@ -78,6 +117,11 @@ def build(base, kernel, cmdline_extra=None, ramdisk=None):
     if ramdisk is not None:
         struct.pack_into("<I", hdr, 0x10, len(ramdisk))
         h["ramdisk_size"] = len(ramdisk)
+    if dtb is not None:
+        if h["header_version"] < 2:
+            sys.exit("dtb override needs a v2+ boot header (base has dtb_size)")
+        struct.pack_into("<I", hdr, 0x670, len(dtb))  # dtb_size (v2+)
+        h["dtb_size"] = len(dtb)
     if cmdline_extra:
         cur = hdr[0x40:0x40 + 512].split(b"\0", 1)[0]
         new = (cur + b" " + cmdline_extra.encode()).ljust(512, b"\0")
@@ -104,6 +148,13 @@ def main():
                     help="append this token to the boot image cmdline")
     ap.add_argument("--ramdisk", default=None,
                     help="replace the base ramdisk (e.g. rescue initramfs cpio)")
+    ap.add_argument("--dtb", default=None,
+                    help="replace the base dtb (raw .dtb, e.g. a freshly built one; "
+                         "the base's 64-byte Unisoc pre-header is kept)")
+    ap.add_argument("--text-offset", default=None,
+                    help="rewrite the arm64 Image header's text_offset field "
+                         "(hex or decimal), e.g. 0x80000 to match the vendor "
+                         "convention (mainline builds emit 0)")
     ap.add_argument("--entry-paint", action="store_true",
                     help="append the framebuffer-fill stub after the Image and "
                          "retarget the entry branch to it, leaving the arm64 "
@@ -119,11 +170,20 @@ def main():
 
     kernel = pathlib.Path(args.kernel).read_bytes()
     ramdisk = pathlib.Path(args.ramdisk).read_bytes() if args.ramdisk else None
+    dtb = pathlib.Path(args.dtb).read_bytes() if args.dtb else None
     base = pathlib.Path(args.base)
     out = pathlib.Path(args.output)
 
     if kernel[0x38:0x3c] != b"ARMd":
         sys.exit("%s is not an arm64 Image" % args.kernel)
+
+    if args.text_offset is not None:
+        to = int(args.text_offset, 0)
+        old = struct.unpack_from("<Q", kernel, 8)[0]
+        kernel = bytearray(kernel)
+        struct.pack_into("<Q", kernel, 8, to)
+        kernel = bytes(kernel)
+        print("text_offset: 0x%x -> 0x%x" % (old, to))
 
     entry_info = None
     if args.entry_paint or args.entry_hang:
@@ -143,7 +203,7 @@ def main():
               % (entry_info["paint_bytes"], entry_paint.PANEL_W,
                  entry_paint.PANEL_H, entry_paint.LCD_BASE))
 
-    img, h = build(base, kernel, args.cmdline_extra, ramdisk)
+    img, h = build(base, kernel, args.cmdline_extra, ramdisk, dtb)
     ps = h["page_size"]
     if entry_info is not None and img[ps + 0x38:ps + 0x3c] != b"ARMd":
         sys.exit("packed payload lost the arm64 header magic")

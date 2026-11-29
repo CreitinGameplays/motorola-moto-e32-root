@@ -1,0 +1,481 @@
+diff --git a/arch/arm64/boot/dts/sprd/ums9230-4h10-overlay.dts b/arch/arm64/boot/dts/sprd/ums9230-4h10-overlay.dts
+index e897bdac3..d3a130278 100644
+--- a/arch/arm64/boot/dts/sprd/ums9230-4h10-overlay.dts
++++ b/arch/arm64/boot/dts/sprd/ums9230-4h10-overlay.dts
+@@ -7,8 +7,8 @@
+ #include <dt-bindings/mfd/sprd,sc2730-regs.h>
+ #include <dt-bindings/mfd/sprd,sc2730-mask.h>
+ #include <dt-bindings/usb/pd.h>
+-#include "lcd/lcd_g40396_truly_mipi_fhd.dtsi"
+-#include "lcd/lcd_nt36672e_truly_mipi_fhd_nodsc.dtsi"
++/* hawaii (Moto E32) panel - ported from the 4.14 board DTS */
++#include "lcd/lcd_nt36525c_boe_mipi_fhd.dtsi"
+ #include "lcd/lcd_dummy_mipi.dtsi"
+ #include "tp/ums9230-spi3-gpio144-145-tp.dtsi"
+ 
+@@ -70,7 +70,37 @@
+ 				fpint-gpios = <&eic_async 29 0>;
+ 			};
+ 
++			/* hawaii fingerprint modules, ported from 4.14 */
++			fps_fpsensor {
++				compatible = "sprd,fingerprint-fpsensor";
++				fpsensor-ctrl-power;
++				fpsensor-gpio-vcc-enable;
++				fpsensor,eint-gpio   = <&eic_async 29 0>;
++				fpsensor,reset-gpio  = <&ap_gpio 169 0>;
++				fpsensor,gpio_vcc_en = <&ap_gpio 165 0>;
++			};
++
++			fingerprint_egis {
++				compatible = "egis,fingerprint";
++				fp-ctrl-power;
++				fp-gpio-vcc-enable;
++				egistec,gpio_vcc_en = <&ap_gpio 165 0>;
++			};
++
++			/* hawaii PWM flashlight (OCP8135B) */
++			pwm_flash: pwm_flash {
++				compatible = "sprd,pwm-ocp8135b";
++				pinctrl-names = "gpio_32","rfctl_32";
++				pinctrl-0 = <&gpio_32>;
++				pinctrl-1 = <&rfctl_32>;
++				pwms = <&pwms 0 40000>;
++				pwm-names = "pwm0";
++				flash-enf-gpios = <&ap_gpio 138 0>;
++				#pwm-cells = <2>;
++			};
++
+ 			gpio-keys {
++				status = "okay";
+ 				compatible = "gpio-keys";
+ 
+ 				key-volumedown {
+@@ -81,6 +111,14 @@
+ 					wakeup-source;
+ 				};
+ 
++				key-google {
++					label = "Google Key";
++					linux,code = <249>; /* KEY_GOOGLE: removed from 5.4 dt-bindings */
++					gpios = <&ap_gpio 126 GPIO_ACTIVE_LOW>;
++					debounce-interval = <2>;
++					wakeup-source;
++				};
++
+ 				key-volumeup {
+ 					label = "Volume Up Key";
+ 					linux,code = <KEY_VOLUMEUP>;
+@@ -98,14 +136,57 @@
+ 				};
+ 			};
+ 
++			gpio-keys-alter {
++				status = "disabled";
++				compatible = "gpio-keys";
++				key-volumedown {
++					label = "Volume Down Key";
++					linux,code = <KEY_VOLUMEDOWN>;
++					gpios = <&pmic_eic 4 GPIO_ACTIVE_HIGH>;
++					debounce-interval = <2>;
++					wakeup-source;
++				};
++				key-google {
++					label = "Google Key";
++					linux,code = <249>; /* KEY_GOOGLE: removed from 5.4 dt-bindings */
++					gpios = <&ap_gpio 126 GPIO_ACTIVE_LOW>;
++					debounce-interval = <2>;
++					wakeup-source;
++				};
++				key-volumeup {
++					label = "Volume Up Key";
++					linux,code = <KEY_VOLUMEUP>;
++					gpios = <&ap_gpio 124 GPIO_ACTIVE_LOW>;
++					debounce-interval = <2>;
++					wakeup-source;
++				};
++				key-power {
++					label = "Power Key";
++					linux,code = <KEY_POWER>;
++					gpios = <&pmic_eic 1 GPIO_ACTIVE_LOW>;
++					debounce-interval = <2>;
++					wakeup-source;
++				};
++			};
++
++			/* hawaii USB cable detect extension */
++			usb_cable: usb_cable {
++				compatible = "sprd,usb_cable_eint";
++				status = "okay";
++				usbcable-gpio = <&ap_gpio 121 0>;
++				interrupt-parent = <&ap_gpio>;
++				debounce = <256000>;
++			};
++
+ 			bat: battery {
+ 				compatible = "simple-battery";
+-				charge-full-design-microamp-hours = <2950000>;
+-				charge-term-current-microamp = <60000>;
+-				constant-charge-voltage-max-microvolt = <4340000>;
+-				factory-internal-resistance-micro-ohms = <252000>;
++				charge-full-design-microamp-hours = <4850000>;
++				charge-term-current-microamp = <180000>;
++				constant-charge-voltage-max-microvolt = <4450000>;
++				factory-internal-resistance-micro-ohms = <103000>;
+ 				voltage-min-design-microvolt = <3450000>;
+ 				fast-charge-threshold-microvolt = <4100000>;
++				charge-pumps-threshold-microvolt = <4100000>;
+ 				fullbatt-voltage = <4300000>;
+ 				fullbatt-current = <120000>;
+ 				first-fullbatt-current = <150000>;
+@@ -119,22 +200,22 @@
+ 				ir-rc-micro-ohms = <20000>;
+ 				ir-us-upper-limit-microvolt = <4500000>;
+ 
+-				ocv-capacity-celsius = <20>;
+-				ocv-capacity-table-0 = <4313000 100>, <4254000 95>, <4201000 90>,
+-							<4151000 85>, <4102000 80>, <4060000 75>,
+-							<4006000 70>, <3973000 65>, <3930000 60>,
+-							<3882000 55>, <3851000 50>, <3829000 45>,
+-							<3810000 40>, <3795000 35>, <3781000 30>,
+-							<3765000 25>, <3746000 20>, <3722000 15>,
+-							<3694000 10>, <3682000 5>, <3400000 0>;
+-				voltage-temp-table = <1110270 800>, <999440 850>, <890430 900>,
+-							  <785590 950>, <687630 1000>, <598220 1050>,
+-							  <517680 1100>, <446100 1150>, <383390 1200>,
+-							  <328950 1250>, <281840 1300>, <241480 1350>,
+-							  <207030 1400>, <177580 1450>, <152490 1500>,
+-							  <131160 1550>, <113000 1600>, <97790 1650>;
+-				capacity-temp-table = <45 100>, <25 100>, <10 100>, <0 95>, <(-10) 90>;
+-				resistance-temp-table = <45 53>, <25 100>, <10 395>, <0 567>, <(-10) 793>;
++				ocv-capacity-celsius = <25>;
++				ocv-capacity-table-0 = <4415000 100>, <4359000 95>, <4302000 90>,
++							<4242000 85>, <4181000 80>, <4134000 75>,
++							<4079000 70>, <4028000 65>, <3982000 60>,
++							<3922000 55>, <3878000 50>, <3850000 45>,
++							<3827000 40>, <3810000 35>, <3796000 30>,
++							<3775000 25>, <3753000 20>, <3727000 15>,
++							<3697000 10>, <3687000 5>, <3400000 0>;
++				voltage-temp-table = <1307000 700>, <1203000 750>, <1095000 800>, <986000 850>, <878000 900>,
++						      <775000 950>, <678000 1000>, <590000 1050>,
++						      <510000 1100>, <440000 1150>, <378000 1200>,
++						      <324000 1250>, <278000 1300>, <238000 1350>,
++						      <204000 1400>, <175000 1450>, <150000 1500>,
++						      <129000 1550>, <111000 1600>, <96000 1650>, <83000 1700>, <63000 1800>;
++				capacity-temp-table = <50 100>, <25 100>, <10 99>, <0 96>, <(-10) 94>;
++				resistance-temp-table = <50 86>, <25 100>, <10 143>, <0 257>, <(-10) 522>;
+ 
+ 				battery-internal-resistance-celsius = <(-20)>, <(-10)>, <0>, <10>,
+ 					<25>, <35>, <45>, <55>;
+@@ -176,11 +257,11 @@
+ 					<3813000>, <3797000>, <3783000>, <3766000>, <3746000>,
+ 					<3723000>, <3693000>, <3680000>, <3439000>;
+ 
+-				charge-sdp-current-microamp = <500000 500000>;
+-				charge-dcp-current-microamp = <2000000 2500000>;
+-				charge-cdp-current-microamp = <1500000 1500000>;
+-				charge-unknown-current-microamp = <1050000 1050000>;
+-				charge-fchg-current-microamp = <3250000 2000000>;
++				charge-sdp-current-microamp = <540000 500000>;
++				charge-dcp-current-microamp = <3200000 3100000>;
++				charge-cdp-current-microamp = <540000 500000>;
++				charge-unknown-current-microamp = <540000 500000>;
++				charge-fchg-current-microamp = <4000000 3100000>;
+ 				charge-flash-current-microamp = <5000000 2700000>;
+ 				charge-wl-bpp-current-microamp = <1000000 1000000>;
+ 				charge-wl-epp-current-microamp = <2000000 1000000>;
+@@ -555,13 +636,46 @@
+ 	bq2560x_chg: charger@6b {
+ 		compatible = "ti,bq2560x_chg";
+ 		reg = <0x6b>;
++		phys = <&hsphy>;
+ 		monitored-battery = <&bat>;
++		extcon = <&extcon_gpio>, <&pmic_pd>;
++		pd-extcon-enable;
+ 		irq-gpio = <&ap_gpio 115 GPIO_ACTIVE_LOW>;
++		dpdm-gpio = <&ap_gpio 132 GPIO_ACTIVE_LOW>;
+ 		vddvbus:otg-vbus {
+ 			regulator-name = "vddvbus";
+ 		};
+ 	};
+ 
++	/* hawaii alternate charger ICs (ported from 4.14) */
++	sy6970_chg: charger@6a {
++		compatible = "sy,sy6970_chg";
++		reg = <0x6a>;
++		phys = <&hsphy>;
++		monitored-battery = <&bat>;
++		extcon = <&extcon_gpio>, <&pmic_pd>;
++		pd-extcon-enable;
++		irq-gpio = <&ap_gpio 115 GPIO_ACTIVE_LOW>;
++		dpdm-gpio = <&ap_gpio 132 GPIO_ACTIVE_LOW>;
++		vddvbus1:otg-vbus {
++			regulator-name = "vddvbus";
++		};
++	};
++
++	rt9467_chg: charger@5b {
++		compatible = "richtek,rt9467_chg";
++		reg = <0x5b>;
++		phys = <&hsphy>;
++		monitored-battery = <&bat>;
++		extcon = <&extcon_gpio>, <&pmic_pd>;
++		pd-extcon-enable;
++		irq-gpio = <&ap_gpio 115 GPIO_ACTIVE_LOW>;
++		vddvbus2:otg-vbus {
++			regulator-name = "vddvbus";
++		};
++	};
++
++	/*
+ 	bq2597x_chg: charger@65 {
+ 		compatible = "ti,bq2597x-standalone";
+ 		reg = <0x65>;
+@@ -592,6 +706,7 @@
+ 		ti,bq2597x,ss-timeout = <100000>;
+ 		ti,bq2597x,watchdog-timer = <30000>;
+ 	};
++	*/
+ 
+ 	hl1506_cp_converter: charger@1b {
+ 		compatible = "halo,hl1506_cp_converter";
+@@ -684,6 +799,10 @@
+ 	status = "okay";
+ };
+ 
++&ufs {
++	status = "okay";
++};
++
+ &i2c2 {
+ 	status = "okay";
+ 	#address-cells = <1>;
+@@ -692,11 +811,11 @@
+ 		compatible = "sec-nfc";
+ 		reg = <0x27>;
+ 		clock-names = "nfc_clk","source","enable";
+-		clocks = <&aon_clk CLK_AUX2>, <&ext_26m>, <&aonapb_gate CLK_AUX2_EB>;
+-		sec-nfc,ven-gpio = <&ap_gpio 63 0>;
+-		sec-nfc,firm-gpio = <&ap_gpio 61 0>;
+-		sec-nfc,irq-gpio = <&ap_gpio 62 0>;
+-		sec-nfc,clk-req = <&ap_gpio 60 0>;
++		clocks = <&aon_clk CLK_AUX1>,<&ext_26m>,<&aonapb_gate CLK_AUX1_EB>;
++		sec-nfc,ven-gpio = <&ap_gpio 122 0>;
++		sec-nfc,firm-gpio = <&ap_gpio 29 0>;
++		sec-nfc,irq-gpio = <&ap_gpio 166 0>;
++		sec-nfc,clk-req = <&ap_gpio 30 0>;
+ 	};
+ 
+ 	ucp1301_rcv: ucp1301@58 {
+@@ -711,6 +830,18 @@
+ 	status = "okay";
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
++
++	/* hawaii SAR sensor, ported from 4.14 */
++	aw9610x_sar@12 {
++		compatible = "awinic,aw9610x_sar";
++		reg = <0x12>;
++		interrupt-parent = <&ap_gpio>;
++		interrupts = <176 0x02>;
++		irq-gpio = <&ap_gpio 176 0>;
++		aw9610x,using-firmware;
++		sar-num = <0>;
++		status = "okay";
++	};
+ };
+ 
+ &i2c4 {
+@@ -858,8 +989,8 @@
+ 
+ &panel {
+ 	sprd,backlight = <&pwm_backlight>;
+-	avdd-gpio = <&ap_gpio 135 GPIO_ACTIVE_HIGH>;
+-	avee-gpio = <&ap_gpio 136 GPIO_ACTIVE_HIGH>;
++	avdd-gpio = <&ap_gpio 154 GPIO_ACTIVE_HIGH>;
++	avee-gpio = <&ap_gpio 155 GPIO_ACTIVE_HIGH>;
+ 	reset-gpio = <&ap_gpio 50 GPIO_ACTIVE_HIGH>;
+ };
+ 
+@@ -869,7 +1000,7 @@
+ 	sprd,backlight = <&pwm_backlight>;
+ };
+ 
+-&lcd_g40396_truly_mipi_fhd {
++&lcd_nt36525c_boe_mipi_fhd {
+ 	sprd,sr-width = <720>;
+ 	sprd,sr-height = <1600>;
+ };
+@@ -877,6 +1008,8 @@
+ &pmic_fchg {
+ 	status = "okay";
+ 	sprd,input-voltage-microvolt = <5000000>;
++	sprd,pd-fixed-max-microwatt = <18000000>;
++	phys = <&hsphy>;
+ };
+ 
+ &pmic_pd {
+@@ -903,17 +1036,20 @@
+ 	pinctrl-names =
+ 	/* rfctl16 ,rfctl3, rfctl5 */
+ 	"gpio_8", "gpio_22", "gpio_24",
+-	/* rfctl6, rfctl7, keyin0 */
+-	"gpio_25", "gpio_26", "gpio_124",
+-	/* bt_rfctl2 */
+-	"gpio_175";
++	/* rfctl6, rfctl7, hawaii PWM-flash rfctl13, keyin0 */
++	"gpio_25", "gpio_26", "gpio_32", "rfctl_32", "gpio_124",
++	/* bt_rfctl2, hawaii keyout0 */
++	"gpio_175", "gpio_121";
+ 	pinctrl-0 = <&gpio_8>;
+ 	pinctrl-1 = <&gpio_22>;
+ 	pinctrl-2 = <&gpio_24>;
+ 	pinctrl-3 = <&gpio_25>;
+ 	pinctrl-4 = <&gpio_26>;
+-	pinctrl-5 = <&gpio_124>;
+-	pinctrl-6 = <&gpio_175>;
++	pinctrl-5 = <&gpio_32>;
++	pinctrl-6 = <&rfctl_32>;
++	pinctrl-7 = <&gpio_124>;
++	pinctrl-8 = <&gpio_175>;
++	pinctrl-9 = <&gpio_121>;
+ 
+ 	gpio_8: rfctl16 {
+ 		pins = "QOGIRL6_RFCTL16";
+@@ -940,11 +1076,27 @@
+ 		function = "func4";
+ 	};
+ 
++	/* hawaii PWM flashlight pinctrl states, ported from 4.14 */
++	gpio_32: rfctl13 {
++		pins = "QOGIRL6_RFCTL13";
++		function = "func4";
++	};
++
++	rfctl_32: rfctl13new {
++		pins = "QOGIRL6_RFCTL13";
++		function = "func2";
++	};
++
+ 	gpio_124: keyin0 {
+ 		pins = "QOGIRL6_KEYIN0";
+ 		function = "func4";
+ 	};
+ 
++	gpio_121: keyout0 {
++		pins = "QOGIRL6_KEYOUT0";
++		function = "func4";
++	};
++
+ 	gpio_175: bt_rfctl2 {
+ 		pins = "QOGIRL6_BT_RFCTL2";
+ 		function = "func4";
+diff --git a/arch/arm64/boot/dts/sprd/lcd/lcd_nt36525c_boe_mipi_fhd.dtsi b/arch/arm64/boot/dts/sprd/lcd/lcd_nt36525c_boe_mipi_fhd.dtsi
+new file mode 100644
+index 000000000..e48b46e44
+--- /dev/null
++++ b/arch/arm64/boot/dts/sprd/lcd/lcd_nt36525c_boe_mipi_fhd.dtsi
+@@ -0,0 +1,103 @@
++/*
++ * NT35696 Truly LCD config dtsi file for spreadtrum
++ *
++ * Copyright (C) 2019, Spreadtrum Communications Inc.
++ *
++ * SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++ */
++
++/ {
++	fragment {
++		target-path = "/";
++		__overlay__ {
++			lcds {
++			lcd_nt36525c_boe_mipi_fhd: lcd_nt36525c_boe_mipi_fhd {
++
++				sprd,dsi-work-mode = <1>; /* video burst mode*/
++				sprd,dsi-lane-number = <4>;
++				sprd,dsi-color-format = "rgb888";
++
++				sprd,phy-bit-clock = <844000>;	/* kbps */
++				sprd,phy-escape-clock = <20000>;/* kHz */
++				sprd,width-mm = <68>;
++				sprd,height-mm = <121>;
++
++				sprd,esd-check-enable = <0>;
++				sprd,esd-check-mode = <0>;
++				sprd,esd-check-period = <2000>;
++				sprd,esd-check-regs = <0xA>;
++				sprd,esd-return-code = <0x9c>;
++
++				sprd,dpi-clk-div = <6>;
++				sprd,video-lp-cmd-enable = <1>;
++				sprd,hporch-lp-disable = <1>;
++				sprd,reset-on-sequence = <1 5>, <0 5>,<1 5>, <0 5>, <1 20>;
++				sprd,reset-off-sequence = <1 5>;
++
++					sprd,initial-command = [
++						23 00 00 02 FF 23
++						23 00 00 02 FB 01
++						23 00 00 02 00 98
++						23 00 00 02 07 00
++						23 00 00 02 08 01
++						23 00 00 02 09 00
++
++						23 00 00 02 FF 10
++						23 00 00 02 FB 01
++						23 00 00 02 35 00
++						39 00 00 03 51 00 00
++						39 00 00 03 68 02 01
++						23 00 00 02 53 2C
++						23 00 00 02 55 00
++						13 78 00 01 11
++						13 14 00 01 29
++						];
++					sprd,sleep-in-command =  [
++						13 14 00 01 28
++						13 78 00 01 10
++						];
++					sprd,sleep-out-command = [
++						13 78 00 01 11
++						13 14 00 01 29
++						];
++
++					oled-backlight {
++						default-brightness-level = <33>;
++						sprd,max-level = <255>;
++
++						brightness-levels = [
++							23 00 00 02 51 FF
++							];
++						};
++
++					display-timings {
++						native-mode = <&nt36525c_boe_timing0>;
++						nt36525c_boe_timing0: timing0 {
++							clock-frequency = <140666000>;
++							hactive = <720>;
++							vactive = <1600>;
++							hback-porch = <40>;
++							hfront-porch = <40>;
++							vback-porch = <326>;
++							vfront-porch = <10>;
++							hsync-len = <4>;
++							vsync-len = <2>;
++						};
++						nt36525c_boe_timing1: timing1 {
++							clock-frequency = <140666000>;
++							hactive = <720>;
++							vactive = <1600>;
++							hback-porch = <40>;
++							hfront-porch = <40>;
++							vback-porch = <326>;
++							vfront-porch = <986>;
++							hsync-len = <4>;
++							vsync-len = <2>;
++						};
++		
++					};
++				};
++			};
++		};
++	};
++};

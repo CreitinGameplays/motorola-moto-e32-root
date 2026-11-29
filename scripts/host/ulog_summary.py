@@ -30,7 +30,10 @@ def main():
         if not S:
             continue
         slot = next((l.split('Booting slot')[1][:2] for l in S if 'Booting slot' in l), '-')
-        flag = next((re.search(r'ab_slot_flag is (\d+)', l).group(1) for l in S if 'ab_slot_flag is' in l), '-')
+        # ab_slot_flag is negative when the RPMB read fails ("is -22"), which
+        # is exactly the case worth seeing: the bootloader then gives up and
+        # enters download mode (do_selcet_ab(): Android boot failed, error -22)
+        flag = next((re.search(r'ab_slot_flag is (-?\d+)', l).group(1) for l in S if 'ab_slot_flag is' in l), '-')
         rblk = next((re.search(r'rpmb read blk (\d+)', l).group(1) for l in S if 'rpmb read blk' in l), '-')
         a0 = next((l.split('a0=')[1] for l in S if 'a0=' in l), '-')
         avb = 'YES' if any('avb slot verify OK' in l for l in S) else '-'

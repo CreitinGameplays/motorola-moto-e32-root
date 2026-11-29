@@ -71,6 +71,29 @@ def parse_cpio(data):
         pos = fpos + ((size + 3) & ~3)
 
 
+def strip_avb_flags(content):
+    """Drop avb=/avb_keys= from the fs_mgr_flags column of an fstab.
+
+    The 4.14 ramdisk asks first-stage init to have libavb set up dm-verity
+    for system/vendor/...; that is the step that fatals on the ported
+    kernel.  Mount the logical partitions raw instead (the device is an
+    unlocked bring-up target) and let the real init sort verity out.
+    """
+    out = []
+    for line in content.decode("utf-8", "replace").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            out.append(line)
+            continue
+        fields = stripped.split()
+        if len(fields) >= 5:
+            flags = [f for f in fields[4].split(",")
+                     if not (f.startswith("avb=") or f.startswith("avb_keys="))]
+            fields[4] = ",".join(flags) or "defaults"
+        out.append(" ".join(fields))
+    return ("\n".join(out) + "\n").encode()
+
+
 def write_cpio(entries, out):
     """Write a newc cpio archive."""
     ino = 1
@@ -86,11 +109,14 @@ def write_cpio(entries, out):
         out.write(content)
         out.write(b"\0" * ((-len(content)) % 4))
         ino += 1
-    # trailer
-    fields = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+    # trailer - namesize MUST be 11 (len("TRAILER!!!\0")): the kernel's
+    # initramfs parser reads N_ALIGN(11)=12 bytes as the name, so a zero
+    # namesize makes it stop before the name and report
+    # "junk within compressed archive" on the trailing bytes.
+    fields = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, len(b"TRAILER!!!\0"), 0]
     out.write(b"070701" + b"".join(b"%08X" % f for f in fields))
     out.write(b"TRAILER!!!\0")
-    out.write(b"\0" * ((-110 - 10) % 4))
+    out.write(b"\0" * ((-110 - len(b"TRAILER!!!\0")) % 4))
 
 
 def main():
@@ -105,6 +131,9 @@ def main():
                     metavar="PATH=FILE",
                     help="add a file to the ramdisk (e.g. "
                          "/lib/firmware/novatek_ts_fw.bin=novatek_ts_fw.bin)")
+    ap.add_argument("--strip-avb", action="store_true",
+                    help="drop avb=/avb_keys= from first_stage_ramdisk/fstab.* "
+                         "(mount the logical partitions without dm-verity)")
     args = ap.parse_args()
 
     if args.stock_ramdisk:
@@ -135,6 +164,9 @@ def main():
             entries.append((name, 0o100755, e[2], e[3], e[4], e[5], hybrid, 0, 0))
             replaced = True
             continue
+        if args.strip_avb and name.startswith("first_stage_ramdisk/fstab."):
+            e = (e[0], e[1], e[2], e[3], e[4], e[5],
+                 strip_avb_flags(e[6]), e[7], e[8])
         entries.append(e)
 
     if not replaced:
@@ -149,7 +181,10 @@ def main():
             if d and d not in have_dirs:
                 entries.append((d, 0o040755, 0, 0, 1, 0, b"", 0, 0))
                 have_dirs.add(d)
-        entries.append((path, 0o100644, 0, 0, 1, 0, content, 0, 0))
+        # Executables (ELF or script) must be +x or logsave's shell_try()
+        # silently skips the COM6 shell; firmware stays 0644.
+        mode = 0o100755 if content.startswith((b"\x7fELF", b"#!")) else 0o100644
+        entries.append((path, mode, 0, 0, 1, 0, content, 0, 0))
 
     buf = io.BytesIO()
     write_cpio(entries, buf)

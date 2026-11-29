@@ -1,0 +1,40 @@
+From 01b08272c5ebd335ec8ac9829657386ba90bf17e Mon Sep 17 00:00:00 2001
+From: Creitin Gameplays <clton999@outlook.com>
+Date: Sat, 28 Nov 2026 07:32:59 +0800
+Subject: [PATCH] hawaii: leave the AP watchdog to the HAWAII-BOOTWDT hack
+
+The generic sprd_wdt driver arms the FIQ watchdog from probe() using timeout-sec = <12>. Nothing pets it before /vendor hang_debug starts, so the AP resets at ~13.2 s of kernel time (1.2 s probe + 12 s), and kernel_restart then wedges in sd_sync_cache(sda). Disable the node on hawaii; our raw HAWAII-BOOTWDT at 0x644e0000 keeps the same block fed at 180 s.
+---
+ arch/arm64/boot/dts/sprd/ums9230-4h10.dts | 5 +++++
+ arch/arm64/boot/dts/sprd/ums9230.dtsi     | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+index f6badb61b..2a36c8d32 100644
+--- a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
++++ b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+@@ -243,3 +243,8 @@ &wcn {
+ /* Regulators needed by the enabled blocks */
+ &vddusb33 { regulator-always-on; };
+ &vddemmccore { regulator-always-on; };
++
++
++&wdt {
++	status = "disabled";
++};
+diff --git a/arch/arm64/boot/dts/sprd/ums9230.dtsi b/arch/arm64/boot/dts/sprd/ums9230.dtsi
+index dc02efa7e..9ed4ce42b 100644
+--- a/arch/arm64/boot/dts/sprd/ums9230.dtsi
++++ b/arch/arm64/boot/dts/sprd/ums9230.dtsi
+@@ -1434,7 +1434,7 @@ sensor@4 {
+ 			};
+ 		};
+ 
+-		watchdog@644e0000 {
++		wdt: watchdog@644e0000 {
+ 			compatible = "sprd,ums9230-wdt", "sprd,sp9860-wdt";
+ 			reg = <0x644e0000 0x1000>;
+ 			interrupts = <GIC_SPI 79 IRQ_TYPE_LEVEL_HIGH>;
+-- 
+2.47.3
+

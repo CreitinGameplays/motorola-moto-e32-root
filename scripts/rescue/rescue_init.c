@@ -34,6 +34,8 @@ typedef long i64;
 #define SYS_write 64
 #define SYS_fsync 82
 #define SYS_mknodat 33
+#define SYS_mkdirat 34
+#define SYS_mount 40
 #define SYS_reboot 142
 
 #define SEEK_SET 0
@@ -48,6 +50,7 @@ typedef long i64;
 #define FOOTER_OFF (PART_SIZE - 64)  /* AVBf lives in the last 64 bytes */
 #define BLOB_EXPECT 34724096UL       /* stock extent incl. vbmeta (0x211d900) */
 #define MARK_OFF 0x900000UL          /* inside sysdumpdb (10 MiB) */
+#define RING_OFF 0x400000UL          /* H71RING1: prev kernel's pstore console ring */
 #define CHUNK 65536
 
 static char zbuf[CHUNK];  /* .bss, zeroed by the ELF loader */
@@ -194,6 +197,57 @@ static void mk(void) {
        (i64)((BLK_SYSDMP_MAJOR << 8) | BLK_SYSDMP_MINOR), 0, 0);
 }
 
+static u8 ringbuf[32768];
+
+/*
+ * The previous kernel's pstore console ring (e.g. a hung 7.1 test boot
+ * that its own boot watchdog warm-reset) is readable exactly once: at
+ * THIS kernel's pstore probe.  Our own console output starts
+ * overwriting the ramoops ring within seconds of this boot, and nobody
+ * else ever saves it - so mount the pstore filesystem and copy
+ * console-ramoops-0 to sysdumpdb@+4 MiB before doing anything else.
+ * Failure-tolerant by design: any error just skips the save, the
+ * restore work below must still run.
+ *
+ * Layout written (same convention as logsave's H71LOG01):
+ *   [ "H71RING1" ][ u32 big-endian ring size ][ ring bytes ... ]
+ */
+static void save_pstore_ring(void) {
+    static const char dir[] = "/ps";
+    static const char fstype[] = "pstore";
+    static const char ring[] = "/ps/console-ramoops-0";
+
+    sc(SYS_mkdirat, AT_FDCWD, (i64)dir, 0755, 0, 0, 0);
+    sc(SYS_mount, (i64)"pstore", (i64)dir, (i64)fstype, 0, 0, 0);
+
+    i64 in = open_ro(ring);
+    if (in < 0) return;
+    u64 n = 0;
+    while (n < sizeof(ringbuf)) {
+        i64 r = sc(SYS_read, in, (i64)(ringbuf + n),
+                   (i64)(sizeof(ringbuf) - n), 0, 0, 0);
+        if (r <= 0) break;
+        n += (u64)r;
+    }
+    sc(SYS_close, in, 0, 0, 0, 0, 0);
+    if (n == 0) return;
+
+    i64 out = open_wo("/dev/sysdumpdb");
+    if (out < 0) return;
+    sc(SYS_lseek, out, (i64)RING_OFF, SEEK_SET, 0, 0, 0);
+    u8 hdr[16];
+    memset(hdr, 0, sizeof(hdr));
+    memcpy(hdr, "H71RING1", 8);
+    hdr[8] = (u8)(n >> 24);
+    hdr[9] = (u8)(n >> 16);
+    hdr[10] = (u8)(n >> 8);
+    hdr[11] = (u8)n;
+    if (write_all(out, hdr, sizeof(hdr)) == 0)
+        write_all(out, ringbuf, n);
+    sc(SYS_fsync, out, 0, 0, 0, 0, 0);
+    sc(SYS_close, out, 0, 0, 0, 0, 0);
+}
+
 /*
  * The 32-byte A/B metadata block at misc+0x800, captured from the device in a
  * state that booted slot _b (crc32_le(bytes[0..27]) == 0x49b9de16):
@@ -253,6 +307,10 @@ void _start(void) {
     u32 mode = 0;
 
     mk();
+
+    /* capture the previous kernel's pstore console ring before this
+     * boot's own output overwrites it (see save_pstore_ring) */
+    save_pstore_ring();
 
     /* first thing after the nodes exist: prove /init ran at all */
     marker(99, 0, 0, 0, 0, z_old, z_new, 0);

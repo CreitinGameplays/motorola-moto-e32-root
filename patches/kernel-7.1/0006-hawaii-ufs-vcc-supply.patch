@@ -1,0 +1,26 @@
+From 029215b72d09e0412e6c9b4553da54da0cccc51e Mon Sep 17 00:00:00 2001
+From: Creitin Gameplays <clton999@outlook.com>
+Date: Sat, 28 Nov 2026 06:51:38 +0800
+Subject: [PATCH] hawaii: give the UFS controller its vddemmccore supply
+
+The stock DT has vcc-supply = <&vddemmccore> and vcc-fixed-regulator on ufs. Our port dropped both, so ufshcd held the dummy regulator and the shutdown path hit WARN("unbalanced disables for regulator-dummy") during device_shutdown. Restore the stock wiring.
+---
+ arch/arm64/boot/dts/sprd/ums9230-4h10.dts | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+index 9c2c139b4..f6badb61b 100644
+--- a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
++++ b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+@@ -160,6 +160,8 @@ &adi_bus {
+ 
+ /* Storage */
+ &ufs {
++	vcc-supply = <&vddemmccore>;
++	vcc-fixed-regulator;
+ 	status = "okay";
+ };
+ 
+-- 
+2.47.3
+

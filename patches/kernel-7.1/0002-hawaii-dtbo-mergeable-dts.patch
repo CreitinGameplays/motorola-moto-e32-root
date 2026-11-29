@@ -1,0 +1,149 @@
+diff --git a/arch/arm64/boot/dts/sprd/Makefile b/arch/arm64/boot/dts/sprd/Makefile
+index cf676b108..a89194227 100644
+--- a/arch/arm64/boot/dts/sprd/Makefile
++++ b/arch/arm64/boot/dts/sprd/Makefile
+@@ -1,3 +1,5 @@
++DTC_FLAGS += -@
++
+ # SPDX-License-Identifier: GPL-2.0
+ dtb-$(CONFIG_ARCH_SPRD) += sc9836-openphone.dtb \
+ 			sp9860g-1h10.dtb		\
+diff --git a/arch/arm64/boot/dts/sprd/sc2730.dtsi b/arch/arm64/boot/dts/sprd/sc2730.dtsi
+index 713b36a23..d46289d5e 100644
+--- a/arch/arm64/boot/dts/sprd/sc2730.dtsi
++++ b/arch/arm64/boot/dts/sprd/sc2730.dtsi
+@@ -107,7 +107,7 @@ pmic_adc: adc@504 {
+ 			nvmem-cell-names = "big_scale_calib", "small_scale_calib";
+ 		};
+ 
+-		sc2730_fgu: fuel-gauge@c00 {
++		sc2730_fgu: pmic_fgu: fuel-gauge@c00 {
+ 			compatible = "sprd,sc2730-fgu";
+ 			reg = <0xc00>;
+ 			battery-detect-gpios = <&pmic_eic 3 GPIO_ACTIVE_HIGH>;
+@@ -120,7 +120,7 @@ sc2730_fgu: fuel-gauge@c00 {
+ 			status = "disabled";
+ 		};
+ 
+-		pmic_typec_pd: pd@e00 {
++		pmic_typec_pd: pmic_pd: pmic_typec: pd@e00 {
+ 			compatible = "sprd,sc2730-pd";
+ 			reg = <0xe00>, <0x380>;
+ 			interrupt-parent = <&sc2730_pmic>;
+diff --git a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+index 8d3c67f80..1602ca956 100644
+--- a/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
++++ b/arch/arm64/boot/dts/sprd/ums9230-4h10.dts
+@@ -27,7 +27,7 @@ aliases {
+ 		serial1 = &uart1;
+ 	};
+ 
+-	chosen {
++	chosen: chosen {
+ 		stdout-path = "serial1:115200n8";
+ 	};
+ 
+@@ -38,7 +38,7 @@ memory@80000000 {
+ 		      <0x0 0x85400000 0x0 0xfabff000>;
+ 	};
+ 
+-	reserved-memory {
++	reserved_memory: reserved-memory {
+ 		logobuffer@9e000000 {
+ 			reg = <0x0 0x9e000000 0x0 0xab0000>;
+ 			/* NOT no-map: diag_stage.h paints this through the
+@@ -54,6 +54,27 @@ ramoops@fff80000 {
+ 		};
+ 	};
+ 
++
++	/*
++	 * Inert targets for vendor dtbo fixups whose nodes are not present in
++	 * the mainline tree.  The bootloader's dtbo_a overlay sets properties
++	 * on these; no 7.1 driver binds to them, so they stay harmless.
++	 */
++	dtbo-stubs {
++		csi0: csi0 { };
++		csi1: csi1 { };
++		ddr_dfs: ddr-dfs { };
++		dvfs_dcdc_cpu0_supply: dvfs-dcdc-cpu0-supply { };
++		dvfs_dcdc_cpu1_supply: dvfs-dcdc-cpu1-supply { };
++		extcon_gpio: extcon-gpio { };
++		ion: ion { };
++		pdm_dmic: pdm-dmic { };
++		pmic_fchg: pmic-fchg { };
++		sprd_headset: sprd-headset { };
++		uid_end: uid-end { };
++		uid_start: uid-start { };
++	};
++
+ 	battery: battery {
+ 		compatible = "simple-battery";
+ 		charge-full-design-microamp-hours = <4850000>;
+@@ -149,7 +170,7 @@ &dsi {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 
+-	panel@0 {
++	panel: panel@0 {
+ 		compatible = "sprd,generic-mipi-panel";
+ 		reg = <0>;
+ 		reset-gpios = <&ap_gpio 50 GPIO_ACTIVE_LOW>;
+@@ -180,7 +201,7 @@ &spi3 {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 
+-	novatek@0 {
++	spi@0 {
+ 		compatible = "novatek,NVT-ts-spi";
+ 		reg = <0>;
+ 		spi-max-frequency = <9600000>;
+diff --git a/arch/arm64/boot/dts/sprd/ums9230.dtsi b/arch/arm64/boot/dts/sprd/ums9230.dtsi
+index 9bf35dc25..93a60fe76 100644
+--- a/arch/arm64/boot/dts/sprd/ums9230.dtsi
++++ b/arch/arm64/boot/dts/sprd/ums9230.dtsi
+@@ -1133,7 +1133,7 @@ aon_gate: clock-controller@0 {
+ 			};
+ 		};
+ 
+-		aon_clk: clock-controller@64012000 {
++		aon_clk: aonapb_gate: clock-controller@64012000 {
+ 			compatible = "sprd,ums9230-aonapb-clk";
+ 			reg = <0x64012000 0x1000>;
+ 			clocks = <&ext_26m>, <&ext_32k>, <&rco_100m>;
+@@ -1300,7 +1300,7 @@ adi_bus: spi@64200000 {
+ 					   <35 0x19b8>, <39 0x19ac>;
+ 		};
+ 
+-		pwm: pwm@643f0000 {
++		pwm: pwms: pwm@643f0000 {
+ 			compatible = "sprd,ums9230-pwm", "sprd,ums512-pwm";
+ 			reg = <0x643f0000 0x10000>;
+ 			clocks = <&aon_clk CLK_PWM0>, <&aon_gate CLK_PWM0_EB>,
+@@ -1519,7 +1519,7 @@ anlg_phy_g10_regs: syscon@645b0000 {
+ 			reg = <0x645b0000 0x10000>;
+ 		};
+ 
+-		pinctrl: pinctrl@64710000 {
++		pinctrl: pin_controller: pinctrl@64710000 {
+ 			compatible = "sprd,ums9230-pinctrl";
+ 			reg = <0x64710000 0x10000>;
+ 		};
+@@ -1794,7 +1794,7 @@ channel@31 {
+ 		};
+ 	};
+ 
+-	sound: sound {
++	sound: sound_vbc_v4_sprd_codec: sound {
+ 		compatible = "sprd,ums9230-audio-card";
+ 		sprd,pcm-platform = <&sprd_pcm>;
+ 		memory-region = <&audio_dma_region>;
+@@ -1810,7 +1810,7 @@ modem_dai: sound-modem-codec {
+ 		status = "disabled";
+ 	};
+ 
+-	thermal-zones {
++	thm_zone: thermal-zones {
+ 		cputop0-thermal {
+ 			polling-delay-passive = <250>;
+ 
