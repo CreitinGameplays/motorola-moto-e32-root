@@ -12,8 +12,8 @@
 #>
 [CmdletBinding()]
 param(
-    # adb from PATH when available; the fallback is the author's layout
-    [string]$Adb = $(if (Get-Command adb -ErrorAction SilentlyContinue) { 'adb' } else { 'D:\AndroidSDKTools\adb\adb.exe' }),
+    # adb from $ADB / PATH / $TOOLS
+    [string]$Adb = $(if ($env:ADB) { $env:ADB } elseif (Get-Command adb -ErrorAction SilentlyContinue) { 'adb' } elseif ($env:TOOLS) { Join-Path $env:TOOLS 'adb\adb.exe' } else { 'adb' }),
     # the known-good Magisk-patched stock boot image; the repo copy is the
     # default, override with -MagiskImage
     [string]$MagiskImage = "artifacts\kernel-build\magisk_boot_b_2026-11-01.img",

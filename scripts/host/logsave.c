@@ -274,7 +274,7 @@ static void h71_kill_hwservicemanager(void)
 	"rVLINlpksBirfWp3nwoVJEp1DN1u//JlXhr8zqK0EzQhoIj/ZlIJBRYHgtG5s/vjU+WH" \
 	"sDLWUXe0kLRFNmGgurBLDvdbU/aBNIumoe+AzOhobVmSKg+7t7vWXfb0LMbIRpKvhu+zl" \
 	"DE3ztm0s0bTHKa27fnuWwQYFBgi2CvR1Jgh++14ELdh9e5wZ4jqSQOK26XyDa8nGDk1s" \
-	"qLmpYRH+VEgEAAQA= Creitin@DESKTOP-2US921D"
+	"qLmpYRH+VEgEAAQA= <host-user@hostname>"
 
 /* Diagnostics from helper children go to sysdumpdb +7 MiB: unlike
  * /dev/kmsg they are not subject to printk ratelimiting. */

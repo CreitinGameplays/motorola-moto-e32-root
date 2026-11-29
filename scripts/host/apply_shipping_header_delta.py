@@ -22,7 +22,7 @@ include/linux/sipc.h   Unisoc specific: hardened unalign_copy_from_user()
 include/uapi/video/*   Unisoc specific (JPG/VSP map sizes, sensor ioctls)
 
 Usage:
-    apply_shipping_header_delta.py --tree D:\\AndroidSDKTools\\kernel-sprd
+    apply_shipping_header_delta.py --tree <kernel-sprd-checkout>
     apply_shipping_header_delta.py --tree ... --check     # dry run
 """
 import argparse
@@ -206,7 +206,7 @@ def apply_file(path, edits, write=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True,
-                    help="kernel-sprd checkout (e.g. D:\\AndroidSDKTools\\kernel-sprd)")
+                    help="kernel-sprd checkout (e.g. <kernel-sprd-checkout>)")
     ap.add_argument("--check", action="store_true",
                     help="only report, do not modify the tree")
     args = ap.parse_args()

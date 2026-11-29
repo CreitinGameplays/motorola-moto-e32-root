@@ -13,7 +13,9 @@ BAND = 0x20000
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else "/home/debian/paintcheck.bin"
+    if len(sys.argv) < 2:
+        sys.exit("usage: paint_dump_check.py <dump-file> [base] [band]")
+    path = sys.argv[1]
     base = int(sys.argv[2], 0) if len(sys.argv) > 2 else BASE
     band = int(sys.argv[3], 0) if len(sys.argv) > 3 else BAND
     d = open(path, "rb").read()

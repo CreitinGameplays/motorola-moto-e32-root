@@ -6,9 +6,9 @@ param(
     [switch]$ConfirmWrite,
     [string]$Image = $(Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "artifacts\kernel-build\boot_perf_magisk.img"),
     [string]$ExpectedHash = "49D74B204D6E11D3FCC626DEF9CCF74AE9F73ABD40AFA48E832F7BD6FC1BB3C6",
-    [string]$FirmwareDir = $(if ($env:HAWAII_FIRMWARE_DIR) { $env:HAWAII_FIRMWARE_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\withcboot" }),
-    [string]$Fdl2Path = $(if ($env:HAWAII_FDL2) { $env:HAWAII_FDL2 } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\candidate_fdl2_readonly.bin" }),
-    [string]$ReadDir = $(if ($env:HAWAII_READ_DIR) { $env:HAWAII_READ_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\readback_write" })
+    [string]$FirmwareDir = $env:HAWAII_FIRMWARE_DIR,
+    [string]$Fdl2Path = $env:HAWAII_FDL2,
+    [string]$ReadDir = $env:HAWAII_READ_DIR
 )
 
 # BROM (CVE-2022-38694) recovery: load FDL2 with the signature bypass, dump
@@ -18,12 +18,18 @@ param(
 #
 # Use only with explicit user confirmation; boot_a rescue is NOT touched.
 $ErrorActionPreference = "Stop"
+# Tools live outside the repo: set TOOLS (or the HAWAII_* vars) for your host.
+$T = if ($env:TOOLS) { $env:TOOLS } else { Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "tools" }
+if (-not $FirmwareDir) { $FirmwareDir = Join-Path $T "firmware\hawaii_xt2227_fdl\withcboot" }
+if (-not $Fdl2Path) { $Fdl2Path = Join-Path $T "firmware\hawaii_xt2227_fdl\candidate_fdl2_readonly.bin" }
+if (-not $ReadDir) { $ReadDir = Join-Path $T "firmware\hawaii_xt2227_fdl\readback_write" }
 # spd_dump runs with the firmware directory as CWD; always hand it an absolute
 # image path (a relative repo path would silently fail to open).
 $Image = (Resolve-Path -LiteralPath $Image).Path
-$spdDir = $(if ($env:HAWAII_SPD_DIR) { $env:HAWAII_SPD_DIR } else { "D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release" })
+$spdDir = $(if ($env:HAWAII_SPD_DIR) { $env:HAWAII_SPD_DIR } else { Join-Path $T "spd\spd_dump_LibUSB_Release" })
 $spdCmd = $(Get-Command spd_dump -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
 $exe = if ($spdCmd) { $spdCmd } else { Join-Path $spdDir "spd_dump.exe" }
+if (-not (Test-Path -LiteralPath $exe)) { throw "spd_dump not found at $exe - put it on PATH or set HAWAII_SPD_DIR / TOOLS." }
 $payload = Join-Path $FirmwareDir "custom_exec_no_verify_65015f08.bin"
 $fdl1 = Join-Path $FirmwareDir "fdl1-dl.bin"
 

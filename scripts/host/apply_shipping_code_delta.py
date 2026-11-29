@@ -57,7 +57,7 @@ android-14/15 trees use).  It is applied unconditionally and is harmless
 when vhost is off.
 
 Usage:
-    apply_shipping_code_delta.py --tree D:\\AndroidSDKTools\\kernel-sprd
+    apply_shipping_code_delta.py --tree <kernel-sprd-checkout>
     apply_shipping_code_delta.py --tree ... --check     # dry run
 """
 import argparse
@@ -127,7 +127,7 @@ def apply_one(tree, name, what, check_only, explicit_path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True,
-                    help="kernel-sprd checkout (e.g. D:\\AndroidSDKTools\\kernel-sprd)")
+                    help="kernel-sprd checkout (e.g. <kernel-sprd-checkout>)")
     ap.add_argument("--check", action="store_true",
                     help="only report, do not modify the tree")
     ap.add_argument("--patch", default=None,

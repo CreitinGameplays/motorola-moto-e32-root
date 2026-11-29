@@ -10,7 +10,7 @@ import subprocess
 import sys
 import os
 
-os.chdir(os.path.expanduser("~/kernel-sprd"))
+os.chdir(os.environ.get("KERNEL_TREE", os.path.expanduser("~/kernel-sprd")))
 
 cmd_path = "kernel/.module.o.cmd"
 if not os.path.exists(cmd_path):

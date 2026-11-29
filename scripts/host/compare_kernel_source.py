@@ -3,7 +3,7 @@
 
 Inputs
 ------
---tree     checked-out kernel source (e.g. D:\\AndroidSDKTools\\kernel-sprd)
+--tree     checked-out kernel source (e.g. <kernel-sprd-checkout>)
 --kheaders extracted IKHEADERS tarball of the running kernel
            (artifacts/kheaders: include/ + arch/arm64/include/)
 --config   /proc/config.gz of the running kernel (artifacts/kernel-config)

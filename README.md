@@ -77,9 +77,9 @@ firmware. Other builds need their symbols re-derived - see
 **Host (boot-image tooling: pack/sign/flash)**
 - Python 3 (the `scripts/host/` helpers: `pack_and_sign_boot.py`,
   `build_rescue.py`, `build_avb_boot.py`, `misc_ab.py`, ...)
-- `avbtool` (Android Verified Boot; a checkout of
-  `platform/external/avb`) - used to add the `AVB0`/`AVBf` hash footers
-  and to verify images
+- `avbtool` (Android Verified Boot; a checkout of `platform/external/avb`)
+  - used to add the `AVB0`/`AVBf` hash footers and to verify images;
+  set `AVBTOOL` to its path if it is not on `PATH`
 - `openssl` - `build_avb_boot.py` generates the throwaway RSA4096 AVB key
 - **Magisk apk** (only for the initial patched image; the repo then works
   from the known-good patched base) - see

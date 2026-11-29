@@ -57,8 +57,8 @@
 param(
     [Parameter(Mandatory = $true)][string]$Ko,
     [string]$CrumbKo,
-    # adb from PATH when available; the fallback is the author's layout
-    [string]$Adb = $(if (Get-Command adb -ErrorAction SilentlyContinue) { 'adb' } else { 'D:\AndroidSDKTools\adb\adb.exe' }),
+    # adb from $ADB / PATH / $TOOLS
+    [string]$Adb = $(if ($env:ADB) { $env:ADB } elseif (Get-Command adb -ErrorAction SilentlyContinue) { 'adb' } elseif ($env:TOOLS) { Join-Path $env:TOOLS 'adb\adb.exe' } else { 'adb' }),
     [int]$WaitSeconds = 300,
     [int]$ProbeSeconds = 90,
     [switch]$AfterReboot,

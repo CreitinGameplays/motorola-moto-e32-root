@@ -22,12 +22,11 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RESCUE = ROOT / "artifacts" / "rescue"
-# The stock boot_b image the rescue embeds.  Resolution order:
-#   1. $HAWAII_STOCK_BOOT_B (env var)
-#   2. the author's backup layout (see README "Host" prerequisites)
-STOCK = pathlib.Path(os.environ.get(
-    "HAWAII_STOCK_BOOT_B",
-    r"D:\AndroidSDKTools\backups\hawaii-2026-10-30\backup\boot_b.img"))
+# The stock boot_b image the rescue embeds: set HAWAII_STOCK_BOOT_B to your
+# backup copy (see README "Host" prerequisites).
+STOCK = pathlib.Path(os.environ.get("HAWAII_STOCK_BOOT_B", ""))
+if not STOCK:
+    sys.exit("HAWAII_STOCK_BOOT_B is not set - point it at the stock boot_b backup.")
 PACKER = ROOT / "scripts" / "host" / "pack_and_sign_boot.py"
 PART_SIZE = 0x4000000
 FOOTER_OFF = PART_SIZE - 64

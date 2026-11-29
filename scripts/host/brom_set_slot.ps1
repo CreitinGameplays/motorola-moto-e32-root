@@ -5,12 +5,10 @@ param(
     [switch]$AllowPresent,
     # Writing requires this switch. Without it the script only reports the plan.
     [switch]$ConfirmWrite,
-    # Path defaults are the author's layout; override per session with
-    # $env:HAWAII_FIRMWARE_DIR / HAWAII_FDL2 / HAWAII_READ_DIR / HAWAII_SPD_DIR
-    # or per run with -FirmwareDir / -Fdl2Path / -ReadDir.
-    [string]$FirmwareDir = $(if ($env:HAWAII_FIRMWARE_DIR) { $env:HAWAII_FIRMWARE_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\withcboot" }),
-    [string]$Fdl2Path = $(if ($env:HAWAII_FDL2) { $env:HAWAII_FDL2 } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\candidate_fdl2_readonly.bin" }),
-    [string]$ReadDir = $(if ($env:HAWAII_READ_DIR) { $env:HAWAII_READ_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\readback_write" })
+    # Paths come from the HAWAII_* env vars, -<Name> parameters, or $TOOLS.
+    [string]$FirmwareDir = $env:HAWAII_FIRMWARE_DIR,
+    [string]$Fdl2Path = $env:HAWAII_FDL2,
+    [string]$ReadDir = $env:HAWAII_READ_DIR
 )
 
 # Purpose: force the A/B metadata in `misc` to select one slot, then verify by
@@ -25,9 +23,15 @@ param(
 # unmodified misc image and `wof misc 0x800 <file>`.
 
 $ErrorActionPreference = "Stop"
-$spdDir = $(if ($env:HAWAII_SPD_DIR) { $env:HAWAII_SPD_DIR } else { "D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release" })
+# Tools live outside the repo: set TOOLS (or the HAWAII_* vars) for your host.
+$T = if ($env:TOOLS) { $env:TOOLS } else { Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "tools" }
+if (-not $FirmwareDir) { $FirmwareDir = Join-Path $T "firmware\hawaii_xt2227_fdl\withcboot" }
+if (-not $Fdl2Path) { $Fdl2Path = Join-Path $T "firmware\hawaii_xt2227_fdl\candidate_fdl2_readonly.bin" }
+if (-not $ReadDir) { $ReadDir = Join-Path $T "firmware\hawaii_xt2227_fdl\readback_write" }
+$spdDir = $(if ($env:HAWAII_SPD_DIR) { $env:HAWAII_SPD_DIR } else { Join-Path $T "spd\spd_dump_LibUSB_Release" })
 $spdCmd = $(Get-Command spd_dump -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
 $exe = if ($spdCmd) { $spdCmd } else { Join-Path $spdDir "spd_dump.exe" }
+if (-not (Test-Path -LiteralPath $exe)) { throw "spd_dump not found at $exe - put it on PATH or set HAWAII_SPD_DIR / TOOLS." }
 $payload = Join-Path $FirmwareDir "custom_exec_no_verify_65015f08.bin"
 $fdl1 = Join-Path $FirmwareDir "fdl1-dl.bin"
 
@@ -77,7 +81,7 @@ if (-not $ConfirmWrite) {
 
 # Keep a copy of the current block so it can be restored byte for byte.
 # The hash is the verified live dump (18:25): a=0x008e, b=0x000f, suffix _b.
-$prevMisc = $(if ($env:HAWAII_MISC_BACKUP) { $env:HAWAII_MISC_BACKUP } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\readback\misc.bin" })
+$prevMisc = $(if ($env:HAWAII_MISC_BACKUP) { $env:HAWAII_MISC_BACKUP } else { Join-Path $T "firmware\hawaii_xt2227_fdl\readback\misc.bin" })
 $knownLive = "DFC266B5DD8975DEB176247B3A35189C2AA16209BBFE57386D2EF88941250E01"
 $backup = Join-Path $ReadDir "misc_before_setslot.bin"
 if (-not (Test-Path -LiteralPath $prevMisc)) {

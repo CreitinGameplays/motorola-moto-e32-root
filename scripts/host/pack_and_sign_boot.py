@@ -16,6 +16,7 @@ system actually boots).
 """
 import argparse
 import hashlib
+import os
 import pathlib
 import struct
 import subprocess
@@ -26,10 +27,10 @@ import bootimg  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BUILD = ROOT / "artifacts" / "kernel-build"
-DEFAULT_BASE = pathlib.Path(
-    r"D:\AndroidSDKTools\backups\hawaii-2026-10-30\backup\boot_b.img")
+DEFAULT_BASE = pathlib.Path(os.environ.get(
+    "HAWAII_STOCK_BOOT_B", str(BUILD / "stock_boot_b.img")))
 DEFAULT_KEY = BUILD / "avb-test-key.pem"
-AVBTOOL = pathlib.Path(r"D:\AndroidSDKTools\avb\avbtool.py")
+AVBTOOL = pathlib.Path(os.environ.get("AVBTOOL", "avbtool"))
 
 PARTITION_SIZE = 67108864
 SALT = "f83b993601311bca149a573c1e737666ff011f6cf2aa2a5ae822f91b97af0991"

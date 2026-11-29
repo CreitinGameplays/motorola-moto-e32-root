@@ -24,8 +24,12 @@ $ErrorActionPreference = "Continue"
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if ($env:ADB) {
 	$Adb = $env:ADB
+} elseif (Get-Command adb -ErrorAction SilentlyContinue) {
+	$Adb = 'adb'
+} elseif ($env:TOOLS) {
+	$Adb = Join-Path $env:TOOLS 'adb/adb.exe'
 } else {
-	$Adb = "D:/AndroidSDKTools/adb/adb.exe"
+	$Adb = 'adb'
 }
 $StockSha = "ccd0faff51ab24d921b2671c562f0fe08e7a1ba2b7f19bb93a5f2650eb4f7b18"
 $MagiskSha = "90416c09f6359fdcc0711f36e214454421c42598518787f58c1916be6c5cad3c"

@@ -18,6 +18,7 @@ Outputs: artifacts/kernel-build/boot_custom_avb.img
          artifacts/kernel-build/avb-test-key.pem   (throwaway, never used elsewhere)
 """
 import hashlib
+import os
 import pathlib
 import subprocess
 import sys
@@ -27,7 +28,7 @@ BUILD = ROOT / "artifacts" / "kernel-build"
 SRC = BUILD / "boot_custom.img"
 OUT = BUILD / "boot_custom_avb.img"
 KEY = BUILD / "avb-test-key.pem"
-AVBTOOL = pathlib.Path(r"D:\AndroidSDKTools\avb\avbtool.py")
+AVBTOOL = pathlib.Path(os.environ.get("AVBTOOL", "avbtool"))
 PARTITION_SIZE = 67108864          # 64 MiB, /sys/class/block/sda40 size
 PARTITION_NAME = "boot"
 ALGORITHM = "SHA256_RSA4096"       # same as the stock vbmeta

@@ -7,19 +7,23 @@ param(
     [int]$MaxAttempts = 0,
     # Partitions to read back (read-only). FDL2 `r <name>` per entry.
     # Comma-separated string so it survives `-File` invocation.
-    # Path defaults are the author's layout; override per session with
-    # $env:HAWAII_FIRMWARE_DIR / HAWAII_FDL2 / HAWAII_READ_DIR / HAWAII_SPD_DIR
-    # or per run with -FirmwareDir / -Fdl2Path / -ReadDir.
+    # Paths come from the HAWAII_* env vars, -<Name> parameters, or $TOOLS.
     [string]$Parts = 'splloader',
-    [string]$FirmwareDir = $(if ($env:HAWAII_FIRMWARE_DIR) { $env:HAWAII_FIRMWARE_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\withcboot" }),
-    [string]$Fdl2Path = $(if ($env:HAWAII_FDL2) { $env:HAWAII_FDL2 } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\candidate_fdl2_readonly.bin" }),
-    [string]$ReadDir = $(if ($env:HAWAII_READ_DIR) { $env:HAWAII_READ_DIR } else { "D:\AndroidSDKTools\firmware\hawaii_xt2227_fdl\readback" })
+    [string]$FirmwareDir = $env:HAWAII_FIRMWARE_DIR,
+    [string]$Fdl2Path = $env:HAWAII_FDL2,
+    [string]$ReadDir = $env:HAWAII_READ_DIR
 )
 
 $ErrorActionPreference = "Stop"
-$spdDir = $(if ($env:HAWAII_SPD_DIR) { $env:HAWAII_SPD_DIR } else { "D:\AndroidSDKTools\spd\spd_dump_LibUSB_Release" })
+# Tools live outside the repo: set TOOLS (or the HAWAII_* vars) for your host.
+$T = if ($env:TOOLS) { $env:TOOLS } else { Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "tools" }
+if (-not $FirmwareDir) { $FirmwareDir = Join-Path $T "firmware\hawaii_xt2227_fdl\withcboot" }
+if (-not $Fdl2Path) { $Fdl2Path = Join-Path $T "firmware\hawaii_xt2227_fdl\candidate_fdl2_readonly.bin" }
+if (-not $ReadDir) { $ReadDir = Join-Path $T "firmware\hawaii_xt2227_fdl\readback" }
+$spdDir = $(if ($env:HAWAII_SPD_DIR) { $env:HAWAII_SPD_DIR } else { Join-Path $T "spd\spd_dump_LibUSB_Release" })
 $spdCmd = $(Get-Command spd_dump -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
 $exe = if ($spdCmd) { $spdCmd } else { Join-Path $spdDir "spd_dump.exe" }
+if (-not (Test-Path -LiteralPath $exe)) { throw "spd_dump not found at $exe - put it on PATH or set HAWAII_SPD_DIR / TOOLS." }
 $payload = Join-Path $FirmwareDir "custom_exec_no_verify_65015f08.bin"
 $fdl1 = Join-Path $FirmwareDir "fdl1-dl.bin"
 

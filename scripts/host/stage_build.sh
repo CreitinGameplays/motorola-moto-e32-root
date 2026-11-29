@@ -26,10 +26,13 @@ psci_conduit="${5:-smc}"
 paint=0
 screen=0
 tag="p${panic_stage}a${arm_stage}s${smc_stage}k${checkpoint//:/_}m${psci_conduit}q0c0"
-cd "$HOME/kernel-sprd"
-export PATH="$HOME/toolchains/clang+llvm-11.0.1-x86_64-linux-gnu-ubuntu-20.10/bin:$PATH"
+KERNEL_TREE="${KERNEL_TREE:-$HOME/kernel-sprd}"
+TOOLCHAIN_BIN="${TOOLCHAIN_BIN:-$HOME/toolchains/clang+llvm-11.0.1-x86_64-linux-gnu-ubuntu-20.10/bin}"
+PREPARE="${PREPARE:-$HOME/prepare_stage_panics.py}"
+cd "$KERNEL_TREE"
+export PATH="$TOOLCHAIN_BIN:$PATH"
 
-python3 "$HOME/prepare_stage_panics.py" "$panic_stage" "$arm_stage" "$smc_stage" 0 0 "$checkpoint" "$psci_conduit"
+python3 "$PREPARE" "$panic_stage" "$arm_stage" "$smc_stage" 0 0 "$checkpoint" "$psci_conduit"
 grep -n -E '^#define DIAG_(PANIC_STAGE|ARM_STAGE|ARM_TIMEOUT|SMC_STAGE|CHECKPOINT_|PSCI_USE_HVC|PAINT)' include/linux/diag_stage.h
 echo "arm hooks: $(grep -c 'DIAG_ARM_HOOK' init/main.c)  smc hooks: $(grep -c 'DIAG_SMC_HOOK' init/main.c)  paint hooks: $(grep -c 'DIAG_PAINT_HOOK' init/main.c)"
 echo "setup checkpoints: $(grep -c 'DIAG_SETUP_CHECKPOINT' init/main.c)  initcall checkpoints: $(grep -c 'DIAG_INITCALL_CHECKPOINT' init/main.c)"
