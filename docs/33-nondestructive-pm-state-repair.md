@@ -61,7 +61,10 @@ f2fs checkpointing rolls them back on the next reboot.
 - `PermissionManagerService.systemReady`: catch NPE from
   `getSystemService(PermissionControllerManager.class)`
 - `PermissionPolicyService.grantOrUpgradeDefaultRuntimePermissionsIfNeeded`:
-  catch NPE from `new PermissionControllerManager(...)`
+  catch NPE from `new PermissionControllerManager(...)`, complete the
+  `AndroidFuture` with null and skip the 10 s `postDelayed` callback. Without
+  the future completion, boot hangs at `StartPermissionPolicyService` and
+  RescueParty reboots the device about every 55 s.
 
 After each jar update, delete
 `/data/dalvik-cache/arm64/system@framework@services.jar@classes.dex` and
