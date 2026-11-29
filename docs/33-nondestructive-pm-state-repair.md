@@ -29,6 +29,9 @@ user refused a userdata wipe, so the following non-destructive route was used.
    `/data/misc_de/0/apexdata/com.android.permission/roles.xml`.
 8. `ProtoParseException` in `SyncStorageEngine.readStatusInfoLocked` -> deleted
    `/data/system/sync/status` and `/data/system/sync/stats`.
+9. `BOOT FAILURE starting SmartSenseService`: `AppUsageStatsHistory.readFromParcel`
+   tried to allocate ~12.5 GB from a corrupt `/data/system/appUsage.bin` ->
+   deleted `appUsage.bin` and `appUsage.bin.tmp`.
 
 ## What made the mounts persistent
 
