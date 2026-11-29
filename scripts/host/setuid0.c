@@ -20,6 +20,45 @@ static void rm(const char *p)
 	else if (errno != ENOENT) printf("RM: %s: %s\n", p, strerror(errno));
 }
 
+static int copydir(const char *src, const char *dst);
+
+static int copy_one(const char *src, const char *dst)
+{
+	struct stat st;
+	if (lstat(src, &st) != 0) return -1;
+	if (S_ISDIR(st.st_mode)) {
+		mkdir(dst, 0755);
+		DIR *d = opendir(src);
+		if (!d) return -1;
+		struct dirent *e;
+		while ((e = readdir(d)) != NULL) {
+			if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, "..")) continue;
+			char s[1024], t[1024];
+			snprintf(s, sizeof(s), "%s/%s", src, e->d_name);
+			snprintf(t, sizeof(t), "%s/%s", dst, e->d_name);
+			(void)copy_one(s, t);
+		}
+		closedir(d);
+		return 0;
+	}
+	int in = open(src, O_RDONLY);
+	if (in < 0) return -1;
+	int out = open(dst, O_CREAT | O_TRUNC | O_WRONLY, 0644);
+	if (out < 0) { close(in); return -1; }
+	char buf[8192]; ssize_t n;
+	while ((n = read(in, buf, sizeof(buf))) > 0)
+		(void)write(out, buf, (size_t)n);
+	close(in); close(out);
+	return 0;
+}
+
+static int copydir(const char *src, const char *dst)
+{
+	int rc = copy_one(src, dst);
+	printf("CPDIR: %s -> %s: %s\n", src, dst, rc == 0 ? "ok" : "failed");
+	return rc == 0 ? 0 : 1;
+}
+
 int main(int argc, char **argv)
 {
 	if (setgid(0) != 0) perror("setgid");
@@ -86,6 +125,11 @@ int main(int argc, char **argv)
 			printf("MKDIR: %s: %s\n", tmp, strerror(errno));
 		else printf("MKDIR: %s\n", tmp);
 		return 0;
+	}
+	if (argc > 3 && !strcmp(argv[1], "--cp-dir")) {
+		/* recursive copy: sets mode, follows symlinks as plain files */
+		/* implemented below via helper thread-free recursion */
+		return copydir(argv[2], argv[3]);
 	}
 	if (argc > 3 && !strcmp(argv[1], "--cp")) {
 		int in = open(argv[2], O_RDONLY);
