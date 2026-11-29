@@ -129,6 +129,7 @@ them to match your own checkout.
 README.md
 LICENSE                     MIT
 docs/
+  README.md                 index of all research docs
   00-device-profile.md      hardware, security posture, access restrictions
   01-mali-cve-2021-28663.md vulnerability, trigger order, primitives
   02-kallsyms-and-kernel-image.md  symbol/offset recovery
