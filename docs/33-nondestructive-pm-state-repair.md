@@ -84,12 +84,29 @@ After each jar update, delete
 remove stale backups), `--replace`, `--write`, `--mkdirs`, `--cp`, `--cat`,
 `--ls`, `--unlink`, `--commit-ckpt`, `--reboot`.
 
-## Status
+## Outcome
 
-Boot progressed from the installer crash to boot phase 500 with no fatal
-errors after the above fixes. A final watcher for `sys.boot_completed=1` is
-still running. If boot completes, restore the clean Magisk
-`boot_perf_magisk.img` via BROM only after asking the user.
+The non-destructive repair got `system_server` as far as boot phase 500 and
+`onStartUser-0`, but a chain of further corrupted/obfuscated PM, role, settings,
+SmartSense and SyncManager state files plus repeated RescueParty reboots meant
+userspace never became usable. The user accepted a factory reset as last resort.
+
+Before the reset:
+- clean custom 4.14 + Magisk boot (`boot_perf_magisk.img`,
+  `49d74b20…`) was written to `boot_b` via BROM and readback-verified;
+- everything still recoverable was copied to
+  `artifacts/pre-format-backup-20261128/` (~401 MB): `/data/adb` (Magisk db,
+  all modules, scripts), `boot_rescue_restore.img`, `mali_kroot`, `setuid0`,
+  patched jars, boot images and the custom `mali_kbase.ko`, `sprdwl_ng.ko`,
+  `sprdbt_tty.ko` from the VPS tree.
+
+BROM factory reset (`scripts/host/brom_factory_reset.ps1`) reported:
+`Write Part Done: misc`, `Erase Part Done: persist`, `Erase Part Done: metadata`,
+`spd_dump exit code: 0`. **Note:** `persist` was erased as part of the BROM
+ erase sequence — Wi-Fi/Bluetooth calibration should be checked after setup.
+
+Result: the phone booted into Android initial setup on the clean Magisk boot
+image. `boot_a` rescue was never touched.
 
 ## Software BROM trigger research
 
