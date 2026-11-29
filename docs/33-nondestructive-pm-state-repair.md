@@ -66,6 +66,9 @@ f2fs checkpointing rolls them back on the next reboot.
   the future completion, boot hangs at `StartPermissionPolicyService` and
   RescueParty reboots the device about every 55 s.
 
+- `RescueParty.isDisabled()` forced to `true` to stop the periodic reboot loop
+  that was firing before `sys.boot_completed` could be set.
+
 After each jar update, delete
 `/data/dalvik-cache/arm64/system@framework@services.jar@classes.dex` and
 `...classes.vdex` before rebooting, otherwise ART reuses the old oat.
