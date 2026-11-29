@@ -136,6 +136,11 @@ interface we already use for the unlock marker.
    lock state word (runtime `0x9f274810`) equals 2, which is exactly the state
    our `miscdata` unlock marker produces. So a `dd`-written unsigned boot image
    will be loaded and run.
+4. The same holds for BootROM/FDL writes: the FDL2 signature bypass
+   (CVE-2022-38694) writes `boot_b` without going through U-Boot's fastboot
+   gate, and the unlocked bootloader then boots the custom kernel. This was
+   proven in 2026-11 with both the daily-driver and debug kernels; see
+   [34](34-flash-custom-kernel-via-brom.md).
 4. The remaining risk is not verification, it is *recovery*: with `fastboot
    flash` closed there is no fastboot way back, and `adb reboot download` does
    not reach Unisoc download mode. The full 25-partition backup is the only

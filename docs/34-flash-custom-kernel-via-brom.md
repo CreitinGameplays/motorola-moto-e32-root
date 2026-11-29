@@ -4,6 +4,14 @@
 uses the Unisoc BootROM FDL2 path (CVE-2022-38694). `boot_a` is a rescue image
 and must never be written during these experiments.
 
+**Proven (2026-11-29):** custom kernel images written this way do boot on this
+unit while the bootloader is unlocked - both the daily-driver
+`boot_perf_magisk.img` and the temporary debug kernel were written and
+readback-verified with `scripts/host/brom_write_boot_b.ps1`, then booted into
+Android. This is now the primary way to install a custom kernel; the earlier
+"locked bootloader" limitation no longer applies here. An image still needs a
+valid AVB hash footer and the correct Unisoc DT_TABLE (sections 1 and 2).
+
 ## 1. Build / choose the image
 
 A flashable image is a stock-shaped AOSP boot image with the custom arm64

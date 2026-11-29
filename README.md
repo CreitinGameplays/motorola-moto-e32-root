@@ -19,8 +19,10 @@ Root survives until reboot and is inherited by the parent adb shell.
 >    SELinux is **Enforcing**. Zygisk is enabled and the backed-up module set
 >    is restored. After `/data/system` corruption a factory reset was done;
 >    the non-destructive repair chain and the pre-format backup are in
->    `docs/33` and `artifacts/pre-format-backup-20261128/`. Flashing is done
->    through BootROM (`docs/34`), not fastboot; see also `docs/16`.
+>    `docs/33` and `artifacts/pre-format-backup-20261128/`. Custom kernel
+>    images are written to `boot_b` through BootROM/FDL2 and boot normally
+>    while the bootloader is unlocked (`docs/34`); fastboot flashing stays
+>    signature-gated. See also `docs/16`.
 > 2. **Runtime root (the exploit)** - CVE-2021-28663/28664 UAF turned into
 >    kernel physical read/write; hardened and verified **5/5 fresh boots and
 >    3/3 same-boot reruns**, first attempt, 2-5 s, no panic. It needs no unlock

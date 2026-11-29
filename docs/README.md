@@ -12,7 +12,7 @@ variables (`$TOOLS`, `$KERNEL_TREE`, `$OUT`, ...) are explained in the
 | --- | --- |
 | [00](00-device-profile.md) | Hardware, security posture and access restrictions |
 | [16](16-magisk-root-how-to.md) | Persistent Magisk root: patch, sign, BROM write, verify |
-| [34](34-flash-custom-kernel-via-brom.md) | Writing a custom kernel image through BootROM |
+| [34](34-flash-custom-kernel-via-brom.md) | Writing a custom kernel through BootROM (proven to boot on an unlocked bootloader) |
 | [33](33-nondestructive-pm-state-repair.md) | `/data/system` repair chain, factory reset and backup |
 
 ## Root paths
